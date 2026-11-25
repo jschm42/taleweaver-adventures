@@ -1,12 +1,12 @@
 {
   "format": "TaleWeaver",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "adventure": {
     "origin_id": "20e23627-93ab-46a3-b93d-7fde43a15f62",
     "title": "Suburban Sabotage",
     "teaser": "Two hours until Grandma's inspection! Fix the sink, glue the Ming dish, and uncover a wild family plot.",
     "cover_appearance": "chaotic suburban kitchen, flooded sink, broken Ming vase, cartoon 90s adventure style, vibrant",
-    "version": "1.1.2",
+    "version": "1.2.0",
     "creator": "Jean Schmitz",
     "copyright": "Copyright (c) 2026 by Jean Schmitz",
     "license": "CC BY-NC 4.0",
@@ -51,9 +51,9 @@
     "selected_tone": {
       "id": "sitcom",
       "name": "Sitcom",
-      "description": "Comedic misunderstandings, playful pacing, and memorable banter.",
-      "instruction": "Favor witty dialogue, comic timing, and low-stakes chaos with charming setbacks.",
-      "image_url": "/assets/catalog/tones/sitcom_3b747e63.jpg"
+      "description": "Comedic misunderstandings, playful pacing and memorable banter.",
+      "instruction": "Favor witty dialogue, running gags, comic timing and low-stakes chaos. Setbacks are charming rather than cruel, and every scene ends on a beat that lands.",
+      "image_url": "/assets/catalog/tones/8e8440c6_sitcom.webp"
     },
     "narrator_voice": null,
     "audio_tracks": [
@@ -112,16 +112,161 @@
         "created_at": "2026-11-09T20:20:27+00:00"
       }
     ],
+    "cutscenes": [
+      {
+        "id": "INTRO",
+        "title": "Two Hours to Inspection",
+        "audio_track_id": "KITCHEN_TIMER_TICK",
+        "image_style": "Stylized RPG Art",
+        "slides": [
+          {
+            "id": "intro_1",
+            "passages": [
+              "Saturday, 3:30 PM. In two hours, Grandma Evelyn arrives with her white inspection gloves \u2014 and an eviction notice."
+            ],
+            "image_url": "assets/32b92b90_scene.webp",
+            "image_prompt": "A chaotic suburban kitchen in late afternoon sunlight, towering dirty dishes in the sink, murky water dripping from the pipe onto linoleum, a wall clock showing 3:30, wide 16:9 composition, no text, no lettering, no captions"
+          },
+          {
+            "id": "intro_2",
+            "passages": [
+              "Dad is wedged halfway under the leaking sink, sweating through his polo shirt. Mom has locked herself in her office, sobbing into her phone.",
+              "Upstairs, Tina slams her door. In the living room, Grandpa Joe grumbles in front of a dead TV."
+            ],
+            "image_url": "assets/8d77fe2d_scene.webp",
+            "image_prompt": "A panicked suburban dad in a polo shirt wedged under a leaking kitchen sink surrounded by puddles and towels, while a closed office door looms in the background, comedic cinematic framing, wide 16:9 composition, no text, no lettering, no captions"
+          },
+          {
+            "id": "intro_3",
+            "passages": [
+              "Ten-year-old Jack Miller is the last crisis manager standing.",
+              "Fix the sink. Bake the casserole in Grandma's heirloom Ming dish. And whatever you do \u2014 survive until six."
+            ],
+            "image_url": "assets/f0ce6029_scene.webp",
+            "image_prompt": "A determined ten-year-old boy in sneakers and a t-shirt standing in the middle of a messy suburban kitchen with hands on his hips, looking up at a ticking wall clock, warm dramatic afternoon light, wide 16:9 composition, no text, no lettering, no captions"
+          }
+        ]
+      },
+      {
+        "id": "SHOWDOWN",
+        "title": "Six O'Clock Sharp",
+        "audio_track_id": "MURKY_SUSPENSE",
+        "image_style": "Stylized RPG Art",
+        "slides": [
+          {
+            "id": "showdown_1",
+            "passages": [
+              "DING-DONG! The grandfather clock strikes six.",
+              "Tires crunch on the driveway, and the sharp click of expensive heels echoes down the hallway."
+            ],
+            "image_url": "assets/69e4a5b2_scene.webp",
+            "image_prompt": "A sleek black town car parked outside a suburban house at dusk, front door swinging open to cast a long shadow of a tall old woman in a fur coat and heels into the hallway, wide 16:9 composition, no text, no lettering, no captions"
+          },
+          {
+            "id": "showdown_2",
+            "passages": [
+              "Grandma Evelyn sweeps into the kitchen \u2014 fur coat, white inspection gloves, and eviction papers clutched in one hand."
+            ],
+            "image_url": "assets/5fc2016a_scene.webp",
+            "image_prompt": "An imposing wealthy grandmother in a fur coat and white inspection gloves standing in a suburban kitchen doorway holding legal eviction papers, icy glare, dramatic lighting, wide 16:9 composition, no text, no lettering, no captions"
+          },
+          {
+            "id": "showdown_3",
+            "passages": [
+              "Dad straightens his polo shirt. Mom grips her apron. Grandpa Joe watches from the table with a sly grin.",
+              "All eyes turn to Jack. It is time to face Grandma."
+            ],
+            "image_url": "assets/c25f6fcb_scene.webp",
+            "image_prompt": "A suburban family gathered nervously in a kitchen, modern style and clothes \u2014 sweating dad by the sink, anxious mom in business clothes by the table, grinning grandfather seated at the head, and a ten-year-old boy standing front and center facing the doorway, cinematic tension, wide 16:9 composition, no text, no lettering, no captions"
+          }
+        ]
+      },
+      {
+        "id": "VICTORY",
+        "title": "Home Sweet Sabotage",
+        "audio_track_id": null,
+        "image_style": "Stylized RPG Art",
+        "slides": [
+          {
+            "id": "victory_1",
+            "passages": [
+              "Grandma Evelyn's white-gloved finger glides across the gleaming sink \u2014 not a single drop of water, not a speck of dust.",
+              "From the oven wafts the unmistakable aroma of spiced casserole, bubbling inside the flawlessly mended Ming dish."
+            ],
+            "image_url": "assets/b0feffd7_scene.webp",
+            "image_prompt": "An imposing wealthy grandmother in a fur coat and white inspection gloves looking surprised as she inspects a spotless gleaming suburban kitchen sink while warm golden steam rises from a casserole dish in the oven behind her, Stylized RPG Art, wide 16:9 composition, no text, no lettering, no captions"
+          },
+          {
+            "id": "victory_2",
+            "passages": [
+              "Then Jack slides the Poolboy Blackmail Dossier across the counter. Grandma's icy composure cracks in half a second.",
+              "With a sharp sniff, she tucks the eviction notice back into her handbag and marches out into the twilight."
+            ],
+            "image_url": "assets/51c63c00_scene.webp",
+            "image_prompt": "A confident ten-year-old boy sliding a manila dossier folder across a kitchen counter toward a shocked wealthy grandmother in a fur coat, while his parents (no beard, mom in busines clothes) watch in amazed relief from the doorway, comedic dramatic lighting, Stylized RPG Art, wide 16:9 composition, no text, no lettering, no captions"
+          },
+          {
+            "id": "victory_3",
+            "passages": [
+              "The front door clicks shut. Dad collapses into a kitchen chair, Mom finally laughs through her tears, and Grandpa Joe raises a victorious mug.",
+              "The Miller house is saved \u2014 and nobody in the neighborhood will ever underestimate ten-year-old Jack Miller again."
+            ],
+            "image_url": "assets/36fc0af3_scene.webp",
+            "image_prompt": "A relieved suburban family celebrating together in a warm sunlit-turned-twilight kitchen around a steaming casserole on the table \u2014 laughing parents (no beard, mom in busines clothes), grinning grandfather raising a mug, and a proud ten-year-old boy smiling with his dog and cat nearby, Stylized RPG Art, wide 16:9 composition, no text, no lettering, no captions"
+          }
+        ]
+      },
+      {
+        "id": "DEFEAT",
+        "title": "Eviction at Six",
+        "audio_track_id": "MURKY_SUSPENSE",
+        "image_style": "Stylized RPG Art",
+        "slides": [
+          {
+            "id": "defeat_1",
+            "passages": [
+              "Grandma Evelyn's eyes narrow behind her glasses. A pipe drips onto the linoleum with a hollow, echoing plink.",
+              "The inspection glove comes away smudged, and the silence in the kitchen turns freezing cold."
+            ],
+            "image_url": "assets/ecdfd43d_scene.webp",
+            "image_prompt": "A stern wealthy grandmother in a fur coat holding up one white inspection glove with a dark smudge on the fingertip inside a chaotic suburban kitchen, leaking sink dripping in the background, cold dramatic shadows, Stylized RPG Art, wide 16:9 composition, no text, no lettering, no captions, no other persons"
+          },
+          {
+            "id": "defeat_2",
+            "passages": [
+              "Without a word, she stamps the eviction notice onto the kitchen counter right beside the cold stove.",
+              "Dad stares at his wrench. Mom buries her face in her hands. Even Grandpa Joe has run out of wisecracks."
+            ],
+            "image_url": "assets/85725636_scene.webp",
+            "image_prompt": "Official eviction papers slapped onto a cluttered suburban kitchen counter next to an empty cold stove, while a defeated dad (no beard) holds a wrench and a worried in mom in busines clothes looks down in dim evening light, Stylized RPG Art, wide 16:9 composition, no text, no lettering, no captions"
+          },
+          {
+            "id": "defeat_3",
+            "passages": [
+              "By Monday morning, cardboard boxes line the front porch. Buster whines softly by the red doghouse as the moving truck pulls up.",
+              "Six o'clock came and went \u2014 and Grandma Evelyn always collects."
+            ],
+            "image_url": "assets/14b9e6b8_scene.webp",
+            "image_prompt": "A suburban house front porch stacked with sealed cardboard moving boxes at dusk, a ten-year-old boy sitting on the steps, melancholic twilight atmosphere, Stylized RPG Art, wide 16:9 composition, no text, no lettering, no captions"
+          }
+        ]
+      }
+    ],
+    "intro_cutscene_id": "INTRO",
+    "win_cutscene_id": "VICTORY",
+    "game_over_cutscene_id": "DEFEAT",
     "audio_enabled": true,
+    "fast_travel_enabled": true,
+    "world_map_layout": null,
     "title_track_id": "KITCHEN_TIMER_TICK",
     "ui_theme": null,
     "selected_image_styles": [
       {
         "id": "cinematic-realism",
         "name": "Cinematic Realism",
-        "description": "Film-like composition with realistic lighting and depth.",
-        "instruction": "cinematic realism, volumetric lighting, detailed environment, film still composition",
-        "image_url": "/assets/catalog/styles/cinematic-realism_bd485f41.jpg"
+        "description": "Photorealistic film stills with motivated lighting and depth.",
+        "instruction": "cinematic photorealism, film still look, widescreen framing, motivated natural and practical lighting, volumetric light, rich but natural color grade, shallow depth of field, realistic materials and skin texture, fine film grain",
+        "image_url": "/assets/catalog/styles/2cb03a4a_cinematic-realism.webp"
       }
     ],
     "generate_scene_images": true,
@@ -168,6 +313,7 @@
       "calendar_max_unit": "Minutes"
     },
     "game_over_rules": null,
+    "npc_conversations": null,
     "allow_dynamic_items": false,
     "can_damage_npcs": false,
     "npcs_can_damage_protagonist": false,
@@ -236,6 +382,24 @@
     "starting_equipment": {}
   },
   "start_scene_id": "KITCHEN",
+  "sections": [
+    {
+      "id": "MAIN",
+      "label": "Suburban Sabotage",
+      "description": "",
+      "map_x": 50.0,
+      "map_y": 50.0,
+      "order_index": 0,
+      "status": "built",
+      "brief": "",
+      "summary": "",
+      "planned_links": [],
+      "generation_error": "",
+      "generation_notes": [],
+      "generation_settings": null,
+      "generated": null
+    }
+  ],
   "scenes": [
     {
       "id": "KITCHEN",
@@ -255,7 +419,10 @@
       "on_leave_scene_text": null,
       "helpers_script": null,
       "dynamic_zone": null,
-      "is_respawn_point": false
+      "is_respawn_point": false,
+      "section_id": "MAIN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
     },
     {
       "id": "BACKYARD",
@@ -276,7 +443,10 @@
       "on_leave_scene_text": null,
       "helpers_script": null,
       "dynamic_zone": null,
-      "is_respawn_point": false
+      "is_respawn_point": false,
+      "section_id": "MAIN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
     },
     {
       "id": "GRANDPAS_ROOM",
@@ -297,7 +467,10 @@
       "on_leave_scene_text": null,
       "helpers_script": null,
       "dynamic_zone": null,
-      "is_respawn_point": false
+      "is_respawn_point": false,
+      "section_id": "MAIN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
     },
     {
       "id": "HALLWAY",
@@ -317,7 +490,10 @@
       "on_leave_scene_text": null,
       "helpers_script": null,
       "dynamic_zone": null,
-      "is_respawn_point": false
+      "is_respawn_point": false,
+      "section_id": "MAIN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
     },
     {
       "id": "LIVING_ROOM",
@@ -338,7 +514,10 @@
       "on_leave_scene_text": null,
       "helpers_script": null,
       "dynamic_zone": null,
-      "is_respawn_point": false
+      "is_respawn_point": false,
+      "section_id": "MAIN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
     },
     {
       "id": "MOMS_OFFICE",
@@ -359,7 +538,10 @@
       "on_leave_scene_text": null,
       "helpers_script": null,
       "dynamic_zone": null,
-      "is_respawn_point": false
+      "is_respawn_point": false,
+      "section_id": "MAIN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
     },
     {
       "id": "SECRET_MANCAVE",
@@ -380,7 +562,10 @@
       "on_leave_scene_text": null,
       "helpers_script": null,
       "dynamic_zone": null,
-      "is_respawn_point": false
+      "is_respawn_point": false,
+      "section_id": "MAIN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
     },
     {
       "id": "TINAS_ROOM",
@@ -401,12 +586,15 @@
       "on_leave_scene_text": null,
       "helpers_script": null,
       "dynamic_zone": null,
-      "is_respawn_point": false
+      "is_respawn_point": false,
+      "section_id": "MAIN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
     }
   ],
   "exits": [
     {
-      "id": "01a1ccc5-d847-7895-b4bc-5a99eace1db4",
+      "id": "01a2121a-cf14-7b68-80f7-6b0af5728e51",
       "from_scene_id": "HALLWAY",
       "to_scene_id": "MOMS_OFFICE",
       "label": "the door to Mom's office",
@@ -414,6 +602,8 @@
       "is_locked": true,
       "is_revealed": false,
       "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
       "lock_description": "Mom has locked herself in. Behind the door you hear sniffling and furious typing - she will not open up for you.",
       "code_to_unlock": "",
       "item_to_unlock": "",
@@ -431,7 +621,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a1ccc5-d848-7015-9810-13147b9e6f37",
+      "id": "01a2121a-cf15-7a70-a3a9-ea553dd08b3c",
       "from_scene_id": "HALLWAY",
       "to_scene_id": "TINAS_ROOM",
       "label": "Wooden door",
@@ -439,6 +629,8 @@
       "is_locked": false,
       "is_revealed": true,
       "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
       "lock_description": null,
       "code_to_unlock": "",
       "item_to_unlock": "",
@@ -456,7 +648,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a1ccc5-d849-795b-939a-a98d51957a07",
+      "id": "01a2121a-cf16-7d87-9696-17842e677459",
       "from_scene_id": "KITCHEN",
       "to_scene_id": "LIVING_ROOM",
       "label": "the hallway arch",
@@ -464,6 +656,8 @@
       "is_locked": false,
       "is_revealed": true,
       "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
       "lock_description": "",
       "code_to_unlock": "",
       "item_to_unlock": "",
@@ -481,7 +675,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a1ccc5-d84a-7957-aea7-ed3cef6d076c",
+      "id": "01a2121a-cf17-7cc6-b25e-f2e605834f14",
       "from_scene_id": "KITCHEN",
       "to_scene_id": "BACKYARD",
       "label": "the patio sliding door",
@@ -489,6 +683,8 @@
       "is_locked": false,
       "is_revealed": true,
       "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
       "lock_description": "",
       "code_to_unlock": "",
       "item_to_unlock": "",
@@ -506,7 +702,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a1ccc5-d84b-7d56-83eb-eeca483b0a0f",
+      "id": "01a2121a-cf18-77af-81bc-5230843a6e5e",
       "from_scene_id": "KITCHEN",
       "to_scene_id": "HALLWAY",
       "label": "the narrow side corridor past the pantry",
@@ -514,6 +710,8 @@
       "is_locked": false,
       "is_revealed": true,
       "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
       "lock_description": null,
       "code_to_unlock": "",
       "item_to_unlock": "",
@@ -531,7 +729,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a1ccc5-d84c-73a5-a6ee-0d1ac592eff6",
+      "id": "01a2121a-cf19-7bb0-9b5c-53ba9f32551c",
       "from_scene_id": "LIVING_ROOM",
       "to_scene_id": "GRANDPAS_ROOM",
       "label": "the ground-floor guest room door",
@@ -539,6 +737,8 @@
       "is_locked": false,
       "is_revealed": true,
       "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
       "lock_description": "",
       "code_to_unlock": "",
       "item_to_unlock": "",
@@ -556,7 +756,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a1ccc5-d84d-76e3-bdda-5932ea65c85c",
+      "id": "01a2121a-cf1a-7deb-97c7-ab1a551c7b51",
       "from_scene_id": "LIVING_ROOM",
       "to_scene_id": "SECRET_MANCAVE",
       "label": "the hidden steel door behind the bookshelf",
@@ -564,6 +764,8 @@
       "is_locked": true,
       "is_revealed": false,
       "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
       "lock_description": "A heavy steel door hidden behind the bookshelf, secured with a reinforced keyhole.",
       "code_to_unlock": "",
       "item_to_unlock": "MANCAVE_KEY",
@@ -607,6 +809,7 @@
       "max_mana": 0,
       "stamina": 90,
       "max_stamina": 90,
+      "voice": "S7IsvAvEoDfui6GSZK3A",
       "is_attackable": false,
       "is_killable": false,
       "inventory": [],
@@ -673,6 +876,7 @@
       "max_mana": 0,
       "stamina": 85,
       "max_stamina": 85,
+      "voice": "Vs5CmVCVJwW4odQS2pVf",
       "is_attackable": false,
       "is_killable": false,
       "inventory": [],
@@ -741,7 +945,23 @@
       "is_attackable": false,
       "is_killable": false,
       "inventory": [
-        "MANCAVE_KEY"
+        {
+          "id": "MANCAVE_KEY",
+          "name": "Heavy Steel Door Key",
+          "description": "A heavy, jagged steel key with a skull keychain that unlocks the hidden door behind the living room bookshelf.",
+          "image_url": "/data/adventures/library/01a2121a-ccb9-7ed9-b77c-1cc651734f5d/088068ca_mancave-key.webp",
+          "item_type": "KEY",
+          "text_log_content": "A heavy, jagged steel key with a skull keychain that unlocks the hidden door behind the living room bookshelf.",
+          "stat_modifier_strength": 0,
+          "stat_modifier_dexterity": 0,
+          "stat_modifier_intelligence": 0,
+          "stat_modifier_wisdom": 0,
+          "stat_modifier_charisma": 0,
+          "stat_modifier_armor_class": 0,
+          "hp_change": 0,
+          "stamina_change": 0,
+          "mana_change": 0
+        }
       ],
       "metadata_json": {
         "special_actions": [],
@@ -2365,7 +2585,7 @@
       "is_active": true
     }
   ],
-  "init_script": "tw.time.set_minutes_per_tick(3)\ntw.time.allow_gm_time(False)\ntw.vars.set('kevin_active', False)\ntw.vars.set('kevin_gone', False)\ntw.vars.set('sink_fixed', False)\ntw.vars.set('casserole_baked', False)\ntw.vars.set('grandma_trapped', False)\ntw.vars.set('buster_gone', False)\ndef all_prepared():\n    return tw.vars.get('sink_fixed', False) and tw.flags.get('CASSEROLE_DONE') and tw.vars.get('kevin_gone', False) and tw.vars.get('grandma_trapped', False)\ndef check_victory():\n    # The win happens in the showdown when Grandma arrives; here Jack only learns he is ready.\n    if not all_prepared() or tw.vars.get('ready_announced', False) or tw.vars.get('grandma_arrived', False):\n        return\n    tw.vars.set('ready_announced', True)\n    tw.story.narrate('Everything is ready: the sink shines, Kevin is gone, the casserole bakes in the glued Ming dish and the Poolboy Blackmail Dossier is in place. Now Grandma can come! If you do not want to wait until 18:00, check the wall clock in the kitchen.')\ndef lure_cat_action():\n    if tw.vars.get('buster_gone', False):\n        return\n    tw.vars.set('buster_gone', True)\n    # The treats may still be carried (soft rule) or already lie in the backyard (dropped).\n    tw.objects.destroy('CAT_TREATS')\n    tw.npcs.move('CAT_WHISKERS', 'BACKYARD')\n    tw.npcs.hide('CAT_WHISKERS')\n    tw.npcs.hide('DOG_BUSTER')\n    tw.objects.reveal('MEATY_BONE')\n    tw.story.narrate('Drawn by the irresistible scent of crunchy catnip, Mr. Whiskers bolts into the backyard! Buster the bulldog loses his mind, abandons his meaty bone, and chases the cat barking wildly through the garden hedge!')\ndef on_tina_dialog(answ):\n    if answ == 0:\n        tw.player.damage(2)\n        tw.npcs.say('TINA', 'Get out of my room, you little dork!')\n        tw.story.narrate('Tina hurls a heavy decorative pillow right at your face (-2 HP).')\n        return\n    if answ == 1:\n        tw.npcs.say('TINA', 'Nice try! Mom locked herself in her office until five.')\n        return\n    if answ == 2:\n        start_tina_drama()\n\n\ndef start_tina_drama():\n    # Tina drinks the can, wherever it is (Jack's hands or already hers after a handover).\n    tw.objects.destroy('FIZZY_DRINK')\n    tw.vars.set('tina_bribed', True)\n    tw.npcs.say('TINA', 'OMG, Pink Glitter Zero! Step back and watch a master of teenage drama at work...')\n\n    # Act 1: Tina stages the drama in the hallway; Jack follows her down. Mom is still inside.\n    tw.npcs.move('TINA', 'HALLWAY', \"wailing in front of Mom's office door, clutching a smoking hair straightener\")\n    tw.scene.teleport('HALLWAY')\n    if tw.vars.get('kevin_active', False) and not tw.vars.get('kevin_gone', False):\n        tw.npcs.move_to_player('KEVIN', 'gawking at the drama with his mouth wide open')\n    tw.story.narrate(\"Tina storms down the stairs, drops to her knees in front of Mom's locked office door and takes a deep breath. You follow her into the hallway just in time.\")\n    tw.npcs.say('TINA', 'MOOOOM! HELP! MY HAIR STRAIGHTENER EXPLODED AND MY EYEBROWS ARE GONE!')\n\n    # Act 2 follows right away: the client continues the scene, the narration tells the\n    # rattling key, and only then Mom bursts out (callback), so she appears after the scream.\n    tw.story.direct(\n        \"Tina keeps wailing in front of Mom's locked office door. Inside the office a chair scrapes \"\n        \"over the floor and a key starts rattling in the lock. Mom has NOT come out yet: end the \"\n        \"narration right before the door opens.\",\n        after='mom_bursts_out'\n    )\n\n\ndef mom_bursts_out():\n    tw.exits.unlock('HALLWAY', 'MOMS_OFFICE')\n    tw.npcs.move('MOM', 'HALLWAY', \"kneeling next to Tina and inspecting her eyebrows in total panic\")\n    tw.objects.reveal('TINAS_DIARY')\n    if tw.scene.id == 'HALLWAY':\n        tw.story.narrate(\"The office door flies open and Mom rushes out in total panic, leaving the door wide open behind her.\")\n        tw.npcs.say('MOM', 'Tina?! Oh my God, let me see! Where does it hurt, sweetheart?!')\n    else:\n        tw.story.narrate(\"From the hallway you hear Mom's office door bang open, and her panicked voice joins Tina's wailing.\")\n    if tw.scene.id == 'TINAS_ROOM':\n        tw.story.narrate(\"With Tina gone, you spot her secret diary lying on the unmade bed.\")\n    else:\n        tw.story.narrate(\"Upstairs, Tina's bedroom now stands empty - and in her hurry she left her secret diary lying on the bed.\")\n\n\ndef on_tina_drink_deal(answ):\n    if answ == 0:\n        start_tina_drama()\n        return\n    # No deal named: Tina is suspicious and hands the can back, so the puzzle stays solvable.\n    tw.npcs.give_to_player('TINA', 'FIZZY_DRINK')\n    tw.npcs.say('TINA', 'A gift? From you? Nobody gives me stuff for free. Come back when you know what you want, dork.')\n\ndef grandma_arrives():\n    # Shared by the 18:00 time event and the kitchen clock; runs only once.\n    if tw.vars.get('grandma_arrived', False):\n        return\n    tw.vars.set('grandma_arrived', True)\n    # The verdict is fixed at the moment she walks in; the game ends after her reaction.\n    tw.vars.set('grandma_ready', bool(all_prepared()))\n\n    # Showdown: Jack and the whole household gather in the kitchen.\n    tw.scene.teleport('KITCHEN')\n    showdown_npcs = [\n        ('DAD', 'standing proudly next to the gleaming, dry kitchen sink'),\n        ('MOM', 'nervously smoothing her apron by the dining table'),\n        ('TINA', 'leaning against the fridge, filming everything on her phone'),\n        ('GRANDPA_JOE', 'sitting at the head of the dining table with a sly grin'),\n    ]\n    for npc_id, position in showdown_npcs:\n        tw.npcs.move(npc_id, 'KITCHEN', position)\n    if tw.vars.get('kevin_active', False) and not tw.vars.get('kevin_gone', False):\n        tw.npcs.move('KEVIN', 'KITCHEN', 'munching a stolen bread roll in the corner')\n    tw.npcs.move('GRANDMA', 'KITCHEN', 'standing in the kitchen doorway in her fur coat, eviction papers in hand')\n    tw.npcs.reveal('GRANDMA')\n    tw.story.narrate('DING-DONG! 18:00 sharp. The whole family hurries into the kitchen as the front door swings open and the click of expensive heels echoes through the hallway. Grandma Evelyn sweeps in, eviction papers in her gloved hand, and lets her icy gaze wander over the kitchen...')\n\n    opened = tw.dialog.choose(\n        'Grandma Evelyn is standing in the kitchen. All eyes are on you, Jack.',\n        ['Face Grandma'],\n        on_choice='on_grandma_showdown',\n        speaker='Grandma',\n    )\n    if not opened:\n        start_showdown()\n\ndef on_grandma_showdown(answ):\n    start_showdown()\n\ndef start_showdown():\n    # Grandma reacts in the next narration; only then grandma_verdict ends the game.\n    if tw.vars.get('grandma_ready', False):\n        tw.npcs.say_directed(\n            'GRANDMA',\n            'inspects the spotless sink and her Ming dish in the oven, about to find something to complain about, '\n            'then spots the Poolboy Blackmail Dossier on the table: photos of her and Poolboy Raul clipped to Paragraph 7 '\n            'of her Marriage Contract. She is utterly shocked and stammers in disbelief',\n            after='grandma_verdict',\n        )\n    else:\n        tw.npcs.say_directed(\n            'GRANDMA',\n            'looks around the kitchen, surprised and delighted at how badly the Millers failed, and points out with '\n            'cruel glee everything that is not ready for her inspection',\n            after='grandma_verdict',\n        )\n\ndef grandma_verdict():\n    if tw.vars.get('grandma_ready', False):\n        tw.vars.set('grandma_showdown_won', True)\n        tw.npcs.say('GRANDMA', 'Fine! FINE! Keep the house, and Joe can stay here forever! Just... burn those photos!')\n        tw.game.win('18:00 sharp: Grandma is completely checkmated by the spotless kitchen AND the Poolboy Blackmail Dossier! She tears up the eviction notice, signs the house over to Dad and flees into the night.')\n    else:\n        tw.vars.set('grandma_failed', True)\n        tw.npcs.say('GRANDMA', 'Just as I expected! An absolute pigsty, and no leverage to stop me! Pack your bags, Millers, I am selling this house and shipping Joe to Shady Pines tonight!')\n        tw.game.game_over('18:00 sharp: Grandma stands in the kitchen with the eviction papers. You are grounded until 2035!')\n\ndef on_clock_skip(answ):\n    if answ != 0:\n        tw.story.narrate('You leave the clock alone. Every minute counts, so back to work!')\n        return\n    # Jump straight to Grandma's arrival; time events would only fire after the next narration.\n    if tw.time.now < 120:\n        tw.time.set(120)\n    tw.story.narrate('You flop down at the kitchen table and stare at the wall clock until its hands finally crawl to 18:00...')\n    grandma_arrives()",
+  "init_script": "tw.time.set_minutes_per_tick(3)\ntw.time.allow_gm_time(False)\ntw.vars.set('kevin_active', False)\ntw.vars.set('kevin_gone', False)\ntw.vars.set('sink_fixed', False)\ntw.vars.set('casserole_baked', False)\ntw.vars.set('grandma_trapped', False)\ntw.vars.set('buster_gone', False)\ndef all_prepared():\n    return tw.vars.get('sink_fixed', False) and tw.flags.get('CASSEROLE_DONE') and tw.vars.get('kevin_gone', False) and tw.vars.get('grandma_trapped', False)\ndef check_victory():\n    # The win happens in the showdown when Grandma arrives; here Jack only learns he is ready.\n    if not all_prepared() or tw.vars.get('ready_announced', False) or tw.vars.get('grandma_arrived', False):\n        return\n    tw.vars.set('ready_announced', True)\n    tw.story.narrate('Everything is ready: the sink shines, Kevin is gone, the casserole bakes in the glued Ming dish and the Poolboy Blackmail Dossier is in place. Now Grandma can come! If you do not want to wait until 18:00, check the wall clock in the kitchen.')\ndef lure_cat_action():\n    if tw.vars.get('buster_gone', False):\n        return\n    tw.vars.set('buster_gone', True)\n    # The treats may still be carried (soft rule) or already lie in the backyard (dropped).\n    tw.objects.destroy('CAT_TREATS')\n    tw.npcs.move('CAT_WHISKERS', 'BACKYARD')\n    tw.npcs.hide('CAT_WHISKERS')\n    tw.npcs.hide('DOG_BUSTER')\n    tw.objects.reveal('MEATY_BONE')\n    tw.story.narrate('Drawn by the irresistible scent of crunchy catnip, Mr. Whiskers bolts into the backyard! Buster the bulldog loses his mind, abandons his meaty bone, and chases the cat barking wildly through the garden hedge!')\ndef on_tina_dialog(answ):\n    if answ == 0:\n        tw.player.damage(2)\n        tw.npcs.say('TINA', 'Get out of my room, you little dork!')\n        tw.story.narrate('Tina hurls a heavy decorative pillow right at your face (-2 HP).')\n        return\n    if answ == 1:\n        tw.npcs.say('TINA', 'Nice try! Mom locked herself in her office until five.')\n        return\n    if answ == 2:\n        start_tina_drama()\n\n\ndef start_tina_drama():\n    # Tina drinks the can, wherever it is (Jack's hands or already hers after a handover).\n    tw.objects.destroy('FIZZY_DRINK')\n    tw.vars.set('tina_bribed', True)\n    tw.npcs.say('TINA', 'OMG, Pink Glitter Zero! Step back and watch a master of teenage drama at work...')\n\n    # Act 1: Tina stages the drama in the hallway; Jack follows her down. Mom is still inside.\n    tw.npcs.move('TINA', 'HALLWAY', \"wailing in front of Mom's office door, clutching a smoking hair straightener\")\n    tw.scene.teleport('HALLWAY')\n    if tw.vars.get('kevin_active', False) and not tw.vars.get('kevin_gone', False):\n        tw.npcs.move_to_player('KEVIN', 'gawking at the drama with his mouth wide open')\n    tw.story.narrate(\"Tina storms down the stairs, drops to her knees in front of Mom's locked office door and takes a deep breath. You follow her into the hallway just in time.\")\n    tw.npcs.say('TINA', 'MOOOOM! HELP! MY HAIR STRAIGHTENER EXPLODED AND MY EYEBROWS ARE GONE!')\n\n    # Act 2 follows right away: the client continues the scene, the narration tells the\n    # rattling key, and only then Mom bursts out (callback), so she appears after the scream.\n    tw.story.direct(\n        \"Tina keeps wailing in front of Mom's locked office door. Inside the office a chair scrapes \"\n        \"over the floor and a key starts rattling in the lock. Mom has NOT come out yet: end the \"\n        \"narration right before the door opens.\",\n        after='mom_bursts_out'\n    )\n\n\ndef mom_bursts_out():\n    tw.exits.unlock('HALLWAY', 'MOMS_OFFICE')\n    tw.npcs.move('MOM', 'HALLWAY', \"kneeling next to Tina and inspecting her eyebrows in total panic\")\n    tw.objects.reveal('TINAS_DIARY')\n    if tw.scene.id == 'HALLWAY':\n        tw.story.narrate(\"The office door flies open and Mom rushes out in total panic, leaving the door wide open behind her.\")\n        tw.npcs.say('MOM', 'Tina?! Oh my God, let me see! Where does it hurt, sweetheart?!')\n    else:\n        tw.story.narrate(\"From the hallway you hear Mom's office door bang open, and her panicked voice joins Tina's wailing.\")\n    if tw.scene.id == 'TINAS_ROOM':\n        tw.story.narrate(\"With Tina gone, you spot her secret diary lying on the unmade bed.\")\n    else:\n        tw.story.narrate(\"Upstairs, Tina's bedroom now stands empty - and in her hurry she left her secret diary lying on the bed.\")\n\n\ndef on_tina_drink_deal(answ):\n    if answ == 0:\n        start_tina_drama()\n        return\n    # No deal named: Tina is suspicious and hands the can back, so the puzzle stays solvable.\n    tw.npcs.give_to_player('TINA', 'FIZZY_DRINK')\n    tw.npcs.say('TINA', 'A gift? From you? Nobody gives me stuff for free. Come back when you know what you want, dork.')\n\ndef grandma_arrives():\n    # Shared by the 18:00 time event and the kitchen clock; runs only once.\n    if tw.vars.get('grandma_arrived', False):\n        return\n    tw.vars.set('grandma_arrived', True)\n    # The verdict is fixed at the moment she walks in; the game ends after her reaction.\n    tw.vars.set('grandma_ready', bool(all_prepared()))\n    tw.cutscene.play('SHOWDOWN')\n\n    # Showdown: Jack and the whole household gather in the kitchen.\n    tw.scene.teleport('KITCHEN')\n    showdown_npcs = [\n        ('DAD', 'standing proudly next to the gleaming, dry kitchen sink'),\n        ('MOM', 'nervously smoothing her apron by the dining table'),\n        ('TINA', 'leaning against the fridge, filming everything on her phone'),\n        ('GRANDPA_JOE', 'sitting at the head of the dining table with a sly grin'),\n    ]\n    for npc_id, position in showdown_npcs:\n        tw.npcs.move(npc_id, 'KITCHEN', position)\n    if tw.vars.get('kevin_active', False) and not tw.vars.get('kevin_gone', False):\n        tw.npcs.move('KEVIN', 'KITCHEN', 'munching a stolen bread roll in the corner')\n    tw.npcs.move('GRANDMA', 'KITCHEN', 'standing in the kitchen doorway in her fur coat, eviction papers in hand')\n    tw.npcs.reveal('GRANDMA')\n    tw.story.narrate('DING-DONG! 18:00 sharp. The whole family hurries into the kitchen as the front door swings open and the click of expensive heels echoes through the hallway. Grandma Evelyn sweeps in, eviction papers in her gloved hand, and lets her icy gaze wander over the kitchen...')\n\n    opened = tw.dialog.choose(\n        'Grandma Evelyn is standing in the kitchen. All eyes are on you, Jack.',\n        ['Face Grandma'],\n        on_choice='on_grandma_showdown',\n        speaker='Grandma',\n    )\n    if not opened:\n        start_showdown()\n\ndef on_grandma_showdown(answ):\n    start_showdown()\n\ndef start_showdown():\n    # Grandma reacts in the next narration; only then grandma_verdict ends the game.\n    if tw.vars.get('grandma_ready', False):\n        tw.npcs.say_directed(\n            'GRANDMA',\n            'inspects the spotless sink and her Ming dish in the oven, about to find something to complain about, '\n            'then spots the Poolboy Blackmail Dossier on the table: photos of her and Poolboy Raul clipped to Paragraph 7 '\n            'of her Marriage Contract. She is utterly shocked and stammers in disbelief',\n            after='grandma_verdict',\n        )\n    else:\n        tw.npcs.say_directed(\n            'GRANDMA',\n            'looks around the kitchen, surprised and delighted at how badly the Millers failed, and points out with '\n            'cruel glee everything that is not ready for her inspection',\n            after='grandma_verdict',\n        )\n\ndef grandma_verdict():\n    if tw.vars.get('grandma_ready', False):\n        tw.vars.set('grandma_showdown_won', True)\n        tw.npcs.say('GRANDMA', 'Fine! FINE! Keep the house, and Joe can stay here forever! Just... burn those photos!')\n        tw.game.win('18:00 sharp: Grandma is completely checkmated by the spotless kitchen AND the Poolboy Blackmail Dossier! She tears up the eviction notice, signs the house over to Dad and flees into the night.')\n    else:\n        tw.vars.set('grandma_failed', True)\n        tw.npcs.say('GRANDMA', 'Just as I expected! An absolute pigsty, and no leverage to stop me! Pack your bags, Millers, I am selling this house and shipping Joe to Shady Pines tonight!')\n        tw.game.game_over('18:00 sharp: Grandma stands in the kitchen with the eviction papers. You are grounded until 2035!')\n\ndef on_clock_skip(answ):\n    if answ != 0:\n        tw.story.narrate('You leave the clock alone. Every minute counts, so back to work!')\n        return\n    # Jump straight to Grandma's arrival; time events would only fire after the next narration.\n    if tw.time.now < 120:\n        tw.time.set(120)\n    tw.story.narrate('You flop down at the kitchen table and stare at the wall clock until its hands finally crawl to 18:00...')\n    grandma_arrives()",
   "dynamic_generation": {
     "scene_image_mode": "simple",
     "npc_image_mode": "simple",
