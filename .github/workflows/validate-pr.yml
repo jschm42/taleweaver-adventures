@@ -1,0 +1,37 @@
+name: Validate PR
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ensure no .adz bundles are tracked
+        run: |
+          tracked_adz="$(git ls-files '*.adz')"
+          if [ -n "$tracked_adz" ]; then
+            echo "error: .adz bundles must not be committed:" >&2
+            echo "$tracked_adz" >&2
+            exit 1
+          fi
+
+      - name: Validate adventures and library.json
+        run: python scripts/add_adventure.py --check
+
+      - name: Check Bash helper syntax
+        run: bash -n scripts/update-library.sh
