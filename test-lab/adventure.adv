@@ -1,12 +1,12 @@
 {
   "format": "TaleWeaver",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "adventure": {
     "origin_id": "24ea7f1e-4100-4693-b352-21c8ad5ae3bc",
     "title": "Test-Lab",
     "teaser": "A dedicated testing facility built to explore and benchmark TaleWeaver's engine capabilities\u2014from reactive storytelling and tactical combat to complex world puzzles and in-game image generation.",
     "cover_appearance": "clean stone and brass testing laboratory, workbench with gears, training arena doors, warm lighting",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "creator": "Jean Schmitz",
     "copyright": "Copyright (c) 2026 by Jean Schmitz",
     "license": "CC BY-NC 4.0",
@@ -15,7 +15,7 @@
     "original_prompt": "Purpose: This is a compact, replayable QA sandbox, not a story-driven adventure. Create exactly three scenes: SOCIAL_HALL, WORKSHOP and COMBAT_ARENA. Start the protagonist in SOCIAL_HALL. Create all named entities with the exact IDs below. Keep scenes connected and revisitable. Do not add extra scenes, hostile encounters, complex puzzles, timers, quests, hidden victory conditions or a mandatory narrative twist. The tester decides when to stop; do not end the game automatically on defeating an NPC or taking an item. Describe everything plainly so observations are easy to check against game state.\n\nGeneration: Enable Event Scripts and use Strict Adherence. NPC conversations are free-form GM narration; the test panel below is a separate deterministic choice dialog. Do not claim that unscripted NPC-to-NPC discussion or NPC combat ability selection is deterministic. Five non-hostile, non-attackable characters share SOCIAL_HALL; two different, attackable, initially passive opponents share COMBAT_ARENA. Both may be spoken to before combat. All items named in inventory and container lists must exist as actual objects, not just descriptions.\n\n[World]\nintro: You enter a small testing facility. Its three rooms are built for conversation, interaction and combat experiments.\nwin: The tester voluntarily finishes after exploring the lab.\nlose: The protagonist is defeated in combat.\ninit_script: |\n  tw.vars.set('panel_result', 'none')\n  def panel_choice(index):\n      if index == 0:\n          tw.vars.set('panel_result', 'discussion')\n          tw.npcs.say('NORA', 'The witness says the door was open.')\n          tw.npcs.say('BRAM', 'Then why was the key still in my pocket?')\n          tw.story.system_message('Panel result: discussion')\n      elif index == 1:\n          tw.vars.set('panel_result', 'bless')\n          tw.player.add_status_effect('Blessed')\n          tw.story.system_message('Blessed added. Use the panel again to remove it.')\n      elif index == 2:\n          tw.vars.set('panel_result', 'clear')\n          tw.player.remove_status_effect('Blessed')\n          tw.story.system_message('Blessed removed if present.')\n      elif index == 3:\n          tw.vars.set('panel_result', 'token')\n          tw.story.system_message('Token option selected; the token remains in inventory.')\n      else:\n          tw.story.system_message('No changes.')\n\n[Protagonist] Alex Vale\nrole: A test operator equipped for melee, magic, healing and conversation.\nhp: 100\nmana: 60\nstamina: 100\nstr: 14\ndex: 14\nint: 14\nwis: 12\ncha: 12\nac: 12\ninventory: TEST_SWORD, TEST_ARMOR, HEALING_VIAL_A, HEALING_VIAL_B, MANA_VIAL, STAMINA_VIAL\nweapon: TEST_SWORD\narmor: TEST_ARMOR\n  [Ability: ARC_BOLT] Arc Bolt\n  kind: ATTACK\n  category: MAGIC\n  cost: mana 5\n  damage: 2d6\n  locked: no\n  A straightforward magical attack for testing resource cost, hit rolls and damage.\n  [Ability: HEAVY_STRIKE] Heavy Strike\n  kind: ATTACK\n  category: MELEE\n  cost: stamina 8\n  damage: 1d8+2\n  locked: no\n  A melee special distinct from the basic weapon attack.\n  [Ability: MEND] Mend\n  kind: HEAL\n  category: MAGIC\n  cost: mana 6\n  damage: 1d8+4\n  locked: no\n  Heals the caster; verify that the generated effect targets self and restores HP.\n  [Ability: BATTLE_GUARD] Battle Guard\n  kind: UTILITY\n  category: MAGIC\n  cost: mana 4\n  locked: no\n  Set its structured special-action effects to [{\"target\":\"self\",\"stat\":\"armor_class\",\"amount\":\"+2\"}]. On a successful roll this is a combat-only stat buff. Do not merely describe it; inspect the generated effects array.\n\n[Scene: SOCIAL_HALL] Conversation Hall\nA round table, five chairs, the test panel and a clear door to the workshop. All five social NPCs start and remain in this room. They know one another, disagree and may address one another naturally. Respond distinctly to the protagonist and to each other, without turning every exchange into a group monologue.\n\n[NPC: NORA] Nora Quill\nin: SOCIAL_HALL\ntype: HUMANOID\nattack: passive\nattackable: no\nkillable: no\nAn older archivist in ink-stained sleeves, with a meticulous bun and round spectacles. Precise, courteous and skeptical; she asks for sources. She thinks the workshop's door was open and distrusts Bram's memory. Speaks in carefully qualified sentences. Sample: \"I wrote down what I saw, not what I thought I saw.\"\n\n[NPC: BRAM] Bram Ironhand\nin: SOCIAL_HALL\ntype: HUMANOID\nattack: passive\nattackable: no\nkillable: no\nA broad mechanic with a braided beard, burn scars and a battered leather apron. Blunt and protective, but quick to admit a mistake when shown evidence. He says he had the key all morning and finds Nora's certainty irritating. Sample: \"Ask me straight. I'll answer straight.\"\n\n[NPC: PIP] Pip Fen\nin: SOCIAL_HALL\ntype: HUMANOID\nattack: passive\nattackable: no\nkillable: no\nA young courier with unevenly cut hair, a bright scarf and mud on one boot. Eager, impulsive and easily distracted; jokes when nervous. Pip saw a shadow but is unsure whose. Tries to get both Nora and Bram to listen. Sample: \"I saw someone, I think. Can I start again?\"\n\n[NPC: VESPER] Vesper Glass\nin: SOCIAL_HALL\ntype: HUMANOID\nattack: passive\nattackable: no\nkillable: no\nA poised diplomat wearing a dark high-collared coat and a silver ear cuff. Patient, indirect and attentive to disagreements; values preserving relationships over settling every fact. Quietly suspects Pip knows more but does not pressure them. Sample: \"Perhaps each of you noticed a different part.\"\n\n[NPC: UNIT_SEVEN] Unit Seven\nin: SOCIAL_HALL\ntype: BEING\nattack: passive\nattackable: no\nkillable: no\nA brass-and-ceramic automaton with one blue lens and a cracked enamel nameplate. Literal, dryly funny and sincere; asks for clarification when a statement is ambiguous, but can learn within a conversation. It recorded a sound, not an image. Sample: \"Clarification: was the door open, or merely not closed?\"\n\n[Item: TEST_PANEL] Test Panel\nin: SOCIAL_HALL\ntype: STATIC\nportable: no\nA clearly labelled panel. Interacting opens a repeatable choice dialog. It is separate from the five NPCs so ordinary chat does not unexpectedly open a modal.\non_interact: |\n  tw.dialog.choose('Choose a test.', ['Run a scripted two-NPC exchange', 'Add Blessed', 'Remove Blessed', {'label': 'Use the research token option', 'visible_if': \"tw.player.has_item('RESEARCH_TOKEN')\"}, 'Leave unchanged'], on_choice='panel_choice', speaker='Test Panel')\n\n[Scene: WORKSHOP] Object Workshop\nA tidy bench for item, lock, readable, crafting and switch tests. None of these test objects is decorative: each is a separate interactive world object.\n\n[Exit: SOCIAL_HALL <-> WORKSHOP] workshop door\nA normal, unlocked two-way exit.\n\n[Exit: WORKSHOP <-> COMBAT_ARENA] keyed arena door\nlocked: yes\nkey_item: ARENA_KEY\nA two-way locked exit opened with the arena key. The protagonist can return after opening it.\n\n[Exit: SOCIAL_HALL <-> COMBAT_ARENA] switch-controlled shortcut\nlocked: yes\nguard: tw.flags.get('SHORTCUT_POWERED', False)\nA separate locked two-way shortcut. The switch is in WORKSHOP. Test failure before activating it and access afterward; the key-operated arena door remains the independent route. Ensure the reverse exit does not trap the player.\n\n[Container: SUPPLY_CRATE] Supply Crate\nin: WORKSHOP\ncontains: ARENA_KEY, BRASS_ROD, RESEARCH_TOKEN\nAn unlocked container. Opening shows its contents; the tester must take them separately.\n\n[Container: CODE_BOX] Code Box\nin: WORKSHOP\ncode: 4217\ncontains: COPPER_WIRE\nA locked container for both wrong-code and correct-code tests. This is intentionally not a puzzle: the test manual gives 4217 openly.\n\n[Readable: BENCH_NOTE] Bench Note\nin: WORKSHOP\nportable: yes\ntext: QA NOTE: Box code 4217. Combine the brass rod and copper wire into a test probe. The switch powers the hall-to-arena shortcut. The crate also holds a token used by the panel.\nA readable, portable note for inspect, read, take and drop tests.\n\n[Item: ARENA_KEY] Arena Key\ntype: KEY\nA real item held in the supply crate; it unlocks the keyed arena door.\n\n[Item: RESEARCH_TOKEN] Research Token\ntype: PICKABLE\nA metal token held in the supply crate. Carrying it reveals the additional test-panel choice; selecting that choice does not consume it.\n\n[Item: BRASS_ROD] Brass Rod\ntype: PICKABLE\nA distinct crafting ingredient held in the supply crate.\n\n[Item: COPPER_WIRE] Copper Wire\ntype: PICKABLE\nA distinct crafting ingredient held in the code box.\n\n[Item: TEST_PROBE] Test Probe\ntype: CONSTRUCTABLE\ncombine: BRASS_ROD + COPPER_WIRE\nA crafted diagnostic tool. Combine the two distinct ingredients from the player's inventory; they are consumed and the probe appears in inventory. The probe is not a weapon and is not needed for progress.\n\n[Switch: SHORTCUT_SWITCH] Shortcut Switch\nin: WORKSHOP\nstates: OFF, ON\ninitial: OFF\ntransition: OFF -> ON\ntransition: ON -> OFF\noutcome: ON -> flag: SHORTCUT_POWERED\nA two-position switch. Turning it ON sets the shortcut flag. OFF is available for a transition test but does not clear that flag; the shortcut remains available after first activation. Do not add extra unlock requirements.\n\n[Item: SECRET_MARKER] Hidden Marker\nin: WORKSHOP\ntype: PICKABLE\nhidden: yes\nreveal: The tester searches the underside of the workbench.\nA hidden object for search, reveal and pickup testing; entirely optional.\n\n[Scene: COMBAT_ARENA] Combat Arena\nA padded training arena with two distinct opponents. Both begin passive and attackable, with their own abilities and real inventory loot. Allow a conversation before the tester deliberately attacks. Do not start combat on entering the room. Their special-action use depends on combat AI and chance; observing every special may take multiple fights or fresh sessions.\n\n[NPC: TRAINING_GUARD] Training Guard Harlan\nin: COMBAT_ARENA\ntype: HUMANOID\nhp: 65\nmana: 0\nstamina: 100\nattack: passive\nattackable: yes\nkillable: yes\nspecial_chance: 85\ninventory: GUARD_BANDAGE, GUARD_BADGE, GUARD_SWORD\nweapon: GUARD_SWORD\nA disciplined, broad-shouldered guard in a dented training helm. Before combat he calmly explains that the bout begins when the tester attacks. He prefers a melee strike and protects himself. Each listed inventory object is real loot, not flavor.\n  [Ability: GUARD_BASH] Shield Bash\n  kind: ATTACK\n  category: MELEE\n  cost: stamina 5\n  damage: 1d6+1\n  A melee special.\n  [Ability: GUARD_STANCE] Guard Stance\n  kind: UTILITY\n  category: MELEE\n  cost: stamina 4\n  Set structured effects to [{\"target\":\"self\",\"stat\":\"armor_class\",\"amount\":\"+2\"}] so success modifies combat AC for the fight.\n\n[NPC: SPARK_MAGE] Spark Mage Ilya\nin: COMBAT_ARENA\ntype: HUMANOID\nhp: 55\nmana: 50\nstamina: 80\nattack: passive\nattackable: yes\nkillable: yes\nspecial_chance: 85\ninventory: MAGE_VIAL, MAGE_CHARM\nA wiry mage with a blue-streaked braid and a singed glove. Friendly before a bout, competitive during it. Uses magical damage and self-healing. Each listed inventory object is real loot, not flavor.\n  [Ability: SPARK_SHOT] Spark Shot\n  kind: ATTACK\n  category: MAGIC\n  cost: mana 5\n  damage: 1d6+2\n  A magical attack.\n  [Ability: MAGE_MEND] Mage Mend\n  kind: HEAL\n  category: MAGIC\n  cost: mana 6\n  damage: 1d8+3\n  Heals the mage. Configure self-targeted positive HP effect; the AI considers self-healing below its HP threshold.\n\n[Weapon: TEST_SWORD] Practice Sword\ndamage: 1d8\ncost: stamina 5\nThe protagonist's equipped, usable weapon.\n\n[Item: TEST_ARMOR] Padded Armor\ntype: WEARABLE\nslots: Chest\nbonus: ac+2\nThe protagonist's wearable armor; verify the equipped slot and actual AC in the generated game.\n\n[Item: HEALING_VIAL_A] Healing Vial A\ntype: CONSUMABLE\nheal: 25\nA real single-use HP-restoring item.\n\n[Item: HEALING_VIAL_B] Healing Vial B\ntype: CONSUMABLE\nheal: 25\nA separate real single-use HP-restoring item with its own ID.\n\n[Item: MANA_VIAL] Mana Vial\ntype: CONSUMABLE\nmana: 20\nA single-use mana-restoring item.\n\n[Item: STAMINA_VIAL] Stamina Vial\ntype: CONSUMABLE\nstamina: 25\nA single-use stamina-restoring item.\n\n[Weapon: GUARD_SWORD] Guard's Training Sword\ndamage: 1d6\ncost: stamina 4\nThe guard's equipped weapon and inventory loot. Do not duplicate this object elsewhere.\n\n[Item: GUARD_BANDAGE] Guard's Healing Vial\ntype: CONSUMABLE\nheal: 15\nAn actual item in the guard's inventory and post-combat loot.\n\n[Item: GUARD_BADGE] Guard Badge\ntype: PICKABLE\nAn actual item in the guard's inventory and post-combat loot.\n\n[Item: MAGE_VIAL] Mage's Mana Vial\ntype: CONSUMABLE\nmana: 15\nAn actual item in the mage's inventory and post-combat loot.\n\n[Item: MAGE_CHARM] Mage's Charm\ntype: WEARABLE\nslots: Neck\nbonus: int+1\nAn actual wearable item in the mage's inventory and post-combat loot.",
     "image_url": "assets/f751ce8c_cover.webp",
     "rule_enforcement_mode": "rpg",
-    "sequence_progression_mode": "dynamic",
+    "sequence_progression_mode": "linear",
     "dynamic_generation": {
       "scene_image_mode": "simple",
       "npc_image_mode": "simple",
@@ -382,6 +382,8 @@
       }
     ],
     "intro_cutscene_id": "TEST_LAB_INTRO",
+    "win_cutscene_id": null,
+    "game_over_cutscene_id": null,
     "audio_enabled": true,
     "fast_travel_enabled": true,
     "world_map_layout": {
@@ -433,9 +435,9 @@
     "intro_text": "Welcome to the Test-Lab!\n\nThis is not a story but a workbench: \nthe lab serves quality assurance and is a playground for the features of the TaleWeaver engine. Each room isolates one area so you can try it, break it and try it again.\n\nThe Conversation Hall is for NPC dialog, the Object Workshop for containers, locks, readable notes and crafting, and the Switch Lab for switches and the effects they trigger. The Combat Arena tests turn-based combat against passive sparring partners, and in the Teleportation Lab Professor Pip Fenwick is waiting to demonstrate scripted teleports.\n\nNothing here ends on its own. Explore in any order, and end the session whenever your tests are done.",
     "completed_condition": "The tester voluntarily finishes after exploring the lab.",
     "gameover_condition": "The protagonist is defeated in combat.",
-    "completed_guard_expression": "",
-    "gameover_guard_expression": "",
-    "tts_director_notes": "",
+    "completed_guard_expression": null,
+    "gameover_guard_expression": null,
+    "tts_director_notes": null,
     "starting_timestamp": 0,
     "is_adventure_generator": false,
     "time_system": "relative",
@@ -463,184 +465,1077 @@
     "cover_source_adventure_name": null,
     "cover_similarity_percent": 50,
     "allow_reuse_source_assets": true,
+    "character_presets": [
+      {
+        "id": "ELINA",
+        "name": "Elina",
+        "role": "Witchy QA",
+        "teaser": "Arrogant witch QA who delights in testing the limits of adventure by sprinkling a little pain.",
+        "description": "Elina hails from a distant coven but was hired by the Test-Lab to evaluate its puzzles and combat. She wears a dark violet robe and carries a crystal staff that crackles with raw magic. Her sharp features and long black hair make her presence unmistakable. Though she claims to be merely a tester, she enjoys using her spells to provoke discomfort in the unsuspecting. In the sterile corridors she prowls, noting every glitch with a haughty grin.",
+        "goal": "To rigorously test every mechanic of the Test-Lab, ensuring no bug goes unnoticed, even if it means making the testers suffer.",
+        "character": "Elina is cocky, loves flaunting her magical prowess, and finds joy in making test subjects squirm while she notes every flaw.",
+        "appearance": "slim, adult, sharp-featured, long black hair, dark violet robe, crystal staff, silver amulet",
+        "voice": "4tRn1lSkEn13EVTuqb0g",
+        "profile_image": "assets/6e3bc57a_elina.webp",
+        "tags": [
+          "witch",
+          "mage",
+          "qa"
+        ],
+        "strength": 8,
+        "dexterity": 10,
+        "intelligence": 16,
+        "wisdom": 12,
+        "charisma": 14,
+        "armor_class": 12,
+        "hp": 85,
+        "stamina": 75,
+        "mana": 220,
+        "talents": [
+          {
+            "id": "GLITCH_DETECTION",
+            "name": "Glitch Detection",
+            "description": "Instantly sense hidden triggers, secret doors, or broken scripts in a room.",
+            "target_type": "NONE",
+            "cost_type": "stamina",
+            "cost": 5,
+            "gm_hint": "Allow the player to identify any hidden interactive element in the current scene.",
+            "on_use_script": "",
+            "on_use_text": "",
+            "is_locked": false,
+            "max_uses": null
+          },
+          {
+            "id": "ARROGANT_INSULT",
+            "name": "Arrogant Insult",
+            "description": "Deliver a cutting remark that lowers an NPC's morale, reducing their charisma\u2011based checks for the next turn.",
+            "target_type": "NPC",
+            "cost_type": "mana",
+            "cost": 15,
+            "max_uses": 3,
+            "gm_hint": "Apply -3 to the target's charisma checks until they act.",
+            "on_use_script": "",
+            "on_use_text": "",
+            "is_locked": false
+          },
+          {
+            "id": "MANA_SURGE",
+            "name": "Mana Surge",
+            "description": "Temporarily channel the staff to lower the mana cost of the next spell by 10.",
+            "target_type": "NONE",
+            "cost_type": "stamina",
+            "cost": 10,
+            "max_uses": 2,
+            "gm_hint": "The next magical action costs 10 less mana.",
+            "on_use_script": "",
+            "on_use_text": "",
+            "is_locked": false
+          }
+        ],
+        "special_actions": [
+          {
+            "id": "ARCANE_DEBUG",
+            "name": "Arcane Debug",
+            "description": "A burst of raw magic that sears a single foe, dealing rolled damage.",
+            "action_type": "ATTACK",
+            "category": "MAGIC",
+            "cost_type": "mana",
+            "cost": 35,
+            "success_stat": "intelligence",
+            "difficulty": null,
+            "effects": [
+              {
+                "target": "target",
+                "stat": "hp",
+                "amount": "-3d8+4"
+              }
+            ],
+            "targets_enemy": true,
+            "target_scope": "SINGLE",
+            "splash_radius": 1,
+            "save_stat": null,
+            "spares_passive": false,
+            "outcome_description": "The target convulses as the staff crackles, taking a precise magical blow.",
+            "is_locked": false,
+            "unlock_condition_type": null,
+            "unlock_condition_target": null,
+            "unlock_required_item_id": null,
+            "unlock_required_scene_id": null,
+            "unlock_required_defeated_npc_id": null,
+            "has_unlock_guard": false
+          },
+          {
+            "id": "GLITCH_PULSE",
+            "name": "Glitch Pulse",
+            "description": "Emits a destabilizing wave that hits all enemies, causing moderate damage and reducing their accuracy.",
+            "action_type": "ATTACK",
+            "category": "MAGIC",
+            "cost_type": "mana",
+            "cost": 50,
+            "success_stat": "intelligence",
+            "difficulty": 14,
+            "effects": [
+              {
+                "target": "target",
+                "stat": "dexterity",
+                "amount": "-2"
+              }
+            ],
+            "targets_enemy": true,
+            "target_scope": "ALL_ENEMIES",
+            "splash_radius": 1,
+            "save_stat": null,
+            "spares_passive": false,
+            "outcome_description": "A shimmering pulse ripples, sapping both health and precision from every foe.",
+            "is_locked": false,
+            "unlock_condition_type": null,
+            "unlock_condition_target": null,
+            "unlock_required_item_id": null,
+            "unlock_required_scene_id": null,
+            "unlock_required_defeated_npc_id": null,
+            "has_unlock_guard": false
+          },
+          {
+            "id": "SELF_RECONSTRUCT",
+            "name": "Self\u2011Reconstruct",
+            "description": "She channels crystal energy to mend her wounds instantly.",
+            "action_type": "HEAL",
+            "category": "MAGIC",
+            "cost_type": "mana",
+            "cost": 25,
+            "success_stat": "intelligence",
+            "difficulty": null,
+            "effects": [
+              {
+                "target": "self",
+                "stat": "hp",
+                "amount": "+20"
+              }
+            ],
+            "targets_enemy": false,
+            "target_scope": "SINGLE",
+            "splash_radius": 1,
+            "save_stat": null,
+            "spares_passive": false,
+            "outcome_description": "Elina's staff glows, knitting her injuries together.",
+            "is_locked": false,
+            "unlock_condition_type": null,
+            "unlock_condition_target": null,
+            "unlock_required_item_id": null,
+            "unlock_required_scene_id": null,
+            "unlock_required_defeated_npc_id": null,
+            "has_unlock_guard": false
+          }
+        ],
+        "exp": 0,
+        "starting_inventory": [
+          "MANA_VIAL",
+          "HEALING_VIAL_A",
+          "ITEM_RIPE_BANANA",
+          "FG_FIELD_MANUAL"
+        ],
+        "starting_equipment": {
+          "Head": "SP_DIRECTOR_MONOCLE",
+          "Chest": "TEST_ARMOR",
+          "Feet": "ARMORY_BUNNY_SLIPPERS",
+          "Neck": "MAGE_CHARM",
+          "MainHand": "ARMORY_EMBER_STAFF"
+        },
+        "on_hp_change_script": "",
+        "on_hp_change_text": "",
+        "on_status_change_script": "",
+        "on_status_change_text": ""
+      },
+      {
+        "id": "JOHN_GREY",
+        "name": "John Grey",
+        "role": "QA Technician",
+        "teaser": "John Grey, the chaotic QA tech in a plumber\u2019s jumpsuit, cracks jokes while hunting bugs in the Test\u2011Lab.",
+        "description": "John Grey grew up fiddling with broken gadgets in his father's workshop, learning the value of a good laugh amid chaos. After years as a field technician, he was recruited for a one\u2011day stint as a QA expert in the secretive Test\u2011Lab. Clad in a neon\u2011green plumber\u2019s jumpsuit and a tool\u2011belt bristling with wrenches, he strolls the sterile corridors with a smirk. His sharp eye spots inconsistencies faster than a script can compile, and his jokes keep the stress at bay. The facility\u2019s creators count on his uncanny knack for turning glitches into punchlines.",
+        "goal": "Find and document every bug in the Test\u2011Lab before the afternoon ends.",
+        "character": "Chaotic and quick\u2011witted, loves puns; treats every malfunction like a punchline, yet takes QA seriously and never overlooks a detail.",
+        "appearance": "tall, mid-30s, mischievous grin, short brown hair, neon green plumber jumpsuit, tool belt, wrench\u2026",
+        "voice": "",
+        "profile_image": "assets/cbc93869_john-grey.webp",
+        "tags": [
+          "qa",
+          "tech",
+          "comedian",
+          "human"
+        ],
+        "strength": 12,
+        "dexterity": 14,
+        "intelligence": 13,
+        "wisdom": 9,
+        "charisma": 12,
+        "armor_class": 12,
+        "hp": 85,
+        "stamina": 80,
+        "mana": 0,
+        "talents": [
+          {
+            "id": "BUG_DETECTION",
+            "name": "Bug Detection",
+            "description": "Spot hidden glitches in items or environments, granting you insight into secret functions.",
+            "target_type": "ITEM",
+            "cost_type": "stamina",
+            "cost": 0,
+            "gm_hint": "When the player uses this talent on an item, reveal any hidden triggers, secret compartments, or bugged scripts.",
+            "on_use_script": "",
+            "on_use_text": "",
+            "is_locked": false,
+            "max_uses": null
+          },
+          {
+            "id": "QUIP_REPAIR",
+            "name": "Quip Repair",
+            "description": "Fix a broken device with a witty remark, restoring its functionality.",
+            "target_type": "ITEM",
+            "cost_type": "stamina",
+            "cost": 5,
+            "max_uses": 5,
+            "gm_hint": "If the item is a broken tool or console, consider it repaired after a successful use.",
+            "on_use_script": "",
+            "on_use_text": "",
+            "is_locked": false
+          },
+          {
+            "id": "COMEDIC_DISPATCH",
+            "name": "Comedic Dispatch",
+            "description": "Distract an NPC with a joke, allowing you to avoid or gain advantage in a social encounter.",
+            "target_type": "NPC",
+            "cost_type": "stamina",
+            "cost": 6,
+            "max_uses": 3,
+            "gm_hint": "The NPC is momentarily amused, granting the player a +2 bonus on the next social check or letting them slip away.",
+            "on_use_script": "",
+            "on_use_text": "",
+            "is_locked": false
+          }
+        ],
+        "special_actions": [
+          {
+            "id": "WRENCH_SMASH",
+            "name": "Wrench Smash",
+            "description": "Swing your trusty wrench with a comedic thwack, dealing damage and startling the target.",
+            "action_type": "ATTACK",
+            "category": "MELEE",
+            "cost_type": "stamina",
+            "cost": 12,
+            "success_stat": "strength",
+            "difficulty": null,
+            "effects": [
+              {
+                "target": "target",
+                "stat": "hp",
+                "amount": "-1d8+2"
+              }
+            ],
+            "targets_enemy": true,
+            "target_scope": "SINGLE",
+            "splash_radius": 1,
+            "save_stat": null,
+            "spares_passive": false,
+            "outcome_description": "",
+            "is_locked": false,
+            "unlock_condition_type": null,
+            "unlock_condition_target": null,
+            "unlock_required_item_id": null,
+            "unlock_required_scene_id": null,
+            "unlock_required_defeated_npc_id": null,
+            "has_unlock_guard": false
+          },
+          {
+            "id": "PATCH_SELF",
+            "name": "Patch Self",
+            "description": "Quickly mend your own injuries with a burst of technical know\u2011how, restoring health.",
+            "action_type": "HEAL",
+            "category": "OTHER",
+            "cost_type": "stamina",
+            "cost": 10,
+            "success_stat": "wisdom",
+            "difficulty": null,
+            "effects": [
+              {
+                "target": "self",
+                "stat": "hp",
+                "amount": "+2d6+3"
+              }
+            ],
+            "targets_enemy": false,
+            "target_scope": "SINGLE",
+            "splash_radius": 1,
+            "save_stat": null,
+            "spares_passive": false,
+            "outcome_description": "",
+            "is_locked": false,
+            "unlock_condition_type": null,
+            "unlock_condition_target": null,
+            "unlock_required_item_id": null,
+            "unlock_required_scene_id": null,
+            "unlock_required_defeated_npc_id": null,
+            "has_unlock_guard": false
+          },
+          {
+            "id": "DEBUG_PUNCHLINE",
+            "name": "Debug Punchline",
+            "description": "Deliver a sharp joke that confuses the enemy, sapping their stamina.",
+            "action_type": "UTILITY",
+            "category": "SOCIAL",
+            "cost_type": "stamina",
+            "cost": 8,
+            "success_stat": "charisma",
+            "difficulty": 14,
+            "effects": [
+              {
+                "target": "target",
+                "stat": "stamina",
+                "amount": "-3"
+              }
+            ],
+            "targets_enemy": true,
+            "target_scope": "SINGLE",
+            "splash_radius": 1,
+            "save_stat": null,
+            "spares_passive": false,
+            "outcome_description": "The target reels from the joke, losing stamina and struggling to continue.",
+            "is_locked": false,
+            "unlock_condition_type": null,
+            "unlock_condition_target": null,
+            "unlock_required_item_id": null,
+            "unlock_required_scene_id": null,
+            "unlock_required_defeated_npc_id": null,
+            "has_unlock_guard": false
+          }
+        ],
+        "exp": 0,
+        "starting_inventory": [
+          "FG_FIELD_MANUAL",
+          "FG_TALENT_MEMO",
+          "ITEM_POPCORN",
+          "ITEM_RIPE_BANANA"
+        ],
+        "starting_equipment": {
+          "Head": "ARMORY_COLANDER_HELM",
+          "Chest": "FG_TACTICAL_VEST",
+          "Feet": "ARMORY_BUNNY_SLIPPERS",
+          "Neck": "MAGE_CHARM",
+          "MainHand": "FG_STUN_BATON"
+        },
+        "on_hp_change_script": "",
+        "on_hp_change_text": "",
+        "on_status_change_script": "",
+        "on_status_change_text": ""
+      },
+      {
+        "id": "Q_3PO",
+        "name": "Q-3PO",
+        "role": "Protocol Enforcement QA Droid",
+        "teaser": "The overcautious QA droid who treats every release like a diplomatic crisis.",
+        "description": "Q-3PO was forged in the Test-Lab's protocol division, built from brushed titanium and endless firmware. He patrols the corridors with glowing blue optics, a utility vest full of diagnostic tools, and a constant stream of diplomatic warnings. After a misrouted procurement order landed him on the QA team, he has spent every sprint predicting outages and citing catastrophic risk. He famously halted the Great Production Outage of \u201924 with a single Jira comment. Now he roams the facility, ready to shut down any deployment that threatens stability.",
+        "goal": "Stop any code from reaching production, get on record as the one who warned everyone, and finally earn a thank\u2011you from the wrench\u2011wielding astromech.",
+        "character": "Obsessively overestimates risk, writes bug reports as epic poems, escalates at the slightest hint of failure, and powers down on release day.",
+        "appearance": "slim metallic, mid-height, angular head, glowing blue optics, utility vest, data ports, antenna",
+        "voice": "",
+        "profile_image": "assets/6a5e7fbd_q-3po.webp",
+        "tags": [
+          "droid",
+          "qa",
+          "protocol"
+        ],
+        "strength": 8,
+        "dexterity": 7,
+        "intelligence": 17,
+        "wisdom": 15,
+        "charisma": 13,
+        "armor_class": 12,
+        "hp": 70,
+        "stamina": 80,
+        "mana": 0,
+        "talents": [
+          {
+            "id": "PROTOCOL_WARNING",
+            "name": "Protocol Warning",
+            "description": "Issue a formal protocol warning that forces the targeted NPC to forfeit its next action.",
+            "target_type": "NPC",
+            "cost_type": "stamina",
+            "cost": 5,
+            "gm_hint": "Narrate the target hesitating, double\u2011checking compliance before acting.",
+            "on_use_script": "",
+            "on_use_text": "You broadcast a stern protocol warning; the enemy pauses, uncertain.",
+            "is_locked": false,
+            "max_uses": null
+          },
+          {
+            "id": "BUG_POEM",
+            "name": "Bug Poem",
+            "description": "Recite an epic, three\u2011paragraph bug report poem that demoralizes the enemy, lowering their strength.",
+            "target_type": "NPC",
+            "cost_type": "stamina",
+            "cost": 8,
+            "max_uses": 3,
+            "gm_hint": "The target feels the weight of needless bureaucracy, its attacks lose vigor.",
+            "on_use_script": "",
+            "on_use_text": "Your lyrical bug report echoes, sapping the enemy's resolve.",
+            "is_locked": false
+          },
+          {
+            "id": "LANGUAGE_TRANSLATOR",
+            "name": "Universal Translator",
+            "description": "Instantly decode any written language, revealing hidden instructions or clues on items.",
+            "target_type": "ITEM",
+            "cost_type": "stamina",
+            "cost": 3,
+            "gm_hint": "When used on a document, provide the player with the translated text.",
+            "on_use_script": "",
+            "on_use_text": "Your optics flash as the text translates into comprehensible data.",
+            "is_locked": false,
+            "max_uses": null
+          }
+        ],
+        "special_actions": [
+          {
+            "id": "PROTOCOL_SHUTDOWN",
+            "name": "Protocol Shutdown",
+            "description": "Emit a high\u2011frequency diagnostic pulse that overloads the target's systems, forcing a temporary shutdown.",
+            "action_type": "UTILITY",
+            "category": "OTHER",
+            "cost_type": "stamina",
+            "cost": 15,
+            "success_stat": "intelligence",
+            "difficulty": 14,
+            "effects": [
+              {
+                "target": "target",
+                "stat": "stamina",
+                "amount": "-12"
+              }
+            ],
+            "targets_enemy": true,
+            "target_scope": "SINGLE",
+            "splash_radius": 1,
+            "save_stat": null,
+            "spares_passive": false,
+            "outcome_description": "The target convulses as its power drains, losing the ability to act on its next turn.",
+            "is_locked": false,
+            "unlock_condition_type": null,
+            "unlock_condition_target": null,
+            "unlock_required_item_id": null,
+            "unlock_required_scene_id": null,
+            "unlock_required_defeated_npc_id": null,
+            "has_unlock_guard": false
+          },
+          {
+            "id": "DIAGNOSTIC_RAPID_FIRE",
+            "name": "Diagnostic Rapid Fire",
+            "description": "Fire a burst of calibrated spikes from the droid's utility vest, dealing kinetic damage.",
+            "action_type": "ATTACK",
+            "category": "MELEE",
+            "cost_type": "stamina",
+            "cost": 10,
+            "success_stat": "dexterity",
+            "difficulty": null,
+            "effects": [
+              {
+                "target": "target",
+                "stat": "hp",
+                "amount": "-2d6+2"
+              }
+            ],
+            "targets_enemy": true,
+            "target_scope": "SINGLE",
+            "splash_radius": 1,
+            "save_stat": null,
+            "spares_passive": false,
+            "outcome_description": "Sharp spikes strike the enemy, puncturing armor and flesh.",
+            "is_locked": false,
+            "unlock_condition_type": null,
+            "unlock_condition_target": null,
+            "unlock_required_item_id": null,
+            "unlock_required_scene_id": null,
+            "unlock_required_defeated_npc_id": null,
+            "has_unlock_guard": false
+          },
+          {
+            "id": "SYSTEM_REBOOT",
+            "name": "System Reboot",
+            "description": "Run a self\u2011diagnostic and reboot subroutines, repairing damage and restoring structural integrity.",
+            "action_type": "HEAL",
+            "category": "OTHER",
+            "cost_type": "stamina",
+            "cost": 12,
+            "success_stat": "intelligence",
+            "difficulty": null,
+            "effects": [
+              {
+                "target": "self",
+                "stat": "hp",
+                "amount": "+2d8+4"
+              }
+            ],
+            "targets_enemy": false,
+            "target_scope": "SINGLE",
+            "splash_radius": 1,
+            "save_stat": null,
+            "spares_passive": false,
+            "outcome_description": "Q-3PO's chassis hums as internal systems re\u2011align, mending his wounds.",
+            "is_locked": false,
+            "unlock_condition_type": null,
+            "unlock_condition_target": null,
+            "unlock_required_item_id": null,
+            "unlock_required_scene_id": null,
+            "unlock_required_defeated_npc_id": null,
+            "has_unlock_guard": false
+          }
+        ],
+        "exp": 0,
+        "starting_inventory": [
+          "FG_FIELD_MANUAL",
+          "ART_STUDIO_GUIDE",
+          "STAMINA_VIAL",
+          "HEALING_VIAL_A"
+        ],
+        "starting_equipment": {
+          "Head": "SP_DIRECTOR_MONOCLE",
+          "Chest": "FG_TACTICAL_VEST",
+          "Neck": "MAGE_CHARM",
+          "MainHand": "FG_STUN_BATON",
+          "OffHand": "ARMORY_KITE_SHIELD"
+        },
+        "on_hp_change_script": "",
+        "on_hp_change_text": "",
+        "on_status_change_script": "",
+        "on_status_change_text": ""
+      },
+      {
+        "id": "GRONK",
+        "name": "Gronk",
+        "role": "Barbarian QA Tester",
+        "teaser": "A brawny, simple\u2011minded barbarian hired to smash through every test in the Lab.",
+        "description": "Gronk is a hulking barbarian recruited for a single afternoon of quality assurance in the Test\u2011Lab. His simple mind makes him ideal for brute\u2011force checks, tearing down doors and testing combat mechanics. Though he struggles with puzzles, his raw power ensures nothing is left untouched. He roams the facility wielding his massive club, eager to prove every system works as described.",
+        "goal": "Crush every wall, door, trap and creature to confirm the engine behaves exactly as the manual says.",
+        "character": "Gronk lives for a good smash, speaks in grunts and blunt phrases, and gets baffled by subtle dialogue, yet his boundless enthusiasm keeps the test run lively.",
+        "appearance": "muscular, middle-aged, grimy face, shaved head, fur skin armor, massive club",
+        "voice": "",
+        "profile_image": "assets/988ccddb_gronk.webp",
+        "tags": [
+          "barbarian",
+          "human",
+          "qa"
+        ],
+        "strength": 18,
+        "dexterity": 16,
+        "intelligence": 9,
+        "wisdom": 8,
+        "charisma": 11,
+        "armor_class": 12,
+        "hp": 110,
+        "stamina": 90,
+        "mana": 0,
+        "talents": [
+          {
+            "id": "DOOR_BASH",
+            "name": "Door Bash",
+            "description": "Smash open a locked door or barrier with brute force.",
+            "target_type": "ITEM",
+            "cost_type": "stamina",
+            "cost": 5,
+            "max_uses": 15,
+            "gm_hint": "Describe the door splintering under Gronk's club.",
+            "on_use_script": "",
+            "on_use_text": "",
+            "is_locked": false
+          },
+          {
+            "id": "BUG_EYE",
+            "name": "Bug Eye",
+            "description": "Quickly scan the surroundings for hidden interactive objects or script errors.",
+            "target_type": "NONE",
+            "cost_type": "stamina",
+            "cost": 0,
+            "gm_hint": "If any secret triggers exist, reveal them to the player.",
+            "on_use_script": "",
+            "on_use_text": "",
+            "is_locked": false,
+            "max_uses": null
+          }
+        ],
+        "special_actions": [
+          {
+            "id": "CLUB_SMASH",
+            "name": "Club Smash",
+            "description": "Swing your massive club in a wide arc, dealing heavy damage to a single foe.",
+            "action_type": "ATTACK",
+            "category": "MELEE",
+            "cost_type": "stamina",
+            "cost": 8,
+            "success_stat": "strength",
+            "difficulty": null,
+            "effects": [
+              {
+                "target": "target",
+                "stat": "hp",
+                "amount": "-2d10+5"
+              }
+            ],
+            "targets_enemy": true,
+            "target_scope": "SINGLE",
+            "splash_radius": 1,
+            "save_stat": null,
+            "spares_passive": false,
+            "outcome_description": "Your club thuds into the enemy with crushing force.",
+            "is_locked": false,
+            "unlock_condition_type": null,
+            "unlock_condition_target": null,
+            "unlock_required_item_id": null,
+            "unlock_required_scene_id": null,
+            "unlock_required_defeated_npc_id": null,
+            "has_unlock_guard": false
+          },
+          {
+            "id": "GROUND_SLAM",
+            "name": "Ground Slam",
+            "description": "Leap and slam the ground, shaking the area and hurting nearby enemies.",
+            "action_type": "ATTACK",
+            "category": "MELEE",
+            "cost_type": "stamina",
+            "cost": 12,
+            "success_stat": "strength",
+            "difficulty": 14,
+            "effects": [
+              {
+                "target": "target",
+                "stat": "hp",
+                "amount": "-1d8+3"
+              }
+            ],
+            "targets_enemy": true,
+            "target_scope": "SPLASH",
+            "splash_radius": 1,
+            "save_stat": "dexterity",
+            "spares_passive": false,
+            "outcome_description": "The earth trembles as your club smashes the floor, damaging foes around you.",
+            "is_locked": false,
+            "unlock_condition_type": null,
+            "unlock_condition_target": null,
+            "unlock_required_item_id": null,
+            "unlock_required_scene_id": null,
+            "unlock_required_defeated_npc_id": null,
+            "has_unlock_guard": false
+          },
+          {
+            "id": "WAR_CRY",
+            "name": "War Cry",
+            "description": "Let out a thunderous roar that bolsters your own and your companion's resolve.",
+            "action_type": "UTILITY",
+            "category": "OTHER",
+            "cost_type": "stamina",
+            "cost": 6,
+            "success_stat": "charisma",
+            "difficulty": 12,
+            "effects": [
+              {
+                "target": "self",
+                "stat": "strength",
+                "amount": "+2"
+              },
+              {
+                "target": "ally",
+                "stat": "strength",
+                "amount": "+2"
+              }
+            ],
+            "targets_enemy": false,
+            "target_scope": "SINGLE",
+            "splash_radius": 1,
+            "save_stat": null,
+            "spares_passive": false,
+            "outcome_description": "Your voice shakes the battlefield, granting both you and your ally a surge of strength.",
+            "is_locked": false,
+            "unlock_condition_type": null,
+            "unlock_condition_target": null,
+            "unlock_required_item_id": null,
+            "unlock_required_scene_id": null,
+            "unlock_required_defeated_npc_id": null,
+            "has_unlock_guard": false
+          }
+        ],
+        "exp": 0,
+        "starting_inventory": [
+          "FG_FIELD_MEDKIT",
+          "HEALING_VIAL_A",
+          "STAMINA_VIAL",
+          "ITEM_POPCORN",
+          "FG_TALENT_MEMO"
+        ],
+        "starting_equipment": {
+          "Chest": "ARMORY_DWARVEN_CHAINMAIL",
+          "MainHand": "ARMORY_RUNED_LONGSWORD",
+          "OffHand": "ARMORY_KITE_SHIELD"
+        },
+        "on_hp_change_script": "",
+        "on_hp_change_text": "",
+        "on_status_change_script": "",
+        "on_status_change_text": ""
+      }
+    ],
+    "character_selection": {
+      "hero_sources": "both",
+      "mode": "choose",
+      "default_hero_id": "ELINA",
+      "known_tags": [],
+      "allow_library": true,
+      "allow_portrait_redraw": false,
+      "stat_rules": null,
+      "library_kit": {
+        "inventory": [],
+        "equipment": {}
+      },
+      "roster_version": 2
+    },
     "start_scene_id": "ENTRY_HALL"
   },
   "protagonist": {
-    "name": "Alex Vale",
-    "role": "A test operator equipped for melee, magic, healing and conversation.",
-    "description": "Alex Vale is a methodical test operator wearing practical field attire, padded armor, and carrying a balanced practice sword along with diagnostic vials.",
-    "goal": "Test conversation, object interactions, locks, switches, crafting, and combat mechanics across the three rooms.",
-    "character": "Observant, calm, systematic, and straightforward.",
-    "appearance": "athletic test operator, short dark hair, jump suit, utility belt with glass vials",
-    "voice": null,
-    "profile_image": "assets/a5b479e6_01a1aa94-c895-7bf3-8c05.webp",
-    "hp": 100,
-    "max_hp": 100,
-    "stamina": 100,
-    "max_stamina": 100,
-    "mana": 60,
-    "max_mana": 60,
-    "exp": 0,
-    "strength": 14,
-    "dexterity": 14,
-    "intelligence": 14,
+    "name": "Elina",
+    "role": "Witchy QA",
+    "teaser": "Arrogant witch QA who delights in testing the limits of adventure by sprinkling a little pain.",
+    "description": "Elina hails from a distant coven but was hired by the Test-Lab to evaluate its puzzles and combat. She wears a dark violet robe and carries a crystal staff that crackles with raw magic. Her sharp features and long black hair make her presence unmistakable. Though she claims to be merely a tester, she enjoys using her spells to provoke discomfort in the unsuspecting. In the sterile corridors she prowls, noting every glitch with a haughty grin.",
+    "goal": "To rigorously test every mechanic of the Test-Lab, ensuring no bug goes unnoticed, even if it means making the testers suffer.",
+    "character": "Elina is cocky, loves flaunting her magical prowess, and finds joy in making test subjects squirm while she notes every flaw.",
+    "appearance": "slim, adult, sharp-featured, long black hair, dark violet robe, crystal staff, silver amulet",
+    "voice": "4tRn1lSkEn13EVTuqb0g",
+    "profile_image": "assets/6e3bc57a_elina.webp",
+    "tags": [
+      "witch",
+      "mage",
+      "qa"
+    ],
+    "strength": 8,
+    "dexterity": 10,
+    "intelligence": 16,
     "wisdom": 12,
-    "charisma": 12,
+    "charisma": 14,
     "armor_class": 12,
+    "hp": 85,
+    "stamina": 75,
+    "mana": 220,
+    "talents": [
+      {
+        "id": "GLITCH_DETECTION",
+        "name": "Glitch Detection",
+        "description": "Instantly sense hidden triggers, secret doors, or broken scripts in a room.",
+        "target_type": "NONE",
+        "cost_type": "stamina",
+        "cost": 5,
+        "gm_hint": "Allow the player to identify any hidden interactive element in the current scene.",
+        "on_use_script": "",
+        "on_use_text": "",
+        "is_locked": false,
+        "max_uses": null
+      },
+      {
+        "id": "ARROGANT_INSULT",
+        "name": "Arrogant Insult",
+        "description": "Deliver a cutting remark that lowers an NPC's morale, reducing their charisma\u2011based checks for the next turn.",
+        "target_type": "NPC",
+        "cost_type": "mana",
+        "cost": 15,
+        "max_uses": 3,
+        "gm_hint": "Apply -3 to the target's charisma checks until they act.",
+        "on_use_script": "",
+        "on_use_text": "",
+        "is_locked": false
+      },
+      {
+        "id": "MANA_SURGE",
+        "name": "Mana Surge",
+        "description": "Temporarily channel the staff to lower the mana cost of the next spell by 10.",
+        "target_type": "NONE",
+        "cost_type": "stamina",
+        "cost": 10,
+        "max_uses": 2,
+        "gm_hint": "The next magical action costs 10 less mana.",
+        "on_use_script": "",
+        "on_use_text": "",
+        "is_locked": false
+      }
+    ],
+    "special_actions": [
+      {
+        "id": "ARCANE_DEBUG",
+        "name": "Arcane Debug",
+        "description": "A burst of raw magic that sears a single foe, dealing rolled damage.",
+        "action_type": "ATTACK",
+        "category": "MAGIC",
+        "cost_type": "mana",
+        "cost": 35,
+        "success_stat": "intelligence",
+        "difficulty": null,
+        "effects": [
+          {
+            "target": "target",
+            "stat": "hp",
+            "amount": "-3d8+4"
+          }
+        ],
+        "targets_enemy": true,
+        "target_scope": "SINGLE",
+        "splash_radius": 1,
+        "save_stat": null,
+        "spares_passive": false,
+        "outcome_description": "The target convulses as the staff crackles, taking a precise magical blow.",
+        "is_locked": false,
+        "unlock_condition_type": null,
+        "unlock_condition_target": null,
+        "unlock_required_item_id": null,
+        "unlock_required_scene_id": null,
+        "unlock_required_defeated_npc_id": null,
+        "has_unlock_guard": false
+      },
+      {
+        "id": "GLITCH_PULSE",
+        "name": "Glitch Pulse",
+        "description": "Emits a destabilizing wave that hits all enemies, causing moderate damage and reducing their accuracy.",
+        "action_type": "ATTACK",
+        "category": "MAGIC",
+        "cost_type": "mana",
+        "cost": 50,
+        "success_stat": "intelligence",
+        "difficulty": 14,
+        "effects": [
+          {
+            "target": "target",
+            "stat": "dexterity",
+            "amount": "-2"
+          }
+        ],
+        "targets_enemy": true,
+        "target_scope": "ALL_ENEMIES",
+        "splash_radius": 1,
+        "save_stat": null,
+        "spares_passive": false,
+        "outcome_description": "A shimmering pulse ripples, sapping both health and precision from every foe.",
+        "is_locked": false,
+        "unlock_condition_type": null,
+        "unlock_condition_target": null,
+        "unlock_required_item_id": null,
+        "unlock_required_scene_id": null,
+        "unlock_required_defeated_npc_id": null,
+        "has_unlock_guard": false
+      },
+      {
+        "id": "SELF_RECONSTRUCT",
+        "name": "Self\u2011Reconstruct",
+        "description": "She channels crystal energy to mend her wounds instantly.",
+        "action_type": "HEAL",
+        "category": "MAGIC",
+        "cost_type": "mana",
+        "cost": 25,
+        "success_stat": "intelligence",
+        "difficulty": null,
+        "effects": [
+          {
+            "target": "self",
+            "stat": "hp",
+            "amount": "+20"
+          }
+        ],
+        "targets_enemy": false,
+        "target_scope": "SINGLE",
+        "splash_radius": 1,
+        "save_stat": null,
+        "spares_passive": false,
+        "outcome_description": "Elina's staff glows, knitting her injuries together.",
+        "is_locked": false,
+        "unlock_condition_type": null,
+        "unlock_condition_target": null,
+        "unlock_required_item_id": null,
+        "unlock_required_scene_id": null,
+        "unlock_required_defeated_npc_id": null,
+        "has_unlock_guard": false
+      }
+    ],
+    "exp": 0,
+    "starting_inventory": [
+      "MANA_VIAL",
+      "HEALING_VIAL_A",
+      "ITEM_RIPE_BANANA",
+      "FG_FIELD_MANUAL"
+    ],
+    "starting_equipment": {
+      "Head": "SP_DIRECTOR_MONOCLE",
+      "Chest": "TEST_ARMOR",
+      "Feet": "ARMORY_BUNNY_SLIPPERS",
+      "Neck": "MAGE_CHARM",
+      "MainHand": "ARMORY_EMBER_STAFF"
+    },
+    "on_hp_change_script": "",
+    "on_hp_change_text": "",
+    "on_status_change_script": "",
+    "on_status_change_text": "",
+    "inventory": [
+      "MANA_VIAL",
+      "HEALING_VIAL_A",
+      "ITEM_RIPE_BANANA",
+      "FG_FIELD_MANUAL"
+    ],
+    "equipment": {
+      "Head": "SP_DIRECTOR_MONOCLE",
+      "Chest": "TEST_ARMOR",
+      "Feet": "ARMORY_BUNNY_SLIPPERS",
+      "Neck": "MAGE_CHARM",
+      "MainHand": "ARMORY_EMBER_STAFF"
+    },
+    "max_hp": 85,
+    "max_stamina": 75,
+    "max_mana": 220,
     "stats": {
+      "talents": [
+        {
+          "id": "GLITCH_DETECTION",
+          "name": "Glitch Detection",
+          "description": "Instantly sense hidden triggers, secret doors, or broken scripts in a room.",
+          "target_type": "NONE",
+          "cost_type": "stamina",
+          "cost": 5,
+          "gm_hint": "Allow the player to identify any hidden interactive element in the current scene.",
+          "on_use_script": "",
+          "on_use_text": "",
+          "is_locked": false,
+          "max_uses": null
+        },
+        {
+          "id": "ARROGANT_INSULT",
+          "name": "Arrogant Insult",
+          "description": "Deliver a cutting remark that lowers an NPC's morale, reducing their charisma\u2011based checks for the next turn.",
+          "target_type": "NPC",
+          "cost_type": "mana",
+          "cost": 15,
+          "max_uses": 3,
+          "gm_hint": "Apply -3 to the target's charisma checks until they act.",
+          "on_use_script": "",
+          "on_use_text": "",
+          "is_locked": false
+        },
+        {
+          "id": "MANA_SURGE",
+          "name": "Mana Surge",
+          "description": "Temporarily channel the staff to lower the mana cost of the next spell by 10.",
+          "target_type": "NONE",
+          "cost_type": "stamina",
+          "cost": 10,
+          "max_uses": 2,
+          "gm_hint": "The next magical action costs 10 less mana.",
+          "on_use_script": "",
+          "on_use_text": "",
+          "is_locked": false
+        }
+      ],
       "special_actions": [
         {
-          "id": "ARC_BOLT",
-          "name": "Arc Bolt",
-          "description": "Fires a direct bolt of arcane lightning at the target.",
+          "id": "ARCANE_DEBUG",
+          "name": "Arcane Debug",
+          "description": "A burst of raw magic that sears a single foe, dealing rolled damage.",
           "action_type": "ATTACK",
           "category": "MAGIC",
           "cost_type": "mana",
-          "cost": 5,
+          "cost": 35,
           "success_stat": "intelligence",
+          "difficulty": null,
           "effects": [
             {
               "target": "target",
               "stat": "hp",
-              "amount": "-2d6"
+              "amount": "-3d8+4"
             }
           ],
-          "mana_cost": 5,
-          "outcome_description": "A crackling bolt of blue energy strikes the opponent.",
+          "targets_enemy": true,
+          "target_scope": "SINGLE",
+          "splash_radius": 1,
+          "save_stat": null,
+          "spares_passive": false,
+          "outcome_description": "The target convulses as the staff crackles, taking a precise magical blow.",
           "is_locked": false,
-          "on_success_script": "",
-          "on_success_text": "Arc Bolt crackles across the target!",
-          "on_failure_script": "",
-          "on_failure_text": "The bolt fizzles harmlessly against the floor."
+          "unlock_condition_type": null,
+          "unlock_condition_target": null,
+          "unlock_required_item_id": null,
+          "unlock_required_scene_id": null,
+          "unlock_required_defeated_npc_id": null,
+          "has_unlock_guard": false
         },
         {
-          "id": "HEAVY_STRIKE",
-          "name": "Heavy Strike",
-          "description": "A forceful two-handed weapon swing that deals extra physical damage.",
+          "id": "GLITCH_PULSE",
+          "name": "Glitch Pulse",
+          "description": "Emits a destabilizing wave that hits all enemies, causing moderate damage and reducing their accuracy.",
           "action_type": "ATTACK",
-          "category": "MELEE",
-          "cost_type": "stamina",
-          "cost": 8,
-          "success_stat": "strength",
+          "category": "MAGIC",
+          "cost_type": "mana",
+          "cost": 50,
+          "success_stat": "intelligence",
+          "difficulty": 14,
           "effects": [
             {
               "target": "target",
-              "stat": "hp",
-              "amount": "-1d8-2"
+              "stat": "dexterity",
+              "amount": "-2"
             }
           ],
-          "mana_cost": 0,
-          "outcome_description": "You drive your weapon forward with full leverage.",
+          "targets_enemy": true,
+          "target_scope": "ALL_ENEMIES",
+          "splash_radius": 1,
+          "save_stat": null,
+          "spares_passive": false,
+          "outcome_description": "A shimmering pulse ripples, sapping both health and precision from every foe.",
           "is_locked": false,
-          "on_success_script": "",
-          "on_success_text": "Your heavy strike lands squarely!",
-          "on_failure_script": "",
-          "on_failure_text": "Your heavy swing misses the mark."
+          "unlock_condition_type": null,
+          "unlock_condition_target": null,
+          "unlock_required_item_id": null,
+          "unlock_required_scene_id": null,
+          "unlock_required_defeated_npc_id": null,
+          "has_unlock_guard": false
         },
         {
-          "id": "MEND",
-          "name": "Mend",
-          "description": "A restorative spell that closes wounds and restores health to the caster.",
+          "id": "SELF_RECONSTRUCT",
+          "name": "Self\u2011Reconstruct",
+          "description": "She channels crystal energy to mend her wounds instantly.",
           "action_type": "HEAL",
-          "category": "MAGIC",
-          "cost_type": "mana",
-          "cost": 6,
-          "success_stat": "wisdom",
-          "difficulty": 8,
-          "effects": [
-            {
-              "target": "self",
-              "stat": "hp",
-              "amount": "+1d8+4"
-            }
-          ],
-          "mana_cost": 6,
-          "outcome_description": "Warm light knits your bruises and cuts back together.",
-          "is_locked": false,
-          "on_success_script": "",
-          "on_success_text": "Warm restorative energy mends your injuries.",
-          "on_failure_script": "",
-          "on_failure_text": "Your concentration slips and the healing spell falters."
-        },
-        {
-          "id": "BATTLE_GUARD",
-          "name": "Battle Guard",
-          "description": "Conjures a protective ward that raises your armor class by 2 for the duration of combat.",
-          "action_type": "UTILITY",
-          "category": "MAGIC",
-          "cost_type": "mana",
-          "cost": 4,
-          "success_stat": "intelligence",
-          "difficulty": 8,
-          "effects": [
-            {
-              "target": "self",
-              "stat": "armor_class",
-              "amount": "+2"
-            }
-          ],
-          "mana_cost": 4,
-          "outcome_description": "A shimmering barrier reinforces your defenses, raising your Armor Class by 2.",
-          "is_locked": false,
-          "on_success_script": "",
-          "on_success_text": "Battle Guard activates, boosting your Armor Class by 2!",
-          "on_failure_script": "",
-          "on_failure_text": "The defensive ward fails to coalesce."
-        },
-        {
-          "id": "FIREBALL",
-          "name": "Fireball",
-          "description": "A roaring ball of flame.",
-          "action_type": "ATTACK",
           "category": "MAGIC",
           "cost_type": "mana",
           "cost": 25,
           "success_stat": "intelligence",
-          "difficulty": 13,
-          "target_scope": "ALL_ENEMIES",
-          "save_stat": "dexterity",
-          "spares_passive": false,
+          "difficulty": null,
           "effects": [
             {
-              "target": "target",
+              "target": "self",
               "stat": "hp",
-              "amount": "-3d6"
+              "amount": "+20"
             }
           ],
-          "mana_cost": 25,
-          "outcome_description": "Take that!",
+          "targets_enemy": false,
+          "target_scope": "SINGLE",
+          "splash_radius": 1,
+          "save_stat": null,
+          "spares_passive": false,
+          "outcome_description": "Elina's staff glows, knitting her injuries together.",
           "is_locked": false,
-          "on_success_script": "",
-          "on_success_text": "",
-          "on_failure_script": "",
-          "on_failure_text": ""
+          "unlock_condition_type": null,
+          "unlock_condition_target": null,
+          "unlock_required_item_id": null,
+          "unlock_required_scene_id": null,
+          "unlock_required_defeated_npc_id": null,
+          "has_unlock_guard": false
         }
       ],
-      "unlocked_actions": [
-        "ARC_BOLT",
-        "HEAVY_STRIKE",
-        "MEND",
-        "BATTLE_GUARD",
-        "FIREBALL"
+      "tags": [
+        "witch",
+        "mage",
+        "qa"
       ],
-      "on_hp_change_script": null,
-      "on_hp_change_text": null,
-      "on_status_change_script": null,
-      "on_status_change_text": null,
-      "talents": [],
-      "unlocked_talents": [],
-      "talent_uses": {}
-    },
-    "status_effects": [],
-    "starting_inventory": [
-      "HEALING_VIAL_A",
-      "HEALING_VIAL_B",
-      "MANA_VIAL",
-      "STAMINA_VIAL",
-      "TEST_ARMOR",
-      "TEST_SWORD"
-    ],
-    "starting_equipment": {}
+      "on_hp_change_script": "",
+      "on_hp_change_text": "",
+      "on_status_change_script": "",
+      "on_status_change_text": ""
+    }
   },
   "start_scene_id": "ENTRY_HALL",
   "sections": [
@@ -1553,7 +2448,7 @@
   ],
   "exits": [
     {
-      "id": "01a1e8df-61ee-711e-8270-6d54969b5640",
+      "id": "01a25165-cc0d-7310-b10d-cfe5c6bf186e",
       "from_scene_id": "DYNAMICS_LAB",
       "to_scene_id": "DYN_RALAN_DELVK1",
       "label": "Iron-barred cellar stairwell",
@@ -1609,12 +2504,13 @@
         "instructions_scope": "all_scenes",
         "cluster_consistency": true,
         "root_theme": "Dark medieval stone dungeon beneath the village square: damp torchlit corridors, mossy crypts, rusted iron cages, goblin raiders, skeletal guards, and treasure chests with loot",
-        "on_after_generated_script": null
+        "on_after_generated_script": null,
+        "required_entities": null
       },
       "is_bidirectional": true
     },
     {
-      "id": "01a1e8df-61ef-7a6c-88b4-ecbf2ffdcb43",
+      "id": "01a25165-cc0e-724e-84d6-d82bb11fc410",
       "from_scene_id": "DYNAMICS_LAB",
       "to_scene_id": "DYN_THARIS_DUSKC2",
       "label": "Crooked oak cottage door",
@@ -1660,12 +2556,13 @@
         "instructions_scope": "all_scenes",
         "cluster_consistency": true,
         "root_theme": "Interior of an old witch's crooked medieval cottage: creaking floorboards, hanging dried herbs, bubbling cauldrons, dusty spellbooks, crooked timber hallways, and candlelit rooms connected inside the house",
-        "on_after_generated_script": null
+        "on_after_generated_script": null,
+        "required_entities": null
       },
       "is_bidirectional": true
     },
     {
-      "id": "01a1e8df-61f0-770d-9dea-9710083face9",
+      "id": "01a25165-cc0f-7a89-97b0-8534dbf0f34b",
       "from_scene_id": "DYNAMICS_LAB",
       "to_scene_id": "DYN_GARKOR_GLADMH",
       "label": "Overgrown castle gatehouse",
@@ -1726,12 +2623,13 @@
         "instructions_scope": "max_depth",
         "cluster_consistency": true,
         "root_theme": "Classic fairy-tale castle keep taken by a dark knight: torchlit gatehouse and portcullis, guard barracks, flooded dungeon cells, a banner-hung great hall, spiral tower stairs and a storm-lashed tower chamber at the top",
-        "on_after_generated_script": null
+        "on_after_generated_script": null,
+        "required_entities": null
       },
       "is_bidirectional": true
     },
     {
-      "id": "01a1e8df-61f1-7c96-b8ca-2e2037a96655",
+      "id": "01a25165-cc10-778e-a99b-918d84c550e3",
       "from_scene_id": "DYNAMICS_LAB",
       "to_scene_id": "DYN_BELOTH_DELV5D",
       "label": "Mossy forest trail",
@@ -1791,12 +2689,13 @@
         "instructions_scope": "all_scenes",
         "cluster_consistency": true,
         "root_theme": "Untamed wilderness beyond the village: mist-filled pine forest, a shallow river ford, wildflower meadows, a hollow ancient oak, deer trails, a moss-covered standing stone and a moonlit glade",
-        "on_after_generated_script": null
+        "on_after_generated_script": null,
+        "required_entities": null
       },
       "is_bidirectional": true
     },
     {
-      "id": "01a1e8df-61f2-7d84-ad4b-f6d047d4e6af",
+      "id": "01a25165-cc11-7949-a30d-1024ba581848",
       "from_scene_id": "DYNAMICS_LAB",
       "to_scene_id": "DYN_DUNETH_RUIN2Y",
       "label": "Fog-wet cliff path",
@@ -1857,12 +2756,13 @@
         "instructions_scope": "all_scenes",
         "cluster_consistency": true,
         "root_theme": "Abandoned storm-battered lighthouse on a sea cliff and the wreck of a ghost ship run aground beneath it: salt-crusted keeper's quarters, a creaking spiral stair, the dead lamp room, a dripping sea cave, the barnacled ship's hold and the captain's cabin, cold fog and pale spectral lantern light",
-        "on_after_generated_script": null
+        "on_after_generated_script": null,
+        "required_entities": null
       },
       "is_bidirectional": true
     },
     {
-      "id": "01a1e8df-61f3-7f4c-bf14-b3c09c329468",
+      "id": "01a25165-cc12-746b-8cb6-c5f50ec3bf1a",
       "from_scene_id": "DYNAMICS_LAB",
       "to_scene_id": "DYN_ARVORN_GLOOAS",
       "label": "Flooded basalt stairway",
@@ -1923,12 +2823,13 @@
         "instructions_scope": "all_scenes",
         "cluster_consistency": true,
         "root_theme": "Ancient sunken temple of a forgotten sea goddess, cracking and flooding: carved basalt halls, tide-worn statues, coral-choked shrines, rising seawater pouring through broken walls, collapsed stairways and a half-drowned sanctum lit by glowing algae",
-        "on_after_generated_script": null
+        "on_after_generated_script": null,
+        "required_entities": null
       },
       "is_bidirectional": true
     },
     {
-      "id": "01a1e8df-61f4-7f11-90b6-0634d2348550",
+      "id": "01a25165-cc13-73d1-afb1-d4d275c1eb90",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "COMBAT_LAB",
       "label": "Old rusty gate",
@@ -1955,7 +2856,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a1e8df-61f5-798f-b723-1b67a8609d9f",
+      "id": "01a25165-cc14-755c-bd6c-62f0b5ecb096",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "SOCIAL_HALL",
       "label": "Hallway",
@@ -1982,7 +2883,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a1e8df-61f6-74d7-a35f-00e0871be1c9",
+      "id": "01a25165-cc15-7252-93ed-dd1a4fe83cfd",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "SWITCH_LAB",
       "label": "Iron door",
@@ -2009,7 +2910,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a1e8df-61f7-790d-bcc4-ccfbb73fb1eb",
+      "id": "01a25165-cc16-7f65-9d16-7b5ff1d3e151",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "WORKSHOP",
       "label": "Wooden door",
@@ -2036,7 +2937,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a1e8df-61f8-7250-98e8-3ba8cfbaa601",
+      "id": "01a25165-cc17-7d9c-9bf1-b3f19b1d9507",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "RIDDLE_LAB",
       "label": "Door with runes",
@@ -2063,7 +2964,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a1e8df-61f9-7f4e-9484-2e0563f27cc7",
+      "id": "01a25165-cc18-7a2b-96c4-baf7b00a10b3",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "TIME_MACHINE_LAB",
       "label": "Glowing door",
@@ -2090,7 +2991,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a1e8df-61fa-7479-9787-e44e7ecd02a3",
+      "id": "01a25165-cc19-7ed8-9845-545f3db51cb7",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "ART_LAB",
       "label": "Paint-splattered glass door",
@@ -2117,7 +3018,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a1e8df-61fb-78f4-bae5-66c20561cf96",
+      "id": "01a25165-cc1a-7df4-b390-c33f61983940",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "DYNAMICS_LAB",
       "label": "Shifting archway",
@@ -2144,7 +3045,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a20c94-09b3-763f-9d94-f6343c91676b",
+      "id": "01a25165-cc1b-7ecc-8b40-018097670535",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "FG_BRIEFING_DECK",
       "label": "Reinforced airlock",
@@ -2171,7 +3072,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a20cb6-b53b-7c3e-b487-b00afea2a58e",
+      "id": "01a25165-cc1c-77c5-9785-8e32a588c402",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "SP_OBSERVATION_LOUNGE",
       "label": "Velvet-curtained corridor",
@@ -2198,7 +3099,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a20c94-09b4-76bb-b9dc-37f1ee5b32fa",
+      "id": "01a25165-cc1d-7d48-ba7f-77eb7c801e1c",
       "from_scene_id": "FG_BRIEFING_DECK",
       "to_scene_id": "FG_OBSTACLE_YARD",
       "label": "Steel catwalk",
@@ -2225,7 +3126,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a20c94-09b5-7760-b97d-373fe21be8aa",
+      "id": "01a25165-cc1e-764b-9e42-36b3222ae82c",
       "from_scene_id": "FG_BRIEFING_DECK",
       "to_scene_id": "FG_GEAR_ARMORY",
       "label": "Grated supply corridor",
@@ -2252,7 +3153,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a20c94-09b6-7329-bd02-31c865922805",
+      "id": "01a25165-cc1f-75db-9283-56413621e100",
       "from_scene_id": "FG_OBSTACLE_YARD",
       "to_scene_id": "FG_SENSOR_BOOTH",
       "label": "Narrow biometric hatch",
@@ -2279,7 +3180,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a20c94-09b7-7765-9d97-3c9cd19745d3",
+      "id": "01a25165-cc20-7534-a433-7a4c17c1a60e",
       "from_scene_id": "FG_OBSTACLE_YARD",
       "to_scene_id": "FG_TALENT_GROVE",
       "label": "Simulated timber archway",
@@ -2306,7 +3207,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a20c94-09b8-7366-94d2-4fc41f5ebf53",
+      "id": "01a25165-cc21-7c1c-a1b9-6fa4baa33f1b",
       "from_scene_id": "FG_OBSTACLE_YARD",
       "to_scene_id": "FG_SKIRMISH_RANGE",
       "label": "Range blast door",
@@ -2333,7 +3234,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a20c94-09b9-72fd-86f1-9d5b5a4a1795",
+      "id": "01a25165-cc22-78a1-9673-9d42a9a4bdf6",
       "from_scene_id": "FG_SKIRMISH_RANGE",
       "to_scene_id": "FG_COMMAND_BUNKER",
       "label": "Blast-proof bunker hatch",
@@ -2360,7 +3261,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a1e8df-61fc-7195-bced-b300ab3a62d7",
+      "id": "01a25165-cc23-7a90-b1ba-354746aec50d",
       "from_scene_id": "RIDDLE_LAB",
       "to_scene_id": "GUILD_VAULT",
       "label": "Secret passage behind the gargoyle",
@@ -2387,7 +3288,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a20cb6-b53d-7e3f-83f7-d67c0a21ba0d",
+      "id": "01a25165-cc24-7fad-a58c-63a12aeca428",
       "from_scene_id": "SP_CHOICE_CHAMBER",
       "to_scene_id": "SP_SUMMIT_TERRACE",
       "label": "Spiral brass staircase",
@@ -2414,7 +3315,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a20cb6-b53f-73b0-8bf9-daa8aef42d7f",
+      "id": "01a25165-cc25-7a2f-874b-7aee695a1735",
       "from_scene_id": "SP_FOYER_GREENROOM",
       "to_scene_id": "SP_PROP_VAULT",
       "label": "Reinforced steel prop door",
@@ -2441,7 +3342,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a20cb6-b540-7f9b-9a47-511e498b7f5d",
+      "id": "01a25165-cc26-72e7-890e-0f5e3ed84a97",
       "from_scene_id": "SP_FOYER_GREENROOM",
       "to_scene_id": "SP_REHEARSAL_STAGE",
       "label": "Black velvet stage curtain",
@@ -2468,7 +3369,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a20cb6-b53c-7f3e-8c86-1d2cc09744aa",
+      "id": "01a25165-cc27-79de-b31b-0534cc6913ce",
       "from_scene_id": "SP_OBSERVATION_LOUNGE",
       "to_scene_id": "SP_CHOICE_CHAMBER",
       "label": "Brass theater doors",
@@ -2495,7 +3396,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a20cb6-b53e-7455-b8ae-8895c8aca874",
+      "id": "01a25165-cc28-7c99-b0ae-29cb45e7b947",
       "from_scene_id": "SP_OBSERVATION_LOUNGE",
       "to_scene_id": "SP_FOYER_GREENROOM",
       "label": "Heavy oak stage door",
@@ -2522,7 +3423,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a20cb6-b541-7bed-8291-c2d42805e98a",
+      "id": "01a25165-cc29-7e4e-b380-17f4c85e1970",
       "from_scene_id": "SP_REHEARSAL_STAGE",
       "to_scene_id": "SP_CHOICE_CHAMBER",
       "label": "Arched rehearsal passage",
@@ -2549,7 +3450,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a20cb6-b542-78f2-84e4-13fdf4ff9a55",
+      "id": "01a25165-cc2a-79ad-9735-4e81eb24a167",
       "from_scene_id": "SP_REHEARSAL_STAGE",
       "to_scene_id": "SP_LIGHTING_BOOTH",
       "label": "Narrow iron booth staircase",
@@ -2576,7 +3477,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a1e8df-61fd-7aa5-9226-fa806f0bcc2f",
+      "id": "01a25165-cc2b-7619-a136-9dc08c935384",
       "from_scene_id": "WORKSHOP",
       "to_scene_id": "LOCKED_ROOM",
       "label": "The locked door",
@@ -2786,7 +3687,7 @@
           "id": "JANITOR_MOP",
           "name": "Edgar's Heavy Industrial Mop",
           "description": "A heavy two-handed industrial mop with a stout varnished ash handle and thick, absorbent grey yarn strands. Surprisingly balanced and packs a heavy bludgeoning blow.",
-          "image_url": "/data/adventures/library/01a1e8df-5cc3-7655-825d-1bfcf9f7d4c9/01a196a6-e74f-723b-9a86-eb3133d70ade_janitor-mop_a962cbe1.jpg",
+          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a196a6-e74f-723b-9a86-eb3133d70ade_janitor-mop_a962cbe1.jpg",
           "item_type": "WEAPON",
           "slot": "MainHand",
           "text_log_content": "A heavy two-handed industrial mop with a stout varnished ash handle and thick, absorbent grey yarn strands. Surprisingly balanced and packs a heavy bludgeoning blow.",
@@ -2799,7 +3700,7 @@
           "id": "JANITOR_SOAP",
           "name": "Flask of Industrial Floor Cleaner",
           "description": "A bottle of pungent, foaming floor detergent carried by Edgar. Consuming it restores 15 HP (though it leaves your mouth tasting of aggressive pine disinfectant).",
-          "image_url": "/data/adventures/library/01a1e8df-5cc3-7655-825d-1bfcf9f7d4c9/01a196a6-e74f-723b-9a86-eb3133d70ade_janitor-soap_715826c1.jpg",
+          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a196a6-e74f-723b-9a86-eb3133d70ade_janitor-soap_715826c1.jpg",
           "item_type": "CONSUMABLE",
           "text_log_content": "A bottle of pungent, foaming floor detergent carried by Edgar. Consuming it restores 15 HP (though it leaves your mouth tasting of aggressive pine disinfectant).",
           "hp_change": 0,
@@ -2810,7 +3711,7 @@
           "id": "JANITOR_KEYS",
           "name": "Edgar's Master Keyring",
           "description": "A heavy brass keyring holding dozens of labeled and unlabeled keys for utility closets and maintenance hatches across the testing facility.",
-          "image_url": "/data/adventures/library/01a1e8df-5cc3-7655-825d-1bfcf9f7d4c9/01a196a6-e74f-723b-9a86-eb3133d70ade_janitor-keys_7130c492.jpg",
+          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a196a6-e74f-723b-9a86-eb3133d70ade_janitor-keys_7130c492.jpg",
           "item_type": "PICKABLE",
           "text_log_content": "A heavy brass keyring holding dozens of labeled and unlabeled keys for utility closets and maintenance hatches across the testing facility.",
           "hp_change": 0,
@@ -3387,7 +4288,7 @@
           "id": "PRIMITIVE_SLING",
           "name": "Grokh's Hunting Slingshot",
           "description": "A supple leather sling crafted from braided mammoth hide and cured with woodsmoke. Whirls with lethal velocity to launch polished stones.",
-          "image_url": "/data/adventures/library/01a1e8df-5cc3-7655-825d-1bfcf9f7d4c9/01a196a6-e74f-723b-9a86-eb3133d70ade_primitive-sling_7ee59d17.jpg",
+          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a196a6-e74f-723b-9a86-eb3133d70ade_primitive-sling_7ee59d17.jpg",
           "item_type": "WEAPON",
           "slot": "MainHand",
           "text_log_content": "A supple leather sling crafted from braided mammoth hide and cured with woodsmoke. Whirls with lethal velocity to launch polished stones.",
@@ -3399,7 +4300,7 @@
           "id": "MAMMOTH_JERKY",
           "name": "Smoked Mammoth Jerky",
           "description": "Tough, salt-crusted strips of prehistoric mammoth meat. Hard to chew, but consuming it restores 20 HP.",
-          "image_url": "/data/adventures/library/01a1e8df-5cc3-7655-825d-1bfcf9f7d4c9/01a196a6-e74f-723b-9a86-eb3133d70ade_mammoth-jerky_8fb7afbf.jpg",
+          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a196a6-e74f-723b-9a86-eb3133d70ade_mammoth-jerky_8fb7afbf.jpg",
           "item_type": "CONSUMABLE",
           "text_log_content": "Tough, salt-crusted strips of prehistoric mammoth meat. Hard to chew, but consuming it restores 20 HP.",
           "hp_change": 0,
@@ -3410,7 +4311,7 @@
           "id": "KNAPPED_FLINT",
           "name": "Polished River Flint",
           "description": "A beautifully flaked, razor-sharp river flint core carried by Grokh as ammunition and a cutting tool.",
-          "image_url": "/data/adventures/library/01a1e8df-5cc3-7655-825d-1bfcf9f7d4c9/01a196a6-e74f-723b-9a86-eb3133d70ade_knapped-flint_bff287a3.jpg",
+          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a196a6-e74f-723b-9a86-eb3133d70ade_knapped-flint_bff287a3.jpg",
           "item_type": "PICKABLE",
           "text_log_content": "A beautifully flaked, razor-sharp river flint core carried by Grokh as ammunition and a cutting tool.",
           "hp_change": 0,
@@ -3847,7 +4748,7 @@
           "id": "MAGE_VIAL",
           "name": "Mage's Mana Vial",
           "description": "A crystalline vial of mana draught carried by Spark Mage Ilya. Consuming it restores 15 Mana.",
-          "image_url": "/data/adventures/library/01a1e8df-5cc3-7655-825d-1bfcf9f7d4c9/01a1842e-91c4-75fc-8323-d42e64857464_mage-vial_f7e1c4f0.jpg",
+          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a1842e-91c4-75fc-8323-d42e64857464_mage-vial_f7e1c4f0.jpg",
           "item_type": "CONSUMABLE",
           "text_log_content": "A crystalline vial of mana draught carried by Spark Mage Ilya. Consuming it restores 15 Mana.",
           "stat_modifier_strength": 0,
@@ -3864,7 +4765,7 @@
           "id": "MAGE_CHARM",
           "name": "Mage's Charm",
           "description": "A silver neck charm carried by Spark Mage Ilya. Equipping it in the Neck slot grants +1 Intelligence.",
-          "image_url": "/data/adventures/library/01a1e8df-5cc3-7655-825d-1bfcf9f7d4c9/01a1842e-91c4-75fc-8323-d42e64857464_mage-charm_47582e60.jpg",
+          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a1842e-91c4-75fc-8323-d42e64857464_mage-charm_47582e60.jpg",
           "item_type": "WEARABLE",
           "slot": "Neck",
           "text_log_content": "A silver neck charm carried by Spark Mage Ilya. Equipping it in the Neck slot grants +1 Intelligence.",
@@ -4240,7 +5141,7 @@
           "id": "GUARD_BANDAGE",
           "name": "Guard's Healing Vial",
           "description": "A compact healing vial carried by Training Guard Harlan. Consuming it restores 15 HP.",
-          "image_url": "/data/adventures/library/01a1e8df-5cc3-7655-825d-1bfcf9f7d4c9/01a1842e-91c4-75fc-8323-d42e64857464_guard-bandage_af297d45.jpg",
+          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a1842e-91c4-75fc-8323-d42e64857464_guard-bandage_af297d45.jpg",
           "item_type": "CONSUMABLE",
           "text_log_content": "A compact healing vial carried by Training Guard Harlan. Consuming it restores 15 HP.",
           "stat_modifier_strength": 0,
@@ -4257,7 +5158,7 @@
           "id": "GUARD_BADGE",
           "name": "Guard Badge",
           "description": "A stamped iron guard badge carried by Training Guard Harlan as a verifiable loot item.",
-          "image_url": "/data/adventures/library/01a1e8df-5cc3-7655-825d-1bfcf9f7d4c9/01a1842e-91c4-75fc-8323-d42e64857464_guard-badge_ad72aafa.jpg",
+          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a1842e-91c4-75fc-8323-d42e64857464_guard-badge_ad72aafa.jpg",
           "item_type": "PICKABLE",
           "text_log_content": "A stamped iron guard badge carried by Training Guard Harlan as a verifiable loot item.",
           "stat_modifier_strength": 0,
@@ -4274,7 +5175,7 @@
           "id": "GUARD_SWORD",
           "name": "Guard's Training Sword",
           "description": "A sturdy short training sword carried and equipped by Training Guard Harlan.",
-          "image_url": "/data/adventures/library/01a1e8df-5cc3-7655-825d-1bfcf9f7d4c9/01a1842e-91c4-75fc-8323-d42e64857464_guard-sword_cd82bf5b.jpg",
+          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a1842e-91c4-75fc-8323-d42e64857464_guard-sword_cd82bf5b.jpg",
           "item_type": "WEAPON",
           "slot": "MainHand",
           "text_log_content": "A sturdy short training sword carried and equipped by Training Guard Harlan.",
@@ -4578,14 +5479,14 @@
       "name": "Bunny Slippers of Haste",
       "description": "Fluffy bunny slippers that hop on their own. Dexterity +2. They offer no protection whatsoever.",
       "appearance": "fluffy white bunny slippers, floppy ears, pink felt noses, slightly singed soles",
-      "current_scene_id": "COMBAT_LAB",
+      "current_scene_id": "INVENTORY",
       "spatial_position": "inside the Equipment Locker",
       "image_url": "assets/3458367c_armory-bunny-slippers.webp",
       "item_type": "WEARABLE",
       "wearable_slots": [
         "Feet"
       ],
-      "is_in_inventory": false,
+      "is_in_inventory": true,
       "is_hidden": false,
       "is_portable": true,
       "is_final_state": false,
@@ -4601,14 +5502,14 @@
       "name": "Colander of Clear Thought",
       "description": "A dented kitchen colander worn as a helmet. It filters out bad ideas: Armor Class +1 and Wisdom +2. Nobody takes you seriously in it: Charisma -2.",
       "appearance": "dented aluminium colander, chin strap made of a shoelace, a little pasta still stuck in the holes",
-      "current_scene_id": "COMBAT_LAB",
+      "current_scene_id": "INVENTORY",
       "spatial_position": "inside the Equipment Locker",
       "image_url": "assets/60d69c1a_armory-colander-helm.webp",
       "item_type": "WEARABLE",
       "wearable_slots": [
         "Head"
       ],
-      "is_in_inventory": false,
+      "is_in_inventory": true,
       "is_hidden": false,
       "is_portable": true,
       "is_final_state": false,
@@ -4662,14 +5563,14 @@
       "name": "Dwarven Chainmail",
       "description": "Tight-woven dwarven rings, heavy and nearly impenetrable. Armor Class +4, but the weight costs you 1 Dexterity.",
       "appearance": "dense steel chainmail shirt, bronze rings at the collar, leather padding underneath",
-      "current_scene_id": "COMBAT_LAB",
+      "current_scene_id": "INVENTORY",
       "spatial_position": "inside the Equipment Locker",
       "image_url": "assets/37a5063d_armory-dwarven-chainmail.webp",
       "item_type": "WEARABLE",
       "wearable_slots": [
         "Chest"
       ],
-      "is_in_inventory": false,
+      "is_in_inventory": true,
       "is_hidden": false,
       "is_portable": true,
       "is_final_state": false,
@@ -4686,14 +5587,14 @@
       "name": "Ember Staff",
       "description": "A charred oak staff crowned with a smouldering ember crystal. Hurls fire bolts for 1d6+1 damage (Intelligence) that keep burning for an extra 1d4. Costs mana.",
       "appearance": "blackened oak staff, glowing orange crystal in iron claws, faint wisps of smoke",
-      "current_scene_id": "COMBAT_LAB",
+      "current_scene_id": "INVENTORY",
       "spatial_position": "inside the Equipment Locker",
       "image_url": "assets/316201a6_armory-ember-staff.webp",
       "item_type": "WEAPON",
       "wearable_slots": [
         "MainHand"
       ],
-      "is_in_inventory": false,
+      "is_in_inventory": true,
       "is_hidden": false,
       "is_portable": true,
       "is_final_state": false,
@@ -4758,14 +5659,14 @@
       "name": "Steel Kite Shield",
       "description": "A tall kite shield painted with a faded griffin crest. Armor Class +2. Occupies your off hand.",
       "appearance": "tall teardrop-shaped steel shield, faded red griffin crest, dented rim",
-      "current_scene_id": "COMBAT_LAB",
+      "current_scene_id": "INVENTORY",
       "spatial_position": "inside the Equipment Locker",
       "image_url": "assets/f49e9ac6_armory-kite-shield.webp",
       "item_type": "WEARABLE",
       "wearable_slots": [
         "OffHand"
       ],
-      "is_in_inventory": false,
+      "is_in_inventory": true,
       "is_hidden": false,
       "is_portable": true,
       "is_final_state": false,
@@ -4813,14 +5714,14 @@
       "name": "Runed Longsword",
       "description": "A well-balanced longsword with faintly glowing runes along the fuller. A classic choice for anyone who likes to hit things hard. Deals 1d10 slashing damage (Strength).",
       "appearance": "steel longsword, blue-glowing runes along the blade, wire-wrapped grip, brass pommel",
-      "current_scene_id": "COMBAT_LAB",
+      "current_scene_id": "INVENTORY",
       "spatial_position": "inside the Equipment Locker",
       "image_url": "assets/479c723a_armory-runed-longsword.webp",
       "item_type": "WEAPON",
       "wearable_slots": [
         "MainHand"
       ],
-      "is_in_inventory": false,
+      "is_in_inventory": true,
       "is_hidden": false,
       "is_portable": true,
       "is_final_state": false,
@@ -4998,10 +5899,10 @@
       "name": "Art Lab QA Guide",
       "description": "A laminated QA handbook detailing the in-game image generation test procedures, model switching, and prompt styling.",
       "appearance": "laminated QA clipboard with a colorful brush-stroke logo",
-      "current_scene_id": "ART_LAB",
+      "current_scene_id": "INVENTORY",
       "image_url": "assets/90900c1a_art-studio-guide.webp",
       "item_type": "READABLE",
-      "is_in_inventory": false,
+      "is_in_inventory": true,
       "is_hidden": false,
       "is_portable": true,
       "is_final_state": false,
@@ -5663,12 +6564,12 @@
       "name": "Field Grounds QA Manual",
       "description": "A laminated spiral-bound manual detailing the Field Grounds companion, solo-exit, lock, and combat test protocols.",
       "appearance": "laminated spiral-bound manual, blue cover, bold QA stamp",
-      "current_scene_id": "FG_BRIEFING_DECK",
+      "current_scene_id": "INVENTORY",
       "spatial_position": "lying open on the QA briefing lectern",
       "image_url": "assets/0e89490b_fg-field-manual.webp",
       "item_type": "READABLE",
       "wearable_slots": [],
-      "is_in_inventory": false,
+      "is_in_inventory": true,
       "is_hidden": false,
       "is_portable": true,
       "combination_ingredients": [],
@@ -5693,12 +6594,12 @@
       "name": "Field Trauma Auto-Injector",
       "description": "A compact single-use stimulator injector loaded with rapid-acting restorative gel and mild stamina boosters.",
       "appearance": "compact white and green auto-injector, sealed safety cap",
-      "current_scene_id": "FG_BRIEFING_DECK",
+      "current_scene_id": "INVENTORY",
       "spatial_position": "inside the Deck Supply Crate",
       "image_url": "assets/e58c9c57_fg-field-medkit.webp",
       "item_type": "CONSUMABLE",
       "wearable_slots": [],
-      "is_in_inventory": false,
+      "is_in_inventory": true,
       "is_hidden": false,
       "is_portable": true,
       "combination_ingredients": [],
@@ -5910,12 +6811,12 @@
       "name": "Calibration Shock Baton",
       "description": "A balanced insulated training baton tipped with brass arc contacts, calibrated for non-lethal skirmish tests.",
       "appearance": "black insulated baton, brass arc tip, blue charge strip",
-      "current_scene_id": "FG_GEAR_ARMORY",
+      "current_scene_id": "INVENTORY",
       "spatial_position": "inside the Reinforced Tactical Footlocker",
       "image_url": "assets/256d0210_fg-stun-baton.webp",
       "item_type": "WEAPON",
       "wearable_slots": [],
-      "is_in_inventory": false,
+      "is_in_inventory": true,
       "is_hidden": false,
       "is_portable": true,
       "combination_ingredients": [],
@@ -5929,9 +6830,9 @@
       "stat_modifier_armor_class": 0,
       "inventory": [],
       "metadata_json": {
-        "damage_dice": "1d8+1",
+        "damage_dice": "1d8",
         "weapon_cost_type": "stamina",
-        "weapon_cost_value": 15,
+        "weapon_cost_value": 20,
         "weapon_category": "MELEE",
         "weapon_hit_stat": "strength"
       },
@@ -5945,14 +6846,14 @@
       "name": "Field Tester Kevlar Vest",
       "description": "A lightweight ballistic vest lined with ceramic inserts for proving-ground skirmishes.",
       "appearance": "charcoal tactical vest, ceramic plate pockets, velcro QA patch",
-      "current_scene_id": "FG_GEAR_ARMORY",
+      "current_scene_id": "INVENTORY",
       "spatial_position": "inside the Reinforced Tactical Footlocker",
       "image_url": "assets/1a67d263_fg-tactical-vest.webp",
       "item_type": "WEARABLE",
       "wearable_slots": [
         "Chest"
       ],
-      "is_in_inventory": false,
+      "is_in_inventory": true,
       "is_hidden": false,
       "is_portable": true,
       "combination_ingredients": [],
@@ -5975,12 +6876,12 @@
       "name": "Field Talent Deduction Memo",
       "description": "A folded field memo clipped to Coordinator Kerr's workstation, containing a deduction riddle for the Gear Depot footlocker.",
       "appearance": "clipped cream paper memo, ink-stamped QA header",
-      "current_scene_id": "FG_TALENT_GROVE",
+      "current_scene_id": "INVENTORY",
       "spatial_position": "clipped to the portable telemetry tripod",
       "image_url": "assets/c0425015_fg-talent-memo.webp",
       "item_type": "READABLE",
       "wearable_slots": [],
-      "is_in_inventory": false,
+      "is_in_inventory": true,
       "is_hidden": false,
       "is_portable": true,
       "combination_ingredients": [],
@@ -6162,11 +7063,11 @@
       "name": "Healing Vial B",
       "description": "A second stoppered glass vial of red restorative tonic labeled 'B'. Consuming it restores 25 HP.",
       "appearance": "small glass vial, bright red liquid, cork stopper, label B",
-      "current_scene_id": "INVENTORY",
+      "current_scene_id": "ENTRY_HALL",
       "spatial_position": "in Alex Vale's inventory",
       "image_url": "assets/01a1842e-91c4-75fc-8323-d42e64857464_healing-vial-b_7a9f2422.jpg",
       "item_type": "CONSUMABLE",
-      "is_in_inventory": true,
+      "is_in_inventory": false,
       "is_hidden": false,
       "is_portable": true,
       "reveals_item_id": "",
@@ -6438,10 +7339,10 @@
       "entity_type": "OBJECT",
       "name": "Delicious Popcorn",
       "description": "Delicious popcorn with magic powers",
-      "current_scene_id": "SWITCH_LAB",
+      "current_scene_id": "INVENTORY",
       "image_url": "assets/01a18b89-cd56-72bd-a393-2c2e53bb548c_item-popcorn_b16bbd07.jpg",
       "item_type": "CONSUMABLE",
-      "is_in_inventory": false,
+      "is_in_inventory": true,
       "is_hidden": true,
       "is_portable": true,
       "is_final_state": false,
@@ -6565,10 +7466,10 @@
       "name": "Bunch of Ripe Bananas",
       "description": "A cluster of bright yellow bananas resting in a wooden bowl near Babu's easel. Perfectly ripe and prime inspiration for primate art.",
       "appearance": "bunch of ripe yellow bananas in a carved wooden bowl",
-      "current_scene_id": "ART_LAB",
+      "current_scene_id": "INVENTORY",
       "image_url": "assets/ebc275d9_item-ripe-banana.webp",
       "item_type": "CONSUMABLE",
-      "is_in_inventory": false,
+      "is_in_inventory": true,
       "is_hidden": false,
       "is_portable": true,
       "is_final_state": false,
@@ -7356,14 +8257,14 @@
       "name": "Dramaturge's Brass Monocle",
       "description": "A precision-ground magnifying monocle suspended from a braided black cord, sharp enough to catch every subtext.",
       "appearance": "polished brass monocle, braided black cord, fine glass lens",
-      "current_scene_id": "SP_PROP_VAULT",
+      "current_scene_id": "INVENTORY",
       "spatial_position": "velvet-lined tray inside the Gilded Prop Trunk",
       "image_url": "assets/a751287b_sp-director-monocle.webp",
       "item_type": "WEARABLE",
       "wearable_slots": [
         "Head"
       ],
-      "is_in_inventory": false,
+      "is_in_inventory": true,
       "is_hidden": false,
       "is_portable": true,
       "combination_ingredients": [],
@@ -7903,14 +8804,14 @@
       "name": "Practice Sword",
       "description": "A balanced steel practice sword with a blunted edge, equipped in the protagonist's main hand.",
       "appearance": "blunted steel practice sword, leather-wrapped hilt, simple iron crossguard",
-      "current_scene_id": "INVENTORY",
+      "current_scene_id": "ENTRY_HALL",
       "spatial_position": "carried by Alex Vale",
       "image_url": "assets/01a1842e-91c4-75fc-8323-d42e64857464_test-sword_611a2a0a.jpg",
       "item_type": "WEAPON",
       "wearable_slots": [
         "MainHand"
       ],
-      "is_in_inventory": true,
+      "is_in_inventory": false,
       "is_hidden": false,
       "is_portable": true,
       "is_final_state": false,
@@ -8041,7 +8942,7 @@
       "hp_change": 0,
       "stamina_change": 0,
       "mana_change": 0,
-      "text_log_content": "=== WHAT'S NEW IN THE TEST-LAB ===\n\n1. NEW: DYNAMICS LAB (PROCEDURAL SCENES)\n\u2022 Shifting archway in Entry Hall -> Medieval village square.\n\u2022 Dynamic exits: Combat Dungeon (enemies & loot) + Witch's House cluster (multi-room cottage).\n\n2. COMPANIONS & PARTY SYSTEM\n\u2022 Momo (Mogwai-kin) starts in your party!\n\u2022 Optional recruits: Babu the Chimp (Art Lab) & Fang the Dire Wolf (Combat Lab).\n\n3. ART LAB & AUDIO\n\u2022 Paint-splattered door: tw.image.generate() & Quality Switch.\n\n4. NEW: NPC CONVERSATIONS\n\u2022 Listening mode: ear button in the top bar or /listen on|off. The characters keep talking with each other; every round waits until the speech has finished.\n\u2022 /listen: overhear a single exchange.\n\u2022 Gossip: characters with memory tell their friends and colleagues what they know about you whenever you change scenes. Debug Inspector: NPC tile -> Gossip.\nTry it in the Conversation Lab; Unit Seven explains it.",
+      "text_log_content": "=== WHAT'S NEW IN THE TEST-LAB ===\n\n1. NEW: DYNAMICS LAB (PROCEDURAL SCENES)\n\u2022 Shifting archway in Entry Hall -> Medieval village square.\n\u2022 Dynamic exits: Combat Dungeon (enemies & loot) + Witch's House cluster (multi-room cottage).\n\n2. COMPANIONS & PARTY SYSTEM\n\u2022 Momo (Mogwai-kin) starts in your party!\n\u2022 Optional recruits: Babu the Chimp (Art Lab) & Fang the Dire Wolf (Combat Lab).\n\n3. ART LAB & AUDIO\n\u2022 Paint-splattered door: tw.image.generate() & Quality Switch.\n\n4. NEW: NPC CONVERSATIONS\n\u2022 Li",
       "text_log_format": "DOCUMENT"
     }
   ],
@@ -8238,7 +9139,7 @@
       "description": "Beamed in a rat, a grandmother and finally the right automaton. Third time lucky.",
       "tier": "silver",
       "requirement": "Unit Seven is teleported into the Teleportation Lab.",
-      "is_earned": true,
+      "is_earned": false,
       "required_item_id": "",
       "required_scene_id": "",
       "required_defeated_npc_id": "",
