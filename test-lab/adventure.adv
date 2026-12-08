@@ -6,7 +6,7 @@
     "title": "Test-Lab",
     "teaser": "A dedicated testing facility built to explore and benchmark TaleWeaver's engine capabilities\u2014from reactive storytelling and tactical combat to complex world puzzles and in-game image generation.",
     "cover_appearance": "clean stone and brass testing laboratory, workbench with gears, training arena doors, warm lighting",
-    "version": "1.5.0",
+    "version": "1.5.1",
     "creator": "Jean Schmitz",
     "copyright": "Copyright (c) 2026 by Jean Schmitz",
     "license": "CC BY-NC 4.0",
@@ -138,7 +138,7 @@
             "id": "473be01e",
             "passages": [
               "There is no dark lord in the Test-Lab, no ancient prophecy, and no missing crown. Only an afternoon shift, a clipboard, and an alarming number of hazard stripes.",
-              "You are Alex Vale\u2014hired for one quiet day of quality assurance to poke, prod, and politely break every mechanism in the facility."
+              "You are {hero}\u2014hired for one quiet day of quality assurance to poke, prod, and politely break every mechanism in the facility."
             ],
             "image_url": "assets/b77260f0_scene.webp",
             "image_prompt": "Dark fantasy painting, dramatic chiaroscuro, textured brush strokes, rich atmosphere. A lone QA investigator in practical leather and brass-buckled coat standing before the grand heavy steel-and-stone entrance of an eccentric arcane-industrial laboratory, warm amber lantern light contrasting with cool steel, gears and hazard-striped threshold, wide 16:9 cinematic composition, no text, no lettering."
@@ -165,7 +165,7 @@
             "id": "e1d12764",
             "passages": [
               "The entry door seals behind you with a soft, irreversible hiss. Somewhere down the hall, a lever waits to be pulled.",
-              "Choose a corridor, Alex Vale. Your test session has begun."
+              "Choose a corridor, {hero}. Your test session has begun."
             ],
             "image_url": "assets/86d3603b_scene.webp",
             "image_prompt": "Dark fantasy painting, dramatic chiaroscuro, textured brush strokes, rich atmosphere. Dramatic low-angle view of a sealed heavy steel laboratory door with warm light spilling from a row of intriguing numbered lab doors ahead, a humming blue teleporter glow on the right, inviting exploration, wide 16:9 cinematic composition, no text, no lettering."
@@ -217,7 +217,7 @@
             "id": "9b85eb68",
             "passages": [
               "Listen in on private conversations, follow branching dialogue trees, or hand over an item to see how loyalties shift.",
-              "Speak carefully, Alex Vale\u2014in this room, memory is long."
+              "Speak carefully, {hero}\u2014in this room, memory is long."
             ],
             "image_url": "assets/6cb84bc6_scene.webp",
             "image_prompt": "Dark fantasy painting, dramatic chiaroscuro, textured brush strokes, rich atmosphere. Close atmospheric view of an arcane-industrial parlor table with teacups, whispered notes, and warm lantern shadows falling across watchful guests, wide 16:9 cinematic composition, no text, no lettering."
@@ -430,14 +430,14 @@
     "award_generation_enabled": true,
     "min_awards": null,
     "max_awards": null,
-    "plot": "There is no conspiracy in the Test-Lab, and that is the point. Alex Vale has been hired as a QA expert for a single afternoon to walk through a small facility and confirm that its rooms, objects and conversations behave the way the manual says they do.\n",
+    "plot": "There is no conspiracy in the Test-Lab, and that is the point. {hero} has been hired as a QA expert for a single afternoon to walk through a small facility and confirm that its rooms, objects and conversations behave the way the manual says they do.\n",
     "rules": "",
     "intro_text": "Welcome to the Test-Lab!\n\nThis is not a story but a workbench: \nthe lab serves quality assurance and is a playground for the features of the TaleWeaver engine. Each room isolates one area so you can try it, break it and try it again.\n\nThe Conversation Hall is for NPC dialog, the Object Workshop for containers, locks, readable notes and crafting, and the Switch Lab for switches and the effects they trigger. The Combat Arena tests turn-based combat against passive sparring partners, and in the Teleportation Lab Professor Pip Fenwick is waiting to demonstrate scripted teleports.\n\nNothing here ends on its own. Explore in any order, and end the session whenever your tests are done.",
     "completed_condition": "The tester voluntarily finishes after exploring the lab.",
     "gameover_condition": "The protagonist is defeated in combat.",
-    "completed_guard_expression": null,
-    "gameover_guard_expression": null,
-    "tts_director_notes": null,
+    "completed_guard_expression": "",
+    "gameover_guard_expression": "",
+    "tts_director_notes": "",
     "starting_timestamp": 0,
     "is_adventure_generator": false,
     "time_system": "relative",
@@ -1580,7 +1580,7 @@
       "order_index": 2,
       "status": "built",
       "brief": "A simulated outdoor proving ground attached to the Test-Lab, built to test companion AI, protagonist non-combat talents, sidequests, solo passages, group combat, and respawn points.\n\n[Scene: FG_BRIEFING_DECK] Field Briefing Deck\nfast_travel: yes\nrespawn: yes\nA steel-decked observation platform overlooking a holographic forest clearing. Tactical monitors hum beside a supply crate and a field manual.\n\n[Exit: ENTRY_HALL <-> FG_BRIEFING_DECK] Reinforced airlock\ntravel: 15m\n\n[NPC: FG_SCOUT_MARA] Mara Vance\nin: FG_BRIEFING_DECK\ncompanion: yes\nrecruit: instant\ntactics: balanced\nbanter: chatty\nA veteran field tester in a weathered flak jacket, eager to test party movement and combat tactics.\n\n[NPC: FG_DRONE_REX] R.E.X. Support Unit\nin: FG_BRIEFING_DECK\ncompanion: yes\nrecruit: item\nrecruit_item: FG_POWER_CELL\ntactics: support\nbanter: normal\nA hovering spherical support drone with a dark power core. Needs a fresh power cell to boot up.\n\n[Item: FG_POWER_CELL] High-Capacity Power Cell\nin: FG_BRIEFING_DECK\nA cylindrical lithium-arc cell resting on the supply rack, labeled for R.E.X.\n\n[Readable: FG_FIELD_MANUAL] Field Grounds QA Manual\nin: FG_BRIEFING_DECK\ntext: Welcome to the Field Grounds! 1) Recruit Mara (instant) or R.E.X. (give Power Cell). 2) Enter the Sensor Booth alone (companions wait outside). 3) Toggle the Resonance Lock to open the Skirmish Range. 4) Fight the Rogue Bots to test group combat and respawn.\n\n[Scene: FG_OBSTACLE_YARD] Solo & Talent Courtyard\nAn obstacle courtyard with a narrow single-person sensor booth to the side and a humming resonance-locked gate leading to the skirmish range.\n\n[Exit: FG_BRIEFING_DECK <-> FG_OBSTACLE_YARD] Steel catwalk\n\n[Scene: FG_SENSOR_BOOTH] Narrow Sensor Booth\nA cramped one-person calibration booth lined with biometric scanners. Companions cannot fit inside.\n\n[Exit: FG_OBSTACLE_YARD <-> FG_SENSOR_BOOTH] Narrow biometric hatch\nsolo: yes\n\n[Switch: FG_RESONANCE_LOCK] Resonance Lock\nin: FG_OBSTACLE_YARD\nstates: LOCKED=Sealed, OPEN=Disengaged\ninitial: LOCKED\ntransition: LOCKED -> OPEN | guard: True\noutcome: OPEN -> flag: FG_RANGE_OPEN\nA humming crystalline lock guarding the gate to the Skirmish Range.\n\n[Scene: FG_SKIRMISH_RANGE] Tactical Skirmish Range\nA cratered combat proving ground with sandbag cover and flashing hazard beacons.\n\n[Exit: FG_OBSTACLE_YARD <-> FG_SKIRMISH_RANGE] Range blast door\nguard: tw.flags.get(\"FG_RANGE_OPEN\") == True\n\n[NPC: FG_BOT_ALPHA] Rogue Bot Alpha\nin: FG_SKIRMISH_RANGE\nattack: on_sight\ngroup: rogue_bots\nassist: group\nhp: 25\nac: 12\nmain_attack: Shock Baton | 1d6 | melee | str\nA malfunctioning security bot leading a coordinated squad.\n\n[NPC: FG_BOT_BETA] Rogue Bot Beta\nin: FG_SKIRMISH_RANGE\nattack: on_sight\ngroup: rogue_bots\nassist: group\nhp: 20\nac: 11\nmain_attack: Arc Bolt | 1d6 | ranged | dex\nA nimble ranged security drone that flanks alongside Alpha.\n\n[Sidequest: SQ_FIELD_CALIBRATION] Field Grounds Calibration\nregion: FIELD_GROUNDS\ngoal: Recruit a companion, enter the Solo Sensor Booth, unlock the Resonance Lock, and defeat Rogue Bot Alpha in the Skirmish Range.\nxp: 150\n\n[Award: AWARD_TEAM_PLAYER] Team Player\ntier: silver\nrequires: Defeating Rogue Bot Alpha in the Field Grounds.",
-      "summary": "The Companion & Talent Grounds (FIELD_GROUNDS) is a seven-scene simulated proving ground connected to the Entry Hall via a 15-minute reinforced airlock. Here Alex Vale can recruit veteran scout Mara Vance or repair the support drone R.E.X. with a High-Capacity Power Cell, test solo-only passage through the Narrow Biometric Hatch, search the Holographic Talent Grove for Coordinator Kerr's lost calibration slate, and disengage the Resonance Lock to confront Rogue Bot Alpha and Rogue Bot Beta on the Tactical Skirmish Range while Archivist Lyra records telemetry from the observation bunker.",
+      "summary": "The Companion & Talent Grounds (FIELD_GROUNDS) is a seven-scene simulated proving ground connected to the Entry Hall via a 15-minute reinforced airlock. Here the protagonist can recruit veteran scout Mara Vance or repair the support drone R.E.X. with a High-Capacity Power Cell, test solo-only passage through the Narrow Biometric Hatch, search the Holographic Talent Grove for Coordinator Kerr's lost calibration slate, and disengage the Resonance Lock to confront Rogue Bot Alpha and Rogue Bot Beta on the Tactical Skirmish Range while Archivist Lyra records telemetry from the observation bunker.",
       "planned_links": [],
       "generation_error": "",
       "generation_notes": [],
@@ -1838,7 +1838,7 @@
       "on_enter_scene_text": "The door seals behind you with a soft hiss. A wall placard reads: TEST SESSION IN PROGRESS \u2014 NO SCHEDULED END. Five corridors, an art studio passage, and one humming teleporter wait for you to choose where the testing starts.",
       "on_leave_scene_script": null,
       "on_leave_scene_text": null,
-      "helpers_script": "ENTRY_FAQ_TREE = {\n    \"dialogue_id\": \"entry_faq_console\",\n    \"npc_id\": \"RECEPTION_BOT\",\n    \"initial_node\": \"root\",\n    \"nodes\": {\n        \"root\": {\n            \"npc_text\": \"WELCOME TO THE TEST-LAB AUTOMATED FAQ TERMINAL (v4.4 - 'Please Read This Instead Of Talking To Vera' Edition). Select a topic with your fleshy human finger:\",\n            \"responses\": [\n                {\"text\": \"What is the 'Test-Lab' and why am I here?\", \"next_node\": \"what_is_test_lab\"},\n                {\"text\": \"What rooms and experiments are in this facility?\", \"next_node\": \"rooms_overview\"},\n                {\"text\": \"How do I win or lose in the Test-Lab?\", \"next_node\": \"win_lose\"},\n                {\"text\": \"What is the deal with the humming teleporter in the corner?\", \"next_node\": \"faq_teleport\"},\n                {\"text\": \"Why is Vera the Reception Bot so annoyed?\", \"next_node\": \"faq_vera\", \"once\": True},\n                {\"text\": \"Log off. I am ready to start testing.\", \"next_node\": None},\n            ],\n        },\n        \"what_is_test_lab\": {\n            \"npc_text\": \"There is no ancient prophecy, no dark lord, and no missing princess. You are Alex Vale, a QA test operator hired for one afternoon to poke every mechanic in the TaleWeaver engine--dialogs, containers, locks, crafting, switches, riddles, teleporters, time management, image generation, audio, and turn-based combat--until you are satisfied they work as advertised.\",\n            \"responses\": [\n                {\"text\": \"What rooms can I visit?\", \"next_node\": \"rooms_overview\"},\n                {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                {\"text\": \"Got it. Close terminal.\", \"next_node\": None},\n            ],\n        },\n        \"rooms_overview\": {\n            \"npc_text\": \"Seven doors and one questionable teleporter branch off from this Entry Hall. Which department's liability waiver would you like to read?\",\n            \"responses\": [\n                {\"text\": \"Art Lab (Image Generation)\", \"next_node\": \"rooms_art_lab\"},\n                {\"text\": \"Time Machine Lab\", \"next_node\": \"rooms_time_lab\"},\n                {\"text\": \"Conversation Lab & Object Workshop\", \"next_node\": \"rooms_social_workshop\"},\n                {\"text\": \"Switch Lab & Dusty Alchemy Lab\", \"next_node\": \"rooms_switch_alchemy\"},\n                {\"text\": \"Combat Lab\", \"next_node\": \"rooms_combat\"},\n                {\"text\": \"Teleportation Lab\", \"next_node\": \"faq_teleport\"},\n                {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n            ],\n        },\n        \"rooms_art_lab\": {\n            \"npc_text\": \"ART LAB: Our brand new studio for testing in-game image generation scripting (tw.image.generate). Resident artists include Pierre the eccentric street caricaturist with absurd proportions, and Babu the chimpanzee prodigy who creates childlike banana-themed finger paintings. Features a physical toggle switch to swap between Simple Model and HQ Model generation.\",\n            \"responses\": [\n                {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n            ],\n        },\n        \"rooms_time_lab\": {\n            \"npc_text\": \"TIME MACHINE LAB: Headed by Professor Timothy Chronos. Dedicated to QA testing the in-game clock, turn pacing, pause states, and scheduled timers. Features the Chronos-5000 machine, Barnaby the Rooster (crows at 06:00), Schr\u00f6dinger the Dusk Cat (meows at 18:00), a Paradox Hourglass, and The Tomorrow Chronicle.\",\n            \"responses\": [\n                {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n            ],\n        },\n        \"rooms_social_workshop\": {\n            \"npc_text\": \"CONVERSATION HALL: Four opinionated regulars sit around an oak table waiting for you to test free-form NPC chat, plus a wall panel that forces them to get angry, get happy, or burst into song. OBJECT WORKSHOP: Lockboxes, keypad codes (hint: read the note on the bench, it is literally 4217), crafting ingredients, and a locked room.\",\n            \"responses\": [\n                {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n            ],\n        },\n        \"rooms_switch_alchemy\": {\n            \"npc_text\": \"SWITCH LAB (TV & RADIO ROOM): Repair a broken TV remote, tune the vintage radio, make magic popcorn, and flip through LLM-powered TV channels. DUSTY ALCHEMY LAB: A mysterious riddle room with caskets.\",\n            \"responses\": [\n                {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n            ],\n        },\n        \"rooms_combat\": {\n            \"npc_text\": \"COMBAT ARENA: Home to Training Guard Harlan and Spark Mage Ilya. They are polite enough to wait until you swing first before beating you up in turn-based combat. Defeating them drops real loot, and no, you do not have to feel bad about it--they signed the form.\",\n            \"responses\": [\n                {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n            ],\n        },\n        \"win_lose\": {\n            \"npc_text\": \"LOSING: Let your HP hit zero in the Combat Arena or choke on Grimsby's riddle gas. WINNING: Nothing ends automatically. Explore in any order, break what you can, and tell the system whenever your QA session is complete.\",\n            \"responses\": [\n                {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                {\"text\": \"Fair enough. Close terminal.\", \"next_node\": None},\n            ],\n        },\n        \"faq_teleport\": {\n            \"npc_text\": \"Step onto the glowing teleporter pad in this hall to beam into the Teleportation Lab, where Professor Pip Fenwick is attempting to teleport Unit Seven out of the Conversation Hall. Spoiler alert: his targeting coil has a loose screw, so expect rodents and displaced senior citizens before he gets it right.\",\n            \"responses\": [\n                {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                {\"text\": \"I have to see this. Close terminal.\", \"next_node\": None},\n            ],\n        },\n        \"faq_vera\": {\n            \"npc_text\": \"Vera was built with a Class-9 Quantum Intelligence Core capable of calculating eleven-dimensional astrophysics, and management assigned her to hand out visitor badges and explain keypad code 4217 to QA testers. Frankly, it is a miracle she has not vented the hallway.\",\n            \"responses\": [\n                {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                {\"text\": \"I will leave her in peace. Close terminal.\", \"next_node\": None},\n            ],\n        },\n    },\n}\n\n\ndef greet_at_reception():\n    if not tw.vars.get(\"vera_greeted\", False):\n        tw.vars.set(\"vera_greeted\", True)\n        tw.story.direct(\n            \"Narrate how Vera the Reception Bot--a thoroughly exhausted, sarcastic chrome android slumped behind the reception desk--lets out a loud, static-laced mechanical sigh as Alex Vale arrives in the Entry Hall, tapping her clipboard with a metallic finger.\"\n        )\n        tw.npcs.say_directed(\n            \"RECEPTION_BOT\",\n            \"in an extremely annoyed, deadpan sarcastic tone, welcomes Alex to the Test-Lab, explains that this is a modular QA facility testing engine mechanics (dialogs, locks and crafting, switches, riddles, combat, teleporters, time pacing, dynamic music, and the new Art Lab image generation), points to the FAQ Info Console and the What's New noticeboard on her desk, and warns Alex not to ask her questions directly\",\n        )\n        return\n\n    tw.story.direct(\n        \"Briefly mention Vera the Reception Bot barely looking up from her desk as Alex returns to the Entry Hall.\"\n    )\n    tw.npcs.say_directed(\n        \"RECEPTION_BOT\",\n        \"makes a short, dryly sarcastic remark about Alex still being in one piece, reminding them that the FAQ Info Console and What's New bulletin are still right there\",\n    )",
+      "helpers_script": "def build_entry_faq_tree():\n    hero = tw.player.name or \"the protagonist\"\n    return {\n        \"dialogue_id\": \"entry_faq_console\",\n        \"npc_id\": \"RECEPTION_BOT\",\n        \"initial_node\": \"root\",\n        \"nodes\": {\n            \"root\": {\n                \"npc_text\": \"WELCOME TO THE TEST-LAB AUTOMATED FAQ TERMINAL (v4.4 - 'Please Read This Instead Of Talking To Vera' Edition). Select a topic with your fleshy human finger:\",\n                \"responses\": [\n                    {\"text\": \"What is the 'Test-Lab' and why am I here?\", \"next_node\": \"what_is_test_lab\"},\n                    {\"text\": \"What rooms and experiments are in this facility?\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"How do I win or lose in the Test-Lab?\", \"next_node\": \"win_lose\"},\n                    {\"text\": \"What is the deal with the humming teleporter in the corner?\", \"next_node\": \"faq_teleport\"},\n                    {\"text\": \"Why is Vera the Reception Bot so annoyed?\", \"next_node\": \"faq_vera\", \"once\": True},\n                    {\"text\": \"Log off. I am ready to start testing.\", \"next_node\": None},\n                ],\n            },\n            \"what_is_test_lab\": {\n                \"npc_text\": f\"There is no ancient prophecy, no dark lord, and no missing princess. You are {hero}, a QA test operator hired for one afternoon to poke every mechanic in the TaleWeaver engine--dialogs, containers, locks, crafting, switches, riddles, teleporters, time management, image generation, audio, and turn-based combat--until you are satisfied they work as advertised.\",\n                \"responses\": [\n                    {\"text\": \"What rooms can I visit?\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                    {\"text\": \"Got it. Close terminal.\", \"next_node\": None},\n                ],\n            },\n            \"rooms_overview\": {\n                \"npc_text\": \"Seven doors and one questionable teleporter branch off from this Entry Hall. Which department's liability waiver would you like to read?\",\n                \"responses\": [\n                    {\"text\": \"Art Lab (Image Generation)\", \"next_node\": \"rooms_art_lab\"},\n                    {\"text\": \"Time Machine Lab\", \"next_node\": \"rooms_time_lab\"},\n                    {\"text\": \"Conversation Lab & Object Workshop\", \"next_node\": \"rooms_social_workshop\"},\n                    {\"text\": \"Switch Lab & Dusty Alchemy Lab\", \"next_node\": \"rooms_switch_alchemy\"},\n                    {\"text\": \"Combat Lab\", \"next_node\": \"rooms_combat\"},\n                    {\"text\": \"Teleportation Lab\", \"next_node\": \"faq_teleport\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_art_lab\": {\n                \"npc_text\": \"ART LAB: Our brand new studio for testing in-game image generation scripting (tw.image.generate). Resident artists include Pierre the eccentric street caricaturist with absurd proportions, and Babu the chimpanzee prodigy who creates childlike banana-themed finger paintings. Features a physical toggle switch to swap between Simple Model and HQ Model generation.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_time_lab\": {\n                \"npc_text\": \"TIME MACHINE LAB: Headed by Professor Timothy Chronos. Dedicated to QA testing the in-game clock, turn pacing, pause states, and scheduled timers. Features the Chronos-5000 machine, Barnaby the Rooster (crows at 06:00), Schr\u00f6dinger the Dusk Cat (meows at 18:00), a Paradox Hourglass, and The Tomorrow Chronicle.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_social_workshop\": {\n                \"npc_text\": \"CONVERSATION HALL: Four opinionated regulars sit around an oak table waiting for you to test free-form NPC chat, plus a wall panel that forces them to get angry, get happy, or burst into song. OBJECT WORKSHOP: Lockboxes, keypad codes (hint: read the note on the bench, it is literally 4217), crafting ingredients, and a locked room.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_switch_alchemy\": {\n                \"npc_text\": \"SWITCH LAB (TV & RADIO ROOM): Repair a broken TV remote, tune the vintage radio, make magic popcorn, and flip through LLM-powered TV channels. DUSTY ALCHEMY LAB: A mysterious riddle room with caskets.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_combat\": {\n                \"npc_text\": \"COMBAT ARENA: Home to Training Guard Harlan and Spark Mage Ilya. They are polite enough to wait until you swing first before beating you up in turn-based combat. Defeating them drops real loot, and no, you do not have to feel bad about it--they signed the form.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"win_lose\": {\n                \"npc_text\": \"LOSING: Let your HP hit zero in the Combat Arena or choke on Grimsby's riddle gas. WINNING: Nothing ends automatically. Explore in any order, break what you can, and tell the system whenever your QA session is complete.\",\n                \"responses\": [\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                    {\"text\": \"Fair enough. Close terminal.\", \"next_node\": None},\n                ],\n            },\n            \"faq_teleport\": {\n                \"npc_text\": \"Step onto the glowing teleporter pad in this hall to beam into the Teleportation Lab, where Professor Pip Fenwick is attempting to teleport Unit Seven out of the Conversation Hall. Spoiler alert: his targeting coil has a loose screw, so expect rodents and displaced senior citizens before he gets it right.\",\n                \"responses\": [\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                    {\"text\": \"I have to see this. Close terminal.\", \"next_node\": None},\n                ],\n            },\n            \"faq_vera\": {\n                \"npc_text\": \"Vera was built with a Class-9 Quantum Intelligence Core capable of calculating eleven-dimensional astrophysics, and management assigned her to hand out visitor badges and explain keypad code 4217 to QA testers. Frankly, it is a miracle she has not vented the hallway.\",\n                \"responses\": [\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                    {\"text\": \"I will leave her in peace. Close terminal.\", \"next_node\": None},\n                ],\n            },\n        },\n    }\n\n\ndef greet_at_reception():\n    hero = tw.player.name or \"the protagonist\"\n    if not tw.vars.get(\"vera_greeted\", False):\n        tw.vars.set(\"vera_greeted\", True)\n        tw.story.direct(\n            f\"Narrate how Vera the Reception Bot--a thoroughly exhausted, sarcastic chrome android slumped behind the reception desk--lets out a loud, static-laced mechanical sigh as {hero} arrives in the Entry Hall, tapping her clipboard with a metallic finger.\"\n        )\n        tw.npcs.say_directed(\n            \"RECEPTION_BOT\",\n            f\"in an extremely annoyed, deadpan sarcastic tone, welcomes {hero} to the Test-Lab, explains that this is a modular QA facility testing engine mechanics (dialogs, locks and crafting, switches, riddles, combat, teleporters, time pacing, dynamic music, and the new Art Lab image generation), points to the FAQ Info Console and the What's New noticeboard on her desk, and warns {hero} not to ask her questions directly\",\n        )\n        return\n\n    tw.story.direct(\n        f\"Briefly mention Vera the Reception Bot barely looking up from her desk as {hero} returns to the Entry Hall.\"\n    )\n    tw.npcs.say_directed(\n        \"RECEPTION_BOT\",\n        f\"makes a short, dryly sarcastic remark about {hero} still being in one piece, reminding them that the FAQ Info Console and What's New bulletin are still right there\",\n    )",
       "dynamic_zone": null,
       "is_respawn_point": false,
       "section_id": "MAIN",
@@ -2167,7 +2167,7 @@
       "on_enter_scene_text": null,
       "on_leave_scene_script": null,
       "on_leave_scene_text": null,
-      "helpers_script": "ABSURD_ITEMS = [\n    (\"RUBBER_CHICKEN\", \"Squeaky Rubber Chicken\"),\n    (\"TIN_FOIL_CROWN\", \"Tin-Foil Conspiracy Crown\"),\n    (\"SELF_STIRRING_TEACUP\", \"Clockwork Self-Stirring Teacup\"),\n    (\"PHILOSOPHICAL_PET_ROCK\", \"Googly-Eyed Pet Rock\"),\n]\n\nABSURD_GIFT_REACTIONS = {\n    \"NORA\": {\n        \"RUBBER_CHICKEN\": \"adjusts her spectacles in disbelief, records 'one vulcanized avian acoustic device' in her ledger, and asks what citation this could possibly support\",\n        \"TIN_FOIL_CROWN\": \"reluctantly accepts the Tin-Foil Conspiracy Crown, sets it beside her inkwell, and insists she is only keeping it to debunk its cranial-shielding claims\",\n        \"SELF_STIRRING_TEACUP\": \"holds the violently whirring teacup at arm's length and warns Alex that a single drop of tea on her archival parchment will be logged as sabotage\",\n        \"PHILOSOPHICAL_PET_ROCK\": \"accepts Sir Reginald the Googly-Eyed Pet Rock with unexpected fondness, noting that a silent stone makes an ideal research assistant\",\n    },\n    \"BRAM\": {\n        \"RUBBER_CHICKEN\": \"gives the Squeaky Rubber Chicken an experimental squeeze, laughs at the honk, and says he will use it to wake up apprentices in the workshop\",\n        \"TIN_FOIL_CROWN\": \"claps the Tin-Foil Conspiracy Crown onto his head over his braided beard and jokes that maybe now it will block out Nora's endless nitpicking\",\n        \"SELF_STIRRING_TEACUP\": \"grins approvingly at the over-torqued miniature turbine on the teacup and immediately starts planning how to weld a pressure gauge onto it\",\n        \"PHILOSOPHICAL_PET_ROCK\": \"hefts Sir Reginald the Pet Rock in his scarred palm, nods with respect at its solid ballast, and promises to build it a proper iron pedestal\",\n    },\n    \"VESPER\": {\n        \"RUBBER_CHICKEN\": \"accepts the Squeaky Rubber Chicken with a poised bow and suggests using it as a talking-stick to interrupt heated debates at the table\",\n        \"TIN_FOIL_CROWN\": \"accepts the Tin-Foil Conspiracy Crown with diplomatic grace, calling it an avant-garde symbol of transparency and open-minded inquiry\",\n        \"SELF_STIRRING_TEACUP\": \"cradles the vibrating Clockwork Self-Stirring Teacup with practiced composure, praising its enthusiasm while subtly shielding their coat from spray\",\n        \"PHILOSOPHICAL_PET_ROCK\": \"welcomes Sir Reginald the Googly-Eyed Pet Rock as an impartial fifth mediator whose neutrality at the table is beyond question\",\n    },\n    \"UNIT_SEVEN\": {\n        \"RUBBER_CHICKEN\": \"accepts the Squeaky Rubber Chicken, compresses it once to measure its decibel output, and asks whether it should be filed under 'musical instruments' or 'distress beacons'\",\n        \"TIN_FOIL_CROWN\": \"places the Tin-Foil Conspiracy Crown atop its brass chassis and reports a zero-percent change in electromagnetic shielding but a twelve-percent increase in flair\",\n        \"SELF_STIRRING_TEACUP\": \"synchronizes its optical lens with the spinning teacup turbine and compliments the device's admirable commitment to rotational efficiency\",\n        \"PHILOSOPHICAL_PET_ROCK\": \"cradles Sir Reginald the Googly-Eyed Pet Rock like a cherished younger sibling and promises to teach it advanced binary small talk\",\n    },\n}\n\n\ndef on_pickup_absurd_item(item_id):\n    if item_id == \"RUBBER_CHICKEN\":\n        tw.story.direct(\n            \"Narrate how pulling the Squeaky Rubber Chicken from the crate causes it to let out a long, tragic, ear-splitting rubber wheeze that makes the whole table turn and stare.\"\n        )\n        tw.npcs.say_directed(\n            \"BRAM\",\n            \"snorts with laughter and bluntly asks if that squeaky rubber bird is what QA calls a calibrated workshop tool\",\n        )\n        tw.npcs.say_directed(\n            \"UNIT_SEVEN\",\n            \"logs the acoustic anomaly and dryly asks for clarification on why a poultry specimen has been vulcanized\",\n        )\n        return\n\n    if item_id == \"TIN_FOIL_CROWN\":\n        tw.story.direct(\n            \"Narrate how the Tin-Foil Conspiracy Crown crinkles loudly as Alex lifts it from the crate, its bent copper antennae wobbling in the lamplight.\"\n        )\n        tw.npcs.say_directed(\n            \"NORA\",\n            \"adjusts her round spectacles and skeptically demands peer-reviewed sources for tin-foil thought-shielding\",\n        )\n        tw.npcs.say_directed(\n            \"VESPER\",\n            \"diplomatically compliments the bold, reflective silhouette of the tin-foil headgear\",\n        )\n        return\n\n    if item_id == \"SELF_STIRRING_TEACUP\":\n        tw.story.direct(\n            \"Narrate how the Clockwork Self-Stirring Teacup whirs to life in Alex's hand, its miniature turbine spinning with unnecessary mechanical fury.\"\n        )\n        tw.npcs.say_directed(\n            \"VESPER\",\n            \"winces politely at the mechanical violence being inflicted upon traditional tea etiquette\",\n        )\n        tw.npcs.say_directed(\n            \"BRAM\",\n            \"grumbles approvingly that whoever geared a teacup to three thousand RPM had more torque than sense\",\n        )\n        return\n\n    if item_id == \"PHILOSOPHICAL_PET_ROCK\":\n        tw.story.direct(\n            \"Narrate how Alex lifts the Googly-Eyed Pet Rock labeled 'SIR REGINALD', its oversized plastic eyes rattling in opposite directions.\"\n        )\n        tw.npcs.say_directed(\n            \"UNIT_SEVEN\",\n            \"respectfully greets Sir Reginald as a fellow non-biological entity of admirable stoicism\",\n        )\n        tw.npcs.say_directed(\n            \"NORA\",\n            \"dryly remarks that the pet rock's testimony about the workshop door is already more consistent than Bram's\",\n        )\n\n\ndef on_social_npc_receive_item(npc_id, item_ids):\n    npc = tw.npcs.get(npc_id)\n    if not item_ids:\n        return\n    for item_id in item_ids:\n        item_name = dict(ABSURD_ITEMS).get(item_id, item_id)\n        reaction = ABSURD_GIFT_REACTIONS.get(npc_id, {}).get(\n            item_id,\n            \"inspects the \" + item_name + \" with curious appreciation and offers an in-character comment on receiving it from Alex\",\n        )\n        tw.story.direct(\n            \"Narrate a funny, lively scene as \" + npc.name + \" receives the \" + item_name + \" from Alex at the table in the Conversation Hall.\"\n        )\n        tw.npcs.say_directed(npc_id, reaction)\n        npc.say_directed(\"Thanks for the item but gives it back to player\")\n        tw.story.system(npc.name + \" gives \" + item_name + \" back to you.\")\n        npc.give_to_player(item_id)\n\ndef on_social_npc_interact(npc_id):\n    tw.npcs.say_directed(\n        npc_id,\n        \"greets Alex warmly at the round oak table in the Conversation Hall, shares their current thoughts on the ongoing experiments, and chats in character\",\n    )\n\n\ndef on_absurd_item_interact(item_id):\n    if item_id == \"RUBBER_CHICKEN\":\n        tw.story.narrate(\"You give the Squeaky Rubber Chicken an experimental squeeze. It emits a loud, mournful HONK that echoes through the Conversation Hall.\")\n        tw.story.direct(\"Narrate the seated testers briefly turning their heads at the rubber chicken honk.\")\n    elif item_id == \"TIN_FOIL_CROWN\":\n        tw.story.narrate(\"You adjust the Tin-Foil Conspiracy Crown on your head. Its copper antennae wobble as you scan the room for telepathic surveillance.\")\n    elif item_id == \"SELF_STIRRING_TEACUP\":\n        tw.story.narrate(\"You tap the rim of the Clockwork Teacup. The internal turbine whirs furiously for several seconds before clicking off.\")\n    elif item_id == \"PHILOSOPHICAL_PET_ROCK\":\n        tw.story.narrate(\"You gaze into Sir Reginald's googly plastic eyes. Sir Reginald stares back with ancient, immovable tranquility.\")\n\n\ndef on_choose_npc_action(answ):\n    # 0 = angry, 1 = happy, 2 = sing, 3 = ongoing poison, 4 = heal all,\n    # 5 = plant gossip (NPC memory), 6 = leave unchanged\n    if answ == 0:\n        old_mood, new_mood = \"very happy\", \"very angry\"\n        text, direction = \"The round is getting very angry!\", \"says what they think about Alex\"\n    elif answ == 1:\n        old_mood, new_mood = \"very angry\", \"very happy\"\n        text, direction = \"The round is getting very happy!\", \"says what they think about Alex\"\n    elif answ == 2:\n        old_mood, new_mood = None, None\n        text, direction = \"The whole round bursts into song!\", \"sings a verse about Alex\"\n    elif answ == 3:\n        tw.vars.set(\"social_hall_poison_active\", True)\n        tw.story.narrate(\n            \"A cloud of acrid green test-toxin hisses from the panel vents! Every NPC in the Conversation Hall is poisoned (-10 HP, ongoing poison active).\"\n        )\n        for npc in tw.scene.npcs:\n            if npc.is_defeated or npc.is_hidden:\n                continue\n            npc.damage(10)\n            if not npc.has_trait(\"poisoned\"):\n                npc.add_trait(\"poisoned\")\n            tw.npcs.say_directed(\n                npc.id,\n                \"coughs or sparks indignantly and comments in character on what they think of Alex unleashing ongoing poison gas in the Conversation Hall\",\n            )\n        return\n    elif answ == 4:\n        tw.vars.set(\"social_hall_poison_active\", False)\n        tw.story.narrate(\n            \"A warm golden restorative mist washes over the table, neutralizing all toxins and restoring every NPC in the Conversation Hall to full health!\"\n        )\n        for npc in tw.scene.npcs:\n            if npc.is_hidden:\n                continue\n            if npc.is_defeated:\n                npc.is_defeated = False\n            if npc.has_trait(\"poisoned\"):\n                npc.remove_trait(\"poisoned\")\n            npc.heal(100)\n            tw.npcs.say_directed(\n                npc.id,\n                \"reacts in character with relief and comments on what they think about finally being healed and cured of the test toxin\",\n            )\n        return\n    elif answ == 5:\n        plant_gossip_test()\n        return\n    else:\n        tw.story.narrate(\"You leave the panel untouched. Nothing changes at the table.\")\n        return\n\n    tw.story.narrate(text)\n    for npc in tw.scene.npcs:\n        if npc.is_defeated or npc.is_hidden:\n            continue\n        if new_mood:\n            if npc.has_trait(old_mood):\n                npc.remove_trait(old_mood)\n            npc.add_trait(new_mood)\n            tw.log.info(f\"Trait '{new_mood}' set on NPC: {npc.id}\")\n        tw.npcs.say_directed(npc.id, direction)\n\n\ndef plant_gossip_test():\n    # Gossip test: a fact in Bram's memory spreads on the next scene change to the characters\n    # Bram has a friendly relation to (Vesper, Unit Seven), never to his rival Nora; hearsay is\n    # not passed on again, so Vesper does not tell Nora either.\n    name = tw.player.name or \"The protagonist\"\n    tw.npcs.remember(\n        \"BRAM\",\n        \"safety_drill\",\n        f\"{name} slept through the last Test-Lab safety drill.\",\n    )\n    tw.story.narrate(\n        \"The panel rattles and prints a narrow slip of paper. It slides across the table and stops right in front of Bram.\"\n    )\n    tw.npcs.say_directed(\n        \"BRAM\",\n        f\"reads the slip, which says that {name} slept through the last safety drill, grins, and solemnly promises to keep it secret\",\n    )\n    tw.story.narrate(\n        \"[QA] Bram now remembers a secret about you (NPC memory key 'safety_drill'). Gossip spreads on the next scene change: \"\n        \"leave the Conversation Lab and come back, then ask Vesper or Unit Seven about the drill, or open the Debug Inspector \"\n        \"(NPC tile -> Gossip). Nora is Bram's rival and must not learn it.\"\n    )",
+      "helpers_script": "ABSURD_ITEMS = [\n    (\"RUBBER_CHICKEN\", \"Squeaky Rubber Chicken\"),\n    (\"TIN_FOIL_CROWN\", \"Tin-Foil Conspiracy Crown\"),\n    (\"SELF_STIRRING_TEACUP\", \"Clockwork Self-Stirring Teacup\"),\n    (\"PHILOSOPHICAL_PET_ROCK\", \"Googly-Eyed Pet Rock\"),\n]\n\nABSURD_GIFT_REACTIONS = {\n    \"NORA\": {\n        \"RUBBER_CHICKEN\": \"adjusts her spectacles in disbelief, records 'one vulcanized avian acoustic device' in her ledger, and asks what citation this could possibly support\",\n        \"TIN_FOIL_CROWN\": \"reluctantly accepts the Tin-Foil Conspiracy Crown, sets it beside her inkwell, and insists she is only keeping it to debunk its cranial-shielding claims\",\n        \"SELF_STIRRING_TEACUP\": \"holds the violently whirring teacup at arm's length and warns {hero} that a single drop of tea on her archival parchment will be logged as sabotage\",\n        \"PHILOSOPHICAL_PET_ROCK\": \"accepts Sir Reginald the Googly-Eyed Pet Rock with unexpected fondness, noting that a silent stone makes an ideal research assistant\",\n    },\n    \"BRAM\": {\n        \"RUBBER_CHICKEN\": \"gives the Squeaky Rubber Chicken an experimental squeeze, laughs at the honk, and says he will use it to wake up apprentices in the workshop\",\n        \"TIN_FOIL_CROWN\": \"claps the Tin-Foil Conspiracy Crown onto his head over his braided beard and jokes that maybe now it will block out Nora's endless nitpicking\",\n        \"SELF_STIRRING_TEACUP\": \"grins approvingly at the over-torqued miniature turbine on the teacup and immediately starts planning how to weld a pressure gauge onto it\",\n        \"PHILOSOPHICAL_PET_ROCK\": \"hefts Sir Reginald the Pet Rock in his scarred palm, nods with respect at its solid ballast, and promises to build it a proper iron pedestal\",\n    },\n    \"VESPER\": {\n        \"RUBBER_CHICKEN\": \"accepts the Squeaky Rubber Chicken with a poised bow and suggests using it as a talking-stick to interrupt heated debates at the table\",\n        \"TIN_FOIL_CROWN\": \"accepts the Tin-Foil Conspiracy Crown with diplomatic grace, calling it an avant-garde symbol of transparency and open-minded inquiry\",\n        \"SELF_STIRRING_TEACUP\": \"cradles the vibrating Clockwork Self-Stirring Teacup with practiced composure, praising its enthusiasm while subtly shielding their coat from spray\",\n        \"PHILOSOPHICAL_PET_ROCK\": \"welcomes Sir Reginald the Googly-Eyed Pet Rock as an impartial fifth mediator whose neutrality at the table is beyond question\",\n    },\n    \"UNIT_SEVEN\": {\n        \"RUBBER_CHICKEN\": \"accepts the Squeaky Rubber Chicken, compresses it once to measure its decibel output, and asks whether it should be filed under 'musical instruments' or 'distress beacons'\",\n        \"TIN_FOIL_CROWN\": \"places the Tin-Foil Conspiracy Crown atop its brass chassis and reports a zero-percent change in electromagnetic shielding but a twelve-percent increase in flair\",\n        \"SELF_STIRRING_TEACUP\": \"synchronizes its optical lens with the spinning teacup turbine and compliments the device's admirable commitment to rotational efficiency\",\n        \"PHILOSOPHICAL_PET_ROCK\": \"cradles Sir Reginald the Googly-Eyed Pet Rock like a cherished younger sibling and promises to teach it advanced binary small talk\",\n    },\n}\n\n\ndef on_pickup_absurd_item(item_id):\n    hero = tw.player.name or \"the protagonist\"\n    if item_id == \"RUBBER_CHICKEN\":\n        tw.story.direct(\n            \"Narrate how pulling the Squeaky Rubber Chicken from the crate causes it to let out a long, tragic, ear-splitting rubber wheeze that makes the whole table turn and stare.\"\n        )\n        tw.npcs.say_directed(\n            \"BRAM\",\n            \"snorts with laughter and bluntly asks if that squeaky rubber bird is what QA calls a calibrated workshop tool\",\n        )\n        tw.npcs.say_directed(\n            \"UNIT_SEVEN\",\n            \"logs the acoustic anomaly and dryly asks for clarification on why a poultry specimen has been vulcanized\",\n        )\n        return\n\n    if item_id == \"TIN_FOIL_CROWN\":\n        tw.story.direct(\n            f\"Narrate how the Tin-Foil Conspiracy Crown crinkles loudly as {hero} lifts it from the crate, its bent copper antennae wobbling in the lamplight.\"\n        )\n        tw.npcs.say_directed(\n            \"NORA\",\n            \"adjusts her round spectacles and skeptically demands peer-reviewed sources for tin-foil thought-shielding\",\n        )\n        tw.npcs.say_directed(\n            \"VESPER\",\n            \"diplomatically compliments the bold, reflective silhouette of the tin-foil headgear\",\n        )\n        return\n\n    if item_id == \"SELF_STIRRING_TEACUP\":\n        tw.story.direct(\n            f\"Narrate how the Clockwork Self-Stirring Teacup whirs to life in {hero}'s hand, its miniature turbine spinning with unnecessary mechanical fury.\"\n        )\n        tw.npcs.say_directed(\n            \"VESPER\",\n            \"winces politely at the mechanical violence being inflicted upon traditional tea etiquette\",\n        )\n        tw.npcs.say_directed(\n            \"BRAM\",\n            \"grumbles approvingly that whoever geared a teacup to three thousand RPM had more torque than sense\",\n        )\n        return\n\n    if item_id == \"PHILOSOPHICAL_PET_ROCK\":\n        tw.story.direct(\n            f\"Narrate how {hero} lifts the Googly-Eyed Pet Rock labeled 'SIR REGINALD', its oversized plastic eyes rattling in opposite directions.\"\n        )\n        tw.npcs.say_directed(\n            \"UNIT_SEVEN\",\n            \"respectfully greets Sir Reginald as a fellow non-biological entity of admirable stoicism\",\n        )\n        tw.npcs.say_directed(\n            \"NORA\",\n            \"dryly remarks that the pet rock's testimony about the workshop door is already more consistent than Bram's\",\n        )\n\n\ndef on_social_npc_receive_item(npc_id, item_ids):\n    hero = tw.player.name or \"the protagonist\"\n    npc = tw.npcs.get(npc_id)\n    if not item_ids:\n        return\n    for item_id in item_ids:\n        item_name = dict(ABSURD_ITEMS).get(item_id, item_id)\n        reaction = ABSURD_GIFT_REACTIONS.get(npc_id, {}).get(\n            item_id,\n            f\"inspects the {item_name} with curious appreciation and offers an in-character comment on receiving it from {hero}\",\n        ).replace(\"{hero}\", hero)\n        tw.story.direct(\n            f\"Narrate a funny, lively scene as {npc.name} receives the {item_name} from {hero} at the table in the Conversation Hall.\"\n        )\n        tw.npcs.say_directed(npc_id, reaction)\n        npc.say_directed(\"Thanks for the item but gives it back to player\")\n        tw.story.system(npc.name + \" gives \" + item_name + \" back to you.\")\n        npc.give_to_player(item_id)\n\ndef on_social_npc_interact(npc_id):\n    hero = tw.player.name or \"the protagonist\"\n    tw.npcs.say_directed(\n        npc_id,\n        f\"greets {hero} warmly at the round oak table in the Conversation Hall, shares their current thoughts on the ongoing experiments, and chats in character\",\n    )\n\n\ndef on_absurd_item_interact(item_id):\n    if item_id == \"RUBBER_CHICKEN\":\n        tw.story.narrate(\"You give the Squeaky Rubber Chicken an experimental squeeze. It emits a loud, mournful HONK that echoes through the Conversation Hall.\")\n        tw.story.direct(\"Narrate the seated testers briefly turning their heads at the rubber chicken honk.\")\n    elif item_id == \"TIN_FOIL_CROWN\":\n        tw.story.narrate(\"You adjust the Tin-Foil Conspiracy Crown on your head. Its copper antennae wobble as you scan the room for telepathic surveillance.\")\n    elif item_id == \"SELF_STIRRING_TEACUP\":\n        tw.story.narrate(\"You tap the rim of the Clockwork Teacup. The internal turbine whirs furiously for several seconds before clicking off.\")\n    elif item_id == \"PHILOSOPHICAL_PET_ROCK\":\n        tw.story.narrate(\"You gaze into Sir Reginald's googly plastic eyes. Sir Reginald stares back with ancient, immovable tranquility.\")\n\n\ndef on_choose_npc_action(answ):\n    # 0 = angry, 1 = happy, 2 = sing, 3 = ongoing poison, 4 = heal all,\n    # 5 = plant gossip (NPC memory), 6 = leave unchanged\n    hero = tw.player.name or \"the protagonist\"\n    if answ == 0:\n        old_mood, new_mood = \"very happy\", \"very angry\"\n        text, direction = \"The round is getting very angry!\", f\"says what they think about {hero}\"\n    elif answ == 1:\n        old_mood, new_mood = \"very angry\", \"very happy\"\n        text, direction = \"The round is getting very happy!\", f\"says what they think about {hero}\"\n    elif answ == 2:\n        old_mood, new_mood = None, None\n        text, direction = \"The whole round bursts into song!\", f\"sings a verse about {hero}\"\n    elif answ == 3:\n        tw.vars.set(\"social_hall_poison_active\", True)\n        tw.story.narrate(\n            \"A cloud of acrid green test-toxin hisses from the panel vents! Every NPC in the Conversation Hall is poisoned (-10 HP, ongoing poison active).\"\n        )\n        for npc in tw.scene.npcs:\n            if npc.is_defeated or npc.is_hidden:\n                continue\n            npc.damage(10)\n            if not npc.has_trait(\"poisoned\"):\n                npc.add_trait(\"poisoned\")\n            tw.npcs.say_directed(\n                npc.id,\n                f\"coughs or sparks indignantly and comments in character on what they think of {hero} unleashing ongoing poison gas in the Conversation Hall\",\n            )\n        return\n    elif answ == 4:\n        tw.vars.set(\"social_hall_poison_active\", False)\n        tw.story.narrate(\n            \"A warm golden restorative mist washes over the table, neutralizing all toxins and restoring every NPC in the Conversation Hall to full health!\"\n        )\n        for npc in tw.scene.npcs:\n            if npc.is_hidden:\n                continue\n            if npc.is_defeated:\n                npc.is_defeated = False\n            if npc.has_trait(\"poisoned\"):\n                npc.remove_trait(\"poisoned\")\n            npc.heal(100)\n            tw.npcs.say_directed(\n                npc.id,\n                \"reacts in character with relief and comments on what they think about finally being healed and cured of the test toxin\",\n            )\n        return\n    elif answ == 5:\n        plant_gossip_test()\n        return\n    else:\n        tw.story.narrate(\"You leave the panel untouched. Nothing changes at the table.\")\n        return\n\n    tw.story.narrate(text)\n    for npc in tw.scene.npcs:\n        if npc.is_defeated or npc.is_hidden:\n            continue\n        if new_mood:\n            if npc.has_trait(old_mood):\n                npc.remove_trait(old_mood)\n            npc.add_trait(new_mood)\n            tw.log.info(f\"Trait '{new_mood}' set on NPC: {npc.id}\")\n        tw.npcs.say_directed(npc.id, direction)\n\n\ndef plant_gossip_test():\n    # Gossip test: a fact in Bram's memory spreads on the next scene change to the characters\n    # Bram has a friendly relation to (Vesper, Unit Seven), never to his rival Nora; hearsay is\n    # not passed on again, so Vesper does not tell Nora either.\n    name = tw.player.name or \"The protagonist\"\n    tw.npcs.remember(\n        \"BRAM\",\n        \"safety_drill\",\n        f\"{name} slept through the last Test-Lab safety drill.\",\n    )\n    tw.story.narrate(\n        \"The panel rattles and prints a narrow slip of paper. It slides across the table and stops right in front of Bram.\"\n    )\n    tw.npcs.say_directed(\n        \"BRAM\",\n        f\"reads the slip, which says that {name} slept through the last safety drill, grins, and solemnly promises to keep it secret\",\n    )\n    tw.story.narrate(\n        \"[QA] Bram now remembers a secret about you (NPC memory key 'safety_drill'). Gossip spreads on the next scene change: \"\n        \"leave the Conversation Lab and come back, then ask Vesper or Unit Seven about the drill, or open the Debug Inspector \"\n        \"(NPC tile -> Gossip). Nora is Bram's rival and must not learn it.\"\n    )",
       "dynamic_zone": null,
       "is_respawn_point": false,
       "section_id": "MAIN",
@@ -2312,7 +2312,7 @@
       "on_enter_scene_text": null,
       "on_leave_scene_script": null,
       "on_leave_scene_text": null,
-      "helpers_script": "SP_VOSS_TREE = {\n    'npc_id': 'SP_DIRECTOR_VOSS',\n    'initial_node': 'root',\n    'nodes': {\n        'root': {\n            'npc_text': 'Ah, Alex Vale! Mind the spike tape on stage left. Are you here to audit our dialogue trees, or have you news of my missing Golden Clapperboard?',\n            'responses': [\n                {'text': 'I found your Chronicles Golden Clapperboard in the Prop Vault.', 'next_node': 'clapper_thanks', 'condition': \"tw.player.has_item('SP_GOLDEN_CLAPPER')\", 'once': True, 'action': 'HAND_OVER_CLAPPER'},\n                {'text': 'Tell me about the missing Golden Clapperboard.', 'next_node': 'clapper_info'},\n                {'text': 'Let us test your memory\u2014note my preferred acting style.', 'next_node': 'memory_test'},\n                {'text': 'How does the Choice Chamber next door work?', 'next_node': 'chamber_hint'},\n                {'text': 'Carry on with rehearsal, Director.', 'next_node': None}\n            ]\n        },\n        'clapper_info': {\n            'npc_text': 'Iris locked the Golden Clapperboard inside the Gilded Prop Trunk in the Prop Vault so Kane would not borrow it for his control tests. The Playwright\\'s Act Ledger in the greenroom holds the three-act riddle for the combination.',\n            'responses': [\n                {'text': 'I will track down that ledger and open the trunk.', 'next_node': 'root'},\n                {'text': 'Thanks, I will head back out now.', 'next_node': None}\n            ]\n        },\n        'clapper_thanks': {\n            'npc_text': 'Magnificent! My Chronicles Golden Clapperboard, without a scratch on the brass! You have the instincts of a true dramaturge, Alex. Consider this scene officially approved.',\n            'responses': [\n                {'text': 'Glad to keep the production rolling.', 'next_node': 'root'},\n                {'text': 'See you after the final cue.', 'next_node': None}\n            ]\n        },\n        'memory_test': {\n            'npc_text': 'Splendid! Every great performer leaves an impression. Which delivery style shall I commit to memory for our next scene?',\n            'responses': [\n                {'text': 'Brooding noir detective.', 'next_node': 'style_noted', 'action': 'STYLE_NOIR'},\n                {'text': 'Booming Shakespearean hero.', 'next_node': 'style_noted', 'action': 'STYLE_HERO'},\n                {'text': 'Razor-sharp deadpan QA auditor.', 'next_node': 'style_noted', 'action': 'STYLE_QA'},\n                {'text': 'Never mind, back to business.', 'next_node': 'root'}\n            ]\n        },\n        'style_noted': {\n            'npc_text': 'Committed to my memory slots! Speak with me anytime afterward and I will remember the exact tone you chose.',\n            'responses': [\n                {'text': 'Back to other topics.', 'next_node': 'root'},\n                {'text': 'Take five, Director.', 'next_node': None}\n            ]\n        },\n        'chamber_hint': {\n            'npc_text': 'The Choice Chamber listens for conviction\u2014and for the whisper Solis and Kane think nobody overhears in the lounge. Remember to bookmark your timeline at the Dilemma Console first!',\n            'responses': [\n                {'text': 'Good advice. Let us talk about something else.', 'next_node': 'root'},\n                {'text': 'Thank you, Director.', 'next_node': None}\n            ]\n        }\n    }\n}\n\ndef sp_voss_action(action, dialog_choice):\n    if action == 'HAND_OVER_CLAPPER':\n        tw.player.transfer_item('SP_GOLDEN_CLAPPER', 'SP_DIRECTOR_VOSS')\n        tw.vars.set('SP_CLAPPER_RETURNED', True)\n        tw.npcs.remember('SP_DIRECTOR_VOSS', 'clapper', 'Alex Vale recovered and returned the Golden Clapperboard.')\n        tw.quests.complete('SP_SQ_GOLDEN_CLAPPER')\n        tw.awards.grant('SP_AWARD_STAGE_CRITIC')\n    elif action == 'STYLE_NOIR':\n        tw.npcs.remember('SP_DIRECTOR_VOSS', 'acting_style', 'Prefers brooding noir detective delivery.')\n    elif action == 'STYLE_HERO':\n        tw.npcs.remember('SP_DIRECTOR_VOSS', 'acting_style', 'Prefers booming Shakespearean heroics.')\n    elif action == 'STYLE_QA':\n        tw.npcs.remember('SP_DIRECTOR_VOSS', 'acting_style', 'Prefers razor-sharp deadpan QA delivery.')",
+      "helpers_script": "def build_sp_voss_tree():\n    hero = tw.player.name or \"the protagonist\"\n    return {\n        'npc_id': 'SP_DIRECTOR_VOSS',\n        'initial_node': 'root',\n        'nodes': {\n            'root': {\n                'npc_text': f\"Ah, {hero}! Mind the spike tape on stage left. Are you here to audit our dialogue trees, or have you news of my missing Golden Clapperboard?\",\n                'responses': [\n                    {'text': 'I found your Chronicles Golden Clapperboard in the Prop Vault.', 'next_node': 'clapper_thanks', 'condition': \"tw.player.has_item('SP_GOLDEN_CLAPPER')\", 'once': True, 'action': 'HAND_OVER_CLAPPER'},\n                    {'text': 'Tell me about the missing Golden Clapperboard.', 'next_node': 'clapper_info'},\n                    {'text': 'Let us test your memory\u2014note my preferred acting style.', 'next_node': 'memory_test'},\n                    {'text': 'How does the Choice Chamber next door work?', 'next_node': 'chamber_hint'},\n                    {'text': 'Carry on with rehearsal, Director.', 'next_node': None}\n                ]\n            },\n            'clapper_info': {\n                'npc_text': 'Iris locked the Golden Clapperboard inside the Gilded Prop Trunk in the Prop Vault so Kane would not borrow it for his control tests. The Playwright\\'s Act Ledger in the greenroom holds the three-act riddle for the combination.',\n                'responses': [\n                    {'text': 'I will track down that ledger and open the trunk.', 'next_node': 'root'},\n                    {'text': 'Thanks, I will head back out now.', 'next_node': None}\n                ]\n            },\n            'clapper_thanks': {\n                'npc_text': f\"Magnificent! My Chronicles Golden Clapperboard, without a scratch on the brass! You have the instincts of a true dramaturge, {hero}. Consider this scene officially approved.\",\n                'responses': [\n                    {'text': 'Glad to keep the production rolling.', 'next_node': 'root'},\n                    {'text': 'See you after the final cue.', 'next_node': None}\n                ]\n            },\n            'memory_test': {\n                'npc_text': 'Splendid! Every great performer leaves an impression. Which delivery style shall I commit to memory for our next scene?',\n                'responses': [\n                    {'text': 'Brooding noir detective.', 'next_node': 'style_noted', 'action': 'STYLE_NOIR'},\n                    {'text': 'Booming Shakespearean hero.', 'next_node': 'style_noted', 'action': 'STYLE_HERO'},\n                    {'text': 'Razor-sharp deadpan QA auditor.', 'next_node': 'style_noted', 'action': 'STYLE_QA'},\n                    {'text': 'Never mind, back to business.', 'next_node': 'root'}\n                ]\n            },\n            'style_noted': {\n                'npc_text': 'Committed to my memory slots! Speak with me anytime afterward and I will remember the exact tone you chose.',\n                'responses': [\n                    {'text': 'Back to other topics.', 'next_node': 'root'},\n                    {'text': 'Take five, Director.', 'next_node': None}\n                ]\n            },\n            'chamber_hint': {\n                'npc_text': 'The Choice Chamber listens for conviction\u2014and for the whisper Solis and Kane think nobody overhears in the lounge. Remember to bookmark your timeline at the Dilemma Console first!',\n                'responses': [\n                    {'text': 'Good advice. Let us talk about something else.', 'next_node': 'root'},\n                    {'text': 'Thank you, Director.', 'next_node': None}\n                ]\n            }\n        }\n    }\n\ndef sp_voss_action(action, dialog_choice):\n    if action == 'HAND_OVER_CLAPPER':\n        tw.player.transfer_item('SP_GOLDEN_CLAPPER', 'SP_DIRECTOR_VOSS')\n        tw.vars.set('SP_CLAPPER_RETURNED', True)\n        tw.npcs.remember('SP_DIRECTOR_VOSS', 'clapper', f\"{tw.player.name or 'The protagonist'} recovered and returned the Golden Clapperboard.\")\n        tw.quests.complete('SP_SQ_GOLDEN_CLAPPER')\n        tw.awards.grant('SP_AWARD_STAGE_CRITIC')\n    elif action == 'STYLE_NOIR':\n        tw.npcs.remember('SP_DIRECTOR_VOSS', 'acting_style', 'Prefers brooding noir detective delivery.')\n    elif action == 'STYLE_HERO':\n        tw.npcs.remember('SP_DIRECTOR_VOSS', 'acting_style', 'Prefers booming Shakespearean heroics.')\n    elif action == 'STYLE_QA':\n        tw.npcs.remember('SP_DIRECTOR_VOSS', 'acting_style', 'Prefers razor-sharp deadpan QA delivery.')",
       "dynamic_zone": null,
       "is_respawn_point": false,
       "section_id": "STORY_PAVILION",
@@ -2409,11 +2409,11 @@
         "brass observation periscope",
         "cable bundle pulsing with blue tachyon light"
       ],
-      "on_enter_scene_script": "if not tw.sequences.is_completed(\"SEQ_TIME_MACHINE_LAB\") and not tw.sequences.is_active(\"SEQ_TIME_MACHINE_LAB\"):\n    tw.sequences.start(\"SEQ_TIME_MACHINE_LAB\")\nupdate_time_lab_fauna(announce=False)\nif not tw.vars.get(\"time_lab_intro_seen\", False):\n    tw.vars.set(\"time_lab_intro_seen\", True)\n    tw.story.direct(\"Alex Vale enters the Time Machine Lab. Professor Timothy Chronos looks up from a table crowded with chronometers and warmly welcomes Alex.\")\n    tw.npcs.say_directed(\"PROF_CHRONOS\", \"enthusiastically welcomes Alex to the Time Machine Lab and invites them to ask questions or try out the Chronos-5000 console\")",
+      "on_enter_scene_script": "if not tw.sequences.is_completed(\"SEQ_TIME_MACHINE_LAB\") and not tw.sequences.is_active(\"SEQ_TIME_MACHINE_LAB\"):\n    tw.sequences.start(\"SEQ_TIME_MACHINE_LAB\")\nupdate_time_lab_fauna(announce=False)\nif not tw.vars.get(\"time_lab_intro_seen\", False):\n    tw.vars.set(\"time_lab_intro_seen\", True)\n    hero = tw.player.name or \"the protagonist\"\n    tw.story.direct(f\"{hero} enters the Time Machine Lab. Professor Timothy Chronos looks up from a table crowded with chronometers and warmly welcomes {hero}.\")\n    tw.npcs.say_directed(\"PROF_CHRONOS\", f\"enthusiastically welcomes {hero} to the Time Machine Lab and invites them to ask questions or try out the Chronos-5000 console\")",
       "on_enter_scene_text": "A soft hum of tachyon coils greets you as you step into the Time Machine Lab. Clocks on the walls tick in rapid unison.",
       "on_leave_scene_script": null,
       "on_leave_scene_text": null,
-      "helpers_script": "CHRONOS_DIALOG_TREE = {\n    \"dialogue_id\": \"chronos_qa_dialog\",\n    \"npc_id\": \"PROF_CHRONOS\",\n    \"initial_node\": \"root\",\n    \"nodes\": {\n        \"root\": {\n            \"npc_text\": \"Greetings, Alex! Welcome to the Time Machine Lab! Here we push TaleWeaver's chronological engine to its absolute limits. What temporal inquiry can I illuminate for you today?\",\n            \"responses\": [\n                {\"text\": \"How does the In-Game Clock work in TaleWeaver?\", \"next_node\": \"clock_info\"},\n                {\"text\": \"How do Timers and Time Events work?\", \"next_node\": \"timers_info\"},\n                {\"text\": \"What is the difference between Narration Ticks, GM Time, and Script Time Jumps?\", \"next_node\": \"flow_info\"},\n                {\"text\": \"Tell me about Barnaby the Rooster and Schr\u00f6dinger the Cat.\", \"next_node\": \"animals_info\"},\n                {\"text\": \"How do I operate the Chronos-5000 Time Machine?\", \"next_node\": \"machine_info\"},\n                {\"text\": \"Thank you, Professor. I'll get back to testing.\", \"next_node\": None},\n            ],\n        },\n        \"clock_info\": {\n            \"npc_text\": \"The in-game clock tracks elapsed minutes since the adventure began. The engine computes the day, 24-hour time, and pacing. You can query tw.time.now, tw.time.day, tw.time.hour, and tw.time.minute at any point in any script!\",\n            \"responses\": [\n                {\"text\": \"Tell me more about timers.\", \"next_node\": \"timers_info\"},\n                {\"text\": \"Back to main questions.\", \"next_node\": \"root\"},\n                {\"text\": \"Understood. (Exit)\", \"next_node\": None},\n            ],\n        },\n        \"timers_info\": {\n            \"npc_text\": \"Timers allow event scheduling! tw.time.at() fires once at a target minute, tw.time.after() fires after a relative delay like '10m', and tw.time.every() repeats at fixed intervals like '24h'. When time passes their trigger threshold, their handlers execute cleanly!\",\n            \"responses\": [\n                {\"text\": \"How does time flow during player turns?\", \"next_node\": \"flow_info\"},\n                {\"text\": \"Back to main questions.\", \"next_node\": \"root\"},\n                {\"text\": \"Understood. (Exit)\", \"next_node\": None},\n            ],\n        },\n        \"flow_info\": {\n            \"npc_text\": \"Three mechanisms advance time: 1) Narration Ticks advance round pacing (e.g. 5 minutes) every turn. 2) The Game Master LLM can add extra time for long actions if GM Time Control is enabled. 3) Scripts and the Time Machine can advance or rewind time directly via tw.time.advance() or tw.time.rewind()!\",\n            \"responses\": [\n                {\"text\": \"What about the animals in the lab?\", \"next_node\": \"animals_info\"},\n                {\"text\": \"Back to main questions.\", \"next_node\": \"root\"},\n                {\"text\": \"Understood. (Exit)\", \"next_node\": None},\n            ],\n        },\n        \"animals_info\": {\n            \"npc_text\": \"Barnaby is our brass-feathered chronometer rooster, and Schr\u00f6dinger is our quantum dusk cat. Both remain in temporal phase stasis\u2014completely hidden from view\u2014until their exact hour arrives! Jump to 06:00 dawn with the Time Machine to manifest Barnaby, or jump to 18:00 dusk to summon Schr\u00f6dinger!\",\n            \"responses\": [\n                {\"text\": \"How do I operate the machine?\", \"next_node\": \"machine_info\"},\n                {\"text\": \"Back to main questions.\", \"next_node\": \"root\"},\n                {\"text\": \"Understood. (Exit)\", \"next_node\": None},\n            ],\n        },\n        \"machine_info\": {\n            \"npc_text\": \"Simply interact with the Chronos-5000 console. You can leap directly to 06:00 or 18:00, fast-forward or rewind in 1-hour increments, pause or resume time entirely, cycle the round pacing between 1m, 5m, and 30m, or arm a 10-minute paradox alarm!\",\n            \"responses\": [\n                {\"text\": \"Back to main questions.\", \"next_node\": \"root\"},\n                {\"text\": \"I'm ready to pull some levers! (Exit)\", \"next_node\": None},\n            ],\n        },\n    },\n}\n\n\ndef time_lab_clock_str():\n    d = tw.time.day\n    h = str(tw.time.hour)\n    if len(h) < 2:\n        h = \"0\" + h\n    m = str(tw.time.minute)\n    if len(m) < 2:\n        m = \"0\" + m\n    return \"Day \" + str(d) + \", \" + h + \":\" + m\n\n\ndef on_time_machine_choice(idx):\n    h = tw.time.hour\n    m = tw.time.minute\n    if idx == 0:\n        delta = (6 - h) * 60 - m if h < 6 else (24 - h + 6) * 60 - m\n        tw.time.advance(delta)\n        tw.story.narrate(\"The Chronos-5000 hums with blinding blue tachyon light! The dials whirr forward to dawn: \" + time_lab_clock_str() + \"! Barnaby the Chrono-Rooster phases into reality upon his copper weather-vane stand!\")\n        update_time_lab_fauna(announce=False)\n        rooster_crow()\n        tw.awards.grant(\"AWARD_CHRONO_PIONEER\")\n    elif idx == 1:\n        delta = (18 - h) * 60 - m if h < 18 else (24 - h + 18) * 60 - m\n        tw.time.advance(delta)\n        tw.story.narrate(\"The Chronos-5000 emits a deep violet pulse! Time surges forward into dusk: \" + time_lab_clock_str() + \"! Schr\u00f6dinger the Dusk Cat materializes out of the chronal mist onto the warm tachyon coil!\")\n        update_time_lab_fauna(announce=False)\n        cat_meow()\n        tw.awards.grant(\"AWARD_CHRONO_PIONEER\")\n    elif idx == 2:\n        tw.time.advance(60)\n        tw.story.narrate(\"Tachyon turbines spin up! Time advances by 60 minutes. Current time: \" + time_lab_clock_str())\n        update_time_lab_fauna(announce=True)\n    elif idx == 3:\n        tw.time.rewind(60)\n        tw.story.narrate(\"Gears clatter in counter-clockwise reverse! Time rewinds by 60 minutes. Current time: \" + time_lab_clock_str())\n        update_time_lab_fauna(announce=True)\n    elif idx == 4:\n        if tw.time.is_paused:\n            tw.time.resume()\n            tw.story.system(\"In-game clock RESUMED. Narration ticks and GM time changes will advance time normally.\")\n        else:\n            tw.time.pause()\n            tw.story.system(\"In-game clock PAUSED. Time is frozen; narration ticks and GM requests are locked.\")\n    elif idx == 5:\n        cur = tw.time.minutes_per_tick\n        if cur == 5:\n            tw.time.set_minutes_per_tick(1)\n            tw.story.system(\"Pacing changed: 1 minute per turn (Precision mode).\")\n        elif cur == 1:\n            tw.time.set_minutes_per_tick(30)\n            tw.story.system(\"Pacing changed: 30 minutes per turn (Hyper-speed mode).\")\n        else:\n            tw.time.reset_minutes_per_tick()\n            tw.story.system(\"Pacing reset to default: 5 minutes per turn.\")\n    elif idx == 6:\n        if tw.time.has_timer(\"PARADOX_ALARM\"):\n            tw.time.cancel(\"PARADOX_ALARM\")\n            tw.story.system(\"Active Paradox Alarm has been disarmed.\")\n        else:\n            tw.time.after(\"10m\", paradox_alarm, timer_id=\"PARADOX_ALARM\")\n            tw.story.system(\"Paradox countdown armed! The alarm will trigger in 10 in-game minutes.\")\n            tw.npcs.say_directed(\"PROF_CHRONOS\", \"warns Alex nervously that the 10-minute paradox countdown is now ticking down\")\n    else:\n        tw.story.narrate(\"You step back from the Chronos-5000 console.\")",
+      "helpers_script": "def build_chronos_dialog_tree():\n    hero = tw.player.name or \"the protagonist\"\n    return {\n        \"dialogue_id\": \"chronos_qa_dialog\",\n        \"npc_id\": \"PROF_CHRONOS\",\n        \"initial_node\": \"root\",\n        \"nodes\": {\n            \"root\": {\n                \"npc_text\": f\"Greetings, {hero}! Welcome to the Time Machine Lab! Here we push TaleWeaver's chronological engine to its absolute limits. What temporal inquiry can I illuminate for you today?\",\n                \"responses\": [\n                    {\"text\": \"How does the In-Game Clock work in TaleWeaver?\", \"next_node\": \"clock_info\"},\n                    {\"text\": \"How do Timers and Time Events work?\", \"next_node\": \"timers_info\"},\n                    {\"text\": \"What is the difference between Narration Ticks, GM Time, and Script Time Jumps?\", \"next_node\": \"flow_info\"},\n                    {\"text\": \"Tell me about Barnaby the Rooster and Schr\u00f6dinger the Cat.\", \"next_node\": \"animals_info\"},\n                    {\"text\": \"How do I operate the Chronos-5000 Time Machine?\", \"next_node\": \"machine_info\"},\n                    {\"text\": \"Thank you, Professor. I'll get back to testing.\", \"next_node\": None},\n                ],\n            },\n            \"clock_info\": {\n                \"npc_text\": \"The in-game clock tracks elapsed minutes since the adventure began. The engine computes the day, 24-hour time, and pacing. You can query tw.time.now, tw.time.day, tw.time.hour, and tw.time.minute at any point in any script!\",\n                \"responses\": [\n                    {\"text\": \"Tell me more about timers.\", \"next_node\": \"timers_info\"},\n                    {\"text\": \"Back to main questions.\", \"next_node\": \"root\"},\n                    {\"text\": \"Understood. (Exit)\", \"next_node\": None},\n                ],\n            },\n            \"timers_info\": {\n                \"npc_text\": \"Timers allow event scheduling! tw.time.at() fires once at a target minute, tw.time.after() fires after a relative delay like '10m', and tw.time.every() repeats at fixed intervals like '24h'. When time passes their trigger threshold, their handlers execute cleanly!\",\n                \"responses\": [\n                    {\"text\": \"How does time flow during player turns?\", \"next_node\": \"flow_info\"},\n                    {\"text\": \"Back to main questions.\", \"next_node\": \"root\"},\n                    {\"text\": \"Understood. (Exit)\", \"next_node\": None},\n                ],\n            },\n            \"flow_info\": {\n                \"npc_text\": \"Three mechanisms advance time: 1) Narration Ticks advance round pacing (e.g. 5 minutes) every turn. 2) The Game Master LLM can add extra time for long actions if GM Time Control is enabled. 3) Scripts and the Time Machine can advance or rewind time directly via tw.time.advance() or tw.time.rewind()!\",\n                \"responses\": [\n                    {\"text\": \"What about the animals in the lab?\", \"next_node\": \"animals_info\"},\n                    {\"text\": \"Back to main questions.\", \"next_node\": \"root\"},\n                    {\"text\": \"Understood. (Exit)\", \"next_node\": None},\n                ],\n            },\n            \"animals_info\": {\n                \"npc_text\": \"Barnaby is our brass-feathered chronometer rooster, and Schr\u00f6dinger is our quantum dusk cat. Both remain in temporal phase stasis\u2014completely hidden from view\u2014until their exact hour arrives! Jump to 06:00 dawn with the Time Machine to manifest Barnaby, or jump to 18:00 dusk to summon Schr\u00f6dinger!\",\n                \"responses\": [\n                    {\"text\": \"How do I operate the machine?\", \"next_node\": \"machine_info\"},\n                    {\"text\": \"Back to main questions.\", \"next_node\": \"root\"},\n                    {\"text\": \"Understood. (Exit)\", \"next_node\": None},\n                ],\n            },\n            \"machine_info\": {\n                \"npc_text\": \"Simply interact with the Chronos-5000 console. You can leap directly to 06:00 or 18:00, fast-forward or rewind in 1-hour increments, pause or resume time entirely, cycle the round pacing between 1m, 5m, and 30m, or arm a 10-minute paradox alarm!\",\n                \"responses\": [\n                    {\"text\": \"Back to main questions.\", \"next_node\": \"root\"},\n                    {\"text\": \"I'm ready to pull some levers! (Exit)\", \"next_node\": None},\n                ],\n            },\n        },\n    }\n\n\ndef time_lab_clock_str():\n    d = tw.time.day\n    h = str(tw.time.hour)\n    if len(h) < 2:\n        h = \"0\" + h\n    m = str(tw.time.minute)\n    if len(m) < 2:\n        m = \"0\" + m\n    return \"Day \" + str(d) + \", \" + h + \":\" + m\n\n\ndef on_time_machine_choice(idx):\n    h = tw.time.hour\n    m = tw.time.minute\n    if idx == 0:\n        delta = (6 - h) * 60 - m if h < 6 else (24 - h + 6) * 60 - m\n        tw.time.advance(delta)\n        tw.story.narrate(\"The Chronos-5000 hums with blinding blue tachyon light! The dials whirr forward to dawn: \" + time_lab_clock_str() + \"! Barnaby the Chrono-Rooster phases into reality upon his copper weather-vane stand!\")\n        update_time_lab_fauna(announce=False)\n        rooster_crow()\n        tw.awards.grant(\"AWARD_CHRONO_PIONEER\")\n    elif idx == 1:\n        delta = (18 - h) * 60 - m if h < 18 else (24 - h + 18) * 60 - m\n        tw.time.advance(delta)\n        tw.story.narrate(\"The Chronos-5000 emits a deep violet pulse! Time surges forward into dusk: \" + time_lab_clock_str() + \"! Schr\u00f6dinger the Dusk Cat materializes out of the chronal mist onto the warm tachyon coil!\")\n        update_time_lab_fauna(announce=False)\n        cat_meow()\n        tw.awards.grant(\"AWARD_CHRONO_PIONEER\")\n    elif idx == 2:\n        tw.time.advance(60)\n        tw.story.narrate(\"Tachyon turbines spin up! Time advances by 60 minutes. Current time: \" + time_lab_clock_str())\n        update_time_lab_fauna(announce=True)\n    elif idx == 3:\n        tw.time.rewind(60)\n        tw.story.narrate(\"Gears clatter in counter-clockwise reverse! Time rewinds by 60 minutes. Current time: \" + time_lab_clock_str())\n        update_time_lab_fauna(announce=True)\n    elif idx == 4:\n        if tw.time.is_paused:\n            tw.time.resume()\n            tw.story.system(\"In-game clock RESUMED. Narration ticks and GM time changes will advance time normally.\")\n        else:\n            tw.time.pause()\n            tw.story.system(\"In-game clock PAUSED. Time is frozen; narration ticks and GM requests are locked.\")\n    elif idx == 5:\n        cur = tw.time.minutes_per_tick\n        if cur == 5:\n            tw.time.set_minutes_per_tick(1)\n            tw.story.system(\"Pacing changed: 1 minute per turn (Precision mode).\")\n        elif cur == 1:\n            tw.time.set_minutes_per_tick(30)\n            tw.story.system(\"Pacing changed: 30 minutes per turn (Hyper-speed mode).\")\n        else:\n            tw.time.reset_minutes_per_tick()\n            tw.story.system(\"Pacing reset to default: 5 minutes per turn.\")\n    elif idx == 6:\n        if tw.time.has_timer(\"PARADOX_ALARM\"):\n            tw.time.cancel(\"PARADOX_ALARM\")\n            tw.story.system(\"Active Paradox Alarm has been disarmed.\")\n        else:\n            tw.time.after(\"10m\", paradox_alarm, timer_id=\"PARADOX_ALARM\")\n            tw.story.system(\"Paradox countdown armed! The alarm will trigger in 10 in-game minutes.\")\n            tw.npcs.say_directed(\"PROF_CHRONOS\", f\"warns {tw.player.name or 'the protagonist'} nervously that the 10-minute paradox countdown is now ticking down\")\n    else:\n        tw.story.narrate(\"You step back from the Chronos-5000 console.\")",
       "dynamic_zone": null,
       "is_respawn_point": false,
       "section_id": "MAIN",
@@ -2448,7 +2448,7 @@
   ],
   "exits": [
     {
-      "id": "01a25165-cc0d-7310-b10d-cfe5c6bf186e",
+      "id": "01a251b2-db5e-773e-8bd0-0d7e891d1f24",
       "from_scene_id": "DYNAMICS_LAB",
       "to_scene_id": "DYN_RALAN_DELVK1",
       "label": "Iron-barred cellar stairwell",
@@ -2500,7 +2500,7 @@
           "SWITCH"
         ],
         "cul_de_sac_on_max_depth": true,
-        "instructions": "Alex must fight through the dungeon to free Edgar the Paladin from his cell. He was captured by Goblins.",
+        "instructions": "The protagonist must fight through the dungeon to free Edgar the Paladin from his cell. He was captured by Goblins.",
         "instructions_scope": "all_scenes",
         "cluster_consistency": true,
         "root_theme": "Dark medieval stone dungeon beneath the village square: damp torchlit corridors, mossy crypts, rusted iron cages, goblin raiders, skeletal guards, and treasure chests with loot",
@@ -2510,7 +2510,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc0e-724e-84d6-d82bb11fc410",
+      "id": "01a251b2-db5f-7d56-b9e2-54ab3c693946",
       "from_scene_id": "DYNAMICS_LAB",
       "to_scene_id": "DYN_THARIS_DUSKC2",
       "label": "Crooked oak cottage door",
@@ -2562,7 +2562,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc0f-7a89-97b0-8534dbf0f34b",
+      "id": "01a251b2-db60-78ed-a691-43ee0e9aa36e",
       "from_scene_id": "DYNAMICS_LAB",
       "to_scene_id": "DYN_GARKOR_GLADMH",
       "label": "Overgrown castle gatehouse",
@@ -2629,7 +2629,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc10-778e-a99b-918d84c550e3",
+      "id": "01a251b2-db61-74b3-9478-9497d1ef9e57",
       "from_scene_id": "DYNAMICS_LAB",
       "to_scene_id": "DYN_BELOTH_DELV5D",
       "label": "Mossy forest trail",
@@ -2695,7 +2695,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc11-7949-a30d-1024ba581848",
+      "id": "01a251b2-db62-7c88-8629-b47e9b1f13df",
       "from_scene_id": "DYNAMICS_LAB",
       "to_scene_id": "DYN_DUNETH_RUIN2Y",
       "label": "Fog-wet cliff path",
@@ -2762,7 +2762,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc12-746b-8cb6-c5f50ec3bf1a",
+      "id": "01a251b2-db63-73e6-b797-d98aa5c4ad40",
       "from_scene_id": "DYNAMICS_LAB",
       "to_scene_id": "DYN_ARVORN_GLOOAS",
       "label": "Flooded basalt stairway",
@@ -2829,7 +2829,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc13-73d1-afb1-d4d275c1eb90",
+      "id": "01a251b2-db64-797c-aac0-0a6043274c72",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "COMBAT_LAB",
       "label": "Old rusty gate",
@@ -2856,7 +2856,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc14-755c-bd6c-62f0b5ecb096",
+      "id": "01a251b2-db65-77fa-89b6-bd5b6c926825",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "SOCIAL_HALL",
       "label": "Hallway",
@@ -2883,7 +2883,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc15-7252-93ed-dd1a4fe83cfd",
+      "id": "01a251b2-db66-78cd-a0c0-07abce266e8e",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "SWITCH_LAB",
       "label": "Iron door",
@@ -2910,7 +2910,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc16-7f65-9d16-7b5ff1d3e151",
+      "id": "01a251b2-db67-75c1-8a50-db2b532bf641",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "WORKSHOP",
       "label": "Wooden door",
@@ -2937,7 +2937,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc17-7d9c-9bf1-b3f19b1d9507",
+      "id": "01a251b2-db68-75e3-b0aa-9a95ddfcbd81",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "RIDDLE_LAB",
       "label": "Door with runes",
@@ -2964,7 +2964,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc18-7a2b-96c4-baf7b00a10b3",
+      "id": "01a251b2-db69-745b-b84e-f3cad289f9f1",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "TIME_MACHINE_LAB",
       "label": "Glowing door",
@@ -2991,7 +2991,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc19-7ed8-9845-545f3db51cb7",
+      "id": "01a251b2-db6a-7f2a-8556-d9988f080d78",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "ART_LAB",
       "label": "Paint-splattered glass door",
@@ -3018,7 +3018,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc1a-7df4-b390-c33f61983940",
+      "id": "01a251b2-db6b-7232-8aab-21cf435e0be2",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "DYNAMICS_LAB",
       "label": "Shifting archway",
@@ -3045,7 +3045,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc1b-7ecc-8b40-018097670535",
+      "id": "01a251b2-db6c-7586-b8f2-8b367f4beb56",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "FG_BRIEFING_DECK",
       "label": "Reinforced airlock",
@@ -3072,7 +3072,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc1c-77c5-9785-8e32a588c402",
+      "id": "01a251b2-db6d-7e82-bb30-1995bdbf2908",
       "from_scene_id": "ENTRY_HALL",
       "to_scene_id": "SP_OBSERVATION_LOUNGE",
       "label": "Velvet-curtained corridor",
@@ -3099,7 +3099,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc1d-7d48-ba7f-77eb7c801e1c",
+      "id": "01a251b2-db6e-7830-9148-a86b78e575c9",
       "from_scene_id": "FG_BRIEFING_DECK",
       "to_scene_id": "FG_OBSTACLE_YARD",
       "label": "Steel catwalk",
@@ -3126,7 +3126,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc1e-764b-9e42-36b3222ae82c",
+      "id": "01a251b2-db6f-762c-a043-9c77d44726bb",
       "from_scene_id": "FG_BRIEFING_DECK",
       "to_scene_id": "FG_GEAR_ARMORY",
       "label": "Grated supply corridor",
@@ -3153,7 +3153,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc1f-75db-9283-56413621e100",
+      "id": "01a251b2-db70-7621-a898-e90e1696ce51",
       "from_scene_id": "FG_OBSTACLE_YARD",
       "to_scene_id": "FG_SENSOR_BOOTH",
       "label": "Narrow biometric hatch",
@@ -3180,7 +3180,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc20-7534-a433-7a4c17c1a60e",
+      "id": "01a251b2-db71-7f11-9833-898d4320a74e",
       "from_scene_id": "FG_OBSTACLE_YARD",
       "to_scene_id": "FG_TALENT_GROVE",
       "label": "Simulated timber archway",
@@ -3207,7 +3207,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc21-7c1c-a1b9-6fa4baa33f1b",
+      "id": "01a251b2-db72-7862-8802-3b730b7f2620",
       "from_scene_id": "FG_OBSTACLE_YARD",
       "to_scene_id": "FG_SKIRMISH_RANGE",
       "label": "Range blast door",
@@ -3234,7 +3234,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc22-78a1-9673-9d42a9a4bdf6",
+      "id": "01a251b2-db73-7aab-9a5f-6b714947e9fa",
       "from_scene_id": "FG_SKIRMISH_RANGE",
       "to_scene_id": "FG_COMMAND_BUNKER",
       "label": "Blast-proof bunker hatch",
@@ -3261,7 +3261,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc23-7a90-b1ba-354746aec50d",
+      "id": "01a251b2-db74-727f-b97d-83b6976bdfdb",
       "from_scene_id": "RIDDLE_LAB",
       "to_scene_id": "GUILD_VAULT",
       "label": "Secret passage behind the gargoyle",
@@ -3288,7 +3288,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc24-7fad-a58c-63a12aeca428",
+      "id": "01a251b2-db75-7baa-8120-896531f5c8ba",
       "from_scene_id": "SP_CHOICE_CHAMBER",
       "to_scene_id": "SP_SUMMIT_TERRACE",
       "label": "Spiral brass staircase",
@@ -3315,7 +3315,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc25-7a2f-874b-7aee695a1735",
+      "id": "01a251b2-db76-7698-b81b-580b00ebdeb2",
       "from_scene_id": "SP_FOYER_GREENROOM",
       "to_scene_id": "SP_PROP_VAULT",
       "label": "Reinforced steel prop door",
@@ -3342,7 +3342,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc26-72e7-890e-0f5e3ed84a97",
+      "id": "01a251b2-db77-7024-8249-bace044ed412",
       "from_scene_id": "SP_FOYER_GREENROOM",
       "to_scene_id": "SP_REHEARSAL_STAGE",
       "label": "Black velvet stage curtain",
@@ -3369,7 +3369,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc27-79de-b31b-0534cc6913ce",
+      "id": "01a251b2-db78-78dd-896e-b9907caaafb8",
       "from_scene_id": "SP_OBSERVATION_LOUNGE",
       "to_scene_id": "SP_CHOICE_CHAMBER",
       "label": "Brass theater doors",
@@ -3396,7 +3396,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc28-7c99-b0ae-29cb45e7b947",
+      "id": "01a251b2-db79-7928-87f7-78571ffda3f2",
       "from_scene_id": "SP_OBSERVATION_LOUNGE",
       "to_scene_id": "SP_FOYER_GREENROOM",
       "label": "Heavy oak stage door",
@@ -3423,7 +3423,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc29-7e4e-b380-17f4c85e1970",
+      "id": "01a251b2-db7a-7a41-9758-23a0ef27ec7d",
       "from_scene_id": "SP_REHEARSAL_STAGE",
       "to_scene_id": "SP_CHOICE_CHAMBER",
       "label": "Arched rehearsal passage",
@@ -3450,7 +3450,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc2a-79ad-9735-4e81eb24a167",
+      "id": "01a251b2-db7b-78c5-89d2-059ccd5c6cf1",
       "from_scene_id": "SP_REHEARSAL_STAGE",
       "to_scene_id": "SP_LIGHTING_BOOTH",
       "label": "Narrow iron booth staircase",
@@ -3477,7 +3477,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a25165-cc2b-7619-a136-9dc08c935384",
+      "id": "01a251b2-db7c-7d95-ac6a-49a78cd02b56",
       "from_scene_id": "WORKSHOP",
       "to_scene_id": "LOCKED_ROOM",
       "label": "The locked door",
@@ -3605,7 +3605,7 @@
       "id": "DIRE_WOLF",
       "entity_type": "NPC",
       "name": "Fang the Dire Wolf",
-      "description": "A massive silver-furred dire wolf lounging beside the arena mats with amber eyes and a spiked leather QA test collar. Trained as an optional combat companion, he watches Alex expectantly, tail thumping once whenever someone approaches.",
+      "description": "A massive silver-furred dire wolf lounging beside the arena mats with amber eyes and a spiked leather QA test collar. Trained as an optional combat companion, he watches the protagonist expectantly, tail thumping once whenever someone approaches.",
       "appearance": "large silver-grey dire wolf with amber eyes and a spiked leather collar",
       "current_scene_id": "COMBAT_LAB",
       "image_url": "assets/43b031bd_dire-wolf.webp",
@@ -3614,7 +3614,7 @@
       "movement_type": "STATIONARY",
       "moveable": false,
       "allowed_scenes": [],
-      "goal": "Fight alongside Alex as a loyal packmate if recruited, or guard the edge of the Combat Lab mats.",
+      "goal": "Fight alongside the protagonist as a loyal packmate if recruited, or guard the edge of the Combat Lab mats.",
       "character": "Fierce in battle, fiercely loyal once recruited; communicates through low rumbles, ear flicks, and tail wags.",
       "hp": 40,
       "max_hp": 40,
@@ -3687,7 +3687,7 @@
           "id": "JANITOR_MOP",
           "name": "Edgar's Heavy Industrial Mop",
           "description": "A heavy two-handed industrial mop with a stout varnished ash handle and thick, absorbent grey yarn strands. Surprisingly balanced and packs a heavy bludgeoning blow.",
-          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a196a6-e74f-723b-9a86-eb3133d70ade_janitor-mop_a962cbe1.jpg",
+          "image_url": "/data/adventures/library/01a251b2-d8dc-7c51-9137-1cc02d772ce0/01a196a6-e74f-723b-9a86-eb3133d70ade_janitor-mop_a962cbe1.jpg",
           "item_type": "WEAPON",
           "slot": "MainHand",
           "text_log_content": "A heavy two-handed industrial mop with a stout varnished ash handle and thick, absorbent grey yarn strands. Surprisingly balanced and packs a heavy bludgeoning blow.",
@@ -3700,7 +3700,7 @@
           "id": "JANITOR_SOAP",
           "name": "Flask of Industrial Floor Cleaner",
           "description": "A bottle of pungent, foaming floor detergent carried by Edgar. Consuming it restores 15 HP (though it leaves your mouth tasting of aggressive pine disinfectant).",
-          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a196a6-e74f-723b-9a86-eb3133d70ade_janitor-soap_715826c1.jpg",
+          "image_url": "/data/adventures/library/01a251b2-d8dc-7c51-9137-1cc02d772ce0/01a196a6-e74f-723b-9a86-eb3133d70ade_janitor-soap_715826c1.jpg",
           "item_type": "CONSUMABLE",
           "text_log_content": "A bottle of pungent, foaming floor detergent carried by Edgar. Consuming it restores 15 HP (though it leaves your mouth tasting of aggressive pine disinfectant).",
           "hp_change": 0,
@@ -3711,7 +3711,7 @@
           "id": "JANITOR_KEYS",
           "name": "Edgar's Master Keyring",
           "description": "A heavy brass keyring holding dozens of labeled and unlabeled keys for utility closets and maintenance hatches across the testing facility.",
-          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a196a6-e74f-723b-9a86-eb3133d70ade_janitor-keys_7130c492.jpg",
+          "image_url": "/data/adventures/library/01a251b2-d8dc-7c51-9137-1cc02d772ce0/01a196a6-e74f-723b-9a86-eb3133d70ade_janitor-keys_7130c492.jpg",
           "item_type": "PICKABLE",
           "text_log_content": "A heavy brass keyring holding dozens of labeled and unlabeled keys for utility closets and maintenance hatches across the testing facility.",
           "hp_change": 0,
@@ -4049,7 +4049,7 @@
       "movement_type": "STATIONARY",
       "moveable": false,
       "allowed_scenes": [],
-      "goal": "Evaluate Alex Vale's non-combat observation skills and recover his misplaced calibration slate.",
+      "goal": "Evaluate the protagonist's non-combat observation skills and recover his misplaced calibration slate.",
       "character": "Composed, methodical, dryly humorous, and attentive to every footnote.",
       "hp": 45,
       "max_hp": 45,
@@ -4095,7 +4095,7 @@
       "movement_type": "MOVABLE",
       "moveable": true,
       "allowed_scenes": [],
-      "goal": "Join Alex Vale on the field run to benchmark companion pathing, tactics, and banter.",
+      "goal": "Join the protagonist on the field run to benchmark companion pathing, tactics, and banter.",
       "character": "Wry, practical, talkative, and endlessly patient with lab protocol quirks.",
       "hp": 55,
       "max_hp": 55,
@@ -4288,7 +4288,7 @@
           "id": "PRIMITIVE_SLING",
           "name": "Grokh's Hunting Slingshot",
           "description": "A supple leather sling crafted from braided mammoth hide and cured with woodsmoke. Whirls with lethal velocity to launch polished stones.",
-          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a196a6-e74f-723b-9a86-eb3133d70ade_primitive-sling_7ee59d17.jpg",
+          "image_url": "/data/adventures/library/01a251b2-d8dc-7c51-9137-1cc02d772ce0/01a196a6-e74f-723b-9a86-eb3133d70ade_primitive-sling_7ee59d17.jpg",
           "item_type": "WEAPON",
           "slot": "MainHand",
           "text_log_content": "A supple leather sling crafted from braided mammoth hide and cured with woodsmoke. Whirls with lethal velocity to launch polished stones.",
@@ -4300,7 +4300,7 @@
           "id": "MAMMOTH_JERKY",
           "name": "Smoked Mammoth Jerky",
           "description": "Tough, salt-crusted strips of prehistoric mammoth meat. Hard to chew, but consuming it restores 20 HP.",
-          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a196a6-e74f-723b-9a86-eb3133d70ade_mammoth-jerky_8fb7afbf.jpg",
+          "image_url": "/data/adventures/library/01a251b2-d8dc-7c51-9137-1cc02d772ce0/01a196a6-e74f-723b-9a86-eb3133d70ade_mammoth-jerky_8fb7afbf.jpg",
           "item_type": "CONSUMABLE",
           "text_log_content": "Tough, salt-crusted strips of prehistoric mammoth meat. Hard to chew, but consuming it restores 20 HP.",
           "hp_change": 0,
@@ -4311,7 +4311,7 @@
           "id": "KNAPPED_FLINT",
           "name": "Polished River Flint",
           "description": "A beautifully flaked, razor-sharp river flint core carried by Grokh as ammunition and a cutting tool.",
-          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a196a6-e74f-723b-9a86-eb3133d70ade_knapped-flint_bff287a3.jpg",
+          "image_url": "/data/adventures/library/01a251b2-d8dc-7c51-9137-1cc02d772ce0/01a196a6-e74f-723b-9a86-eb3133d70ade_knapped-flint_bff287a3.jpg",
           "item_type": "PICKABLE",
           "text_log_content": "A beautifully flaked, razor-sharp river flint core carried by Grokh as ammunition and a cutting tool.",
           "hp_change": 0,
@@ -4668,7 +4668,7 @@
       "movement_type": "STATIONARY",
       "moveable": false,
       "allowed_scenes": [],
-      "goal": "Assist Alex Vale in testing every feature of the TaleWeaver in-game clock and time event system.",
+      "goal": "Assist the protagonist in testing every feature of the TaleWeaver in-game clock and time event system.",
       "character": "Eccentric, enthusiastic, professorial, obsessed with punctuality, eager to explain every nuance of time dilation and scheduled timers.",
       "hp": 40,
       "max_hp": 40,
@@ -4680,7 +4680,7 @@
         "special_actions": [],
         "attack_mode": "PASSIVE"
       },
-      "on_interact_script": "tw.dialog.tree(CHRONOS_DIALOG_TREE, speaker=\"Prof. Timothy Chronos\")"
+      "on_interact_script": "tw.dialog.tree(build_chronos_dialog_tree(), speaker=\"Prof. Timothy Chronos\")"
     },
     {
       "id": "RECEPTION_BOT",
@@ -4712,8 +4712,8 @@
         "special_actions": [],
         "attack_mode": "PASSIVE"
       },
-      "on_interact_script": "tw.npcs.say_directed('RECEPTION_BOT', 'lets out an exaggerated mechanical sigh, points Alex to the updated What\\'s New bulletin and the shifting archway leading to the brand-new Dynamics Lab\u2014complete with a medieval village square, a monster-filled dungeon, and an old witch\\'s cottage\u2014and dryly adds that if Alex really needs more company than Momo, Babu in the Art Lab and a dire wolf in the Combat Lab are apparently up for recruitment')",
-      "on_receive_item_script": "tw.npcs.say_directed('RECEPTION_BOT', 'stares with profound digital exhaustion at the received item, stamps a red VOID form on it, and dryly asks if Alex is actively trying to overload the facility lost-and-found bin')"
+      "on_interact_script": "hero = tw.player.name or \"the protagonist\"\ntw.npcs.say_directed('RECEPTION_BOT', f\"lets out an exaggerated mechanical sigh, points {hero} to the updated What's New bulletin and the shifting archway leading to the brand-new Dynamics Lab\u2014complete with a medieval village square, a monster-filled dungeon, and an old witch's cottage\u2014and dryly adds that if {hero} really needs more company than Momo, Babu in the Art Lab and a dire wolf in the Combat Lab are apparently up for recruitment\")",
+      "on_receive_item_script": "hero = tw.player.name or \"the protagonist\"\ntw.npcs.say_directed('RECEPTION_BOT', f\"stares with profound digital exhaustion at the received item, stamps a red VOID form on it, and dryly asks if {hero} is actively trying to overload the facility lost-and-found bin\")"
     },
     {
       "id": "SPARK_MAGE",
@@ -4748,7 +4748,7 @@
           "id": "MAGE_VIAL",
           "name": "Mage's Mana Vial",
           "description": "A crystalline vial of mana draught carried by Spark Mage Ilya. Consuming it restores 15 Mana.",
-          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a1842e-91c4-75fc-8323-d42e64857464_mage-vial_f7e1c4f0.jpg",
+          "image_url": "/data/adventures/library/01a251b2-d8dc-7c51-9137-1cc02d772ce0/01a1842e-91c4-75fc-8323-d42e64857464_mage-vial_f7e1c4f0.jpg",
           "item_type": "CONSUMABLE",
           "text_log_content": "A crystalline vial of mana draught carried by Spark Mage Ilya. Consuming it restores 15 Mana.",
           "stat_modifier_strength": 0,
@@ -4765,7 +4765,7 @@
           "id": "MAGE_CHARM",
           "name": "Mage's Charm",
           "description": "A silver neck charm carried by Spark Mage Ilya. Equipping it in the Neck slot grants +1 Intelligence.",
-          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a1842e-91c4-75fc-8323-d42e64857464_mage-charm_47582e60.jpg",
+          "image_url": "/data/adventures/library/01a251b2-d8dc-7c51-9137-1cc02d772ce0/01a1842e-91c4-75fc-8323-d42e64857464_mage-charm_47582e60.jpg",
           "item_type": "WEARABLE",
           "slot": "Neck",
           "text_log_content": "A silver neck charm carried by Spark Mage Ilya. Equipping it in the Neck slot grants +1 Intelligence.",
@@ -4935,7 +4935,7 @@
           }
         ]
       },
-      "on_interact_script": "tw.dialog.tree(SP_VOSS_TREE, on_action='sp_voss_action', speaker='SP_DIRECTOR_VOSS')"
+      "on_interact_script": "tw.dialog.tree(build_sp_voss_tree(), on_action='sp_voss_action', speaker='SP_DIRECTOR_VOSS')"
     },
     {
       "id": "SP_DR_KANE",
@@ -5141,7 +5141,7 @@
           "id": "GUARD_BANDAGE",
           "name": "Guard's Healing Vial",
           "description": "A compact healing vial carried by Training Guard Harlan. Consuming it restores 15 HP.",
-          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a1842e-91c4-75fc-8323-d42e64857464_guard-bandage_af297d45.jpg",
+          "image_url": "/data/adventures/library/01a251b2-d8dc-7c51-9137-1cc02d772ce0/01a1842e-91c4-75fc-8323-d42e64857464_guard-bandage_af297d45.jpg",
           "item_type": "CONSUMABLE",
           "text_log_content": "A compact healing vial carried by Training Guard Harlan. Consuming it restores 15 HP.",
           "stat_modifier_strength": 0,
@@ -5158,7 +5158,7 @@
           "id": "GUARD_BADGE",
           "name": "Guard Badge",
           "description": "A stamped iron guard badge carried by Training Guard Harlan as a verifiable loot item.",
-          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a1842e-91c4-75fc-8323-d42e64857464_guard-badge_ad72aafa.jpg",
+          "image_url": "/data/adventures/library/01a251b2-d8dc-7c51-9137-1cc02d772ce0/01a1842e-91c4-75fc-8323-d42e64857464_guard-badge_ad72aafa.jpg",
           "item_type": "PICKABLE",
           "text_log_content": "A stamped iron guard badge carried by Training Guard Harlan as a verifiable loot item.",
           "stat_modifier_strength": 0,
@@ -5175,7 +5175,7 @@
           "id": "GUARD_SWORD",
           "name": "Guard's Training Sword",
           "description": "A sturdy short training sword carried and equipped by Training Guard Harlan.",
-          "image_url": "/data/adventures/library/01a25165-c9f1-7bf7-82cb-1ff79836ab9e/01a1842e-91c4-75fc-8323-d42e64857464_guard-sword_cd82bf5b.jpg",
+          "image_url": "/data/adventures/library/01a251b2-d8dc-7c51-9137-1cc02d772ce0/01a1842e-91c4-75fc-8323-d42e64857464_guard-sword_cd82bf5b.jpg",
           "item_type": "WEAPON",
           "slot": "MainHand",
           "text_log_content": "A sturdy short training sword carried and equipped by Training Guard Harlan.",
@@ -5304,7 +5304,7 @@
       "id": "TWIG",
       "entity_type": "NPC",
       "name": "Twig",
-      "description": "A tiny, round, cute furry creature: velvety grey fur, enormous soulful amber eyes, and oversized bat-like ears that twitch at every sound. He walks on two legs. He tilts his head at strange lab contraptions, and loyally trots beside Alex.",
+      "description": "A tiny, round, cute furry creature: velvety grey fur, enormous soulful amber eyes, and oversized bat-like ears that twitch at every sound. He walks on two legs. He tilts his head at strange lab contraptions, and loyally trots beside the protagonist.",
       "appearance": "tiny fluffy grey ceature with huge soulful amber eyes and oversized ears. wears a helmet.",
       "current_scene_id": "ENTRY_HALL",
       "image_url": "assets/55132572_twig.webp",
@@ -5313,7 +5313,7 @@
       "movement_type": "STATIONARY",
       "moveable": false,
       "allowed_scenes": [],
-      "goal": "Stay close to Alex, hum cheerful melodies, and help out during Test-Lab expeditions\u2014while avoiding midnight snacks.",
+      "goal": "Stay close to the protagonist, hum cheerful melodies, and help out during Test-Lab expeditions\u2014while avoiding midnight snacks.",
       "character": "Gentle, curious, affectionate, and expressive; communicates in soft chirps, coos, and cute warning squeaks.",
       "hp": 20,
       "max_hp": 20,
@@ -6487,7 +6487,7 @@
       "hp_change": 0,
       "stamina_change": 0,
       "mana_change": 0,
-      "on_interact_script": "tw.dialog.tree(ENTRY_FAQ_TREE, speaker='FAQ Info Console')"
+      "on_interact_script": "tw.dialog.tree(build_entry_faq_tree(), speaker='FAQ Info Console')"
     },
     {
       "id": "FG_ARMORY_LOCKER",
@@ -7038,7 +7038,7 @@
       "description": "A stoppered glass vial of red restorative tonic labeled 'A'. Consuming it restores 25 HP.",
       "appearance": "small glass vial, bright red liquid, cork stopper, label A",
       "current_scene_id": "INVENTORY",
-      "spatial_position": "in Alex Vale's inventory",
+      "spatial_position": "in the protagonist's inventory",
       "image_url": "assets/01a1842e-91c4-75fc-8323-d42e64857464_healing-vial-a_0b52f2f4.jpg",
       "item_type": "CONSUMABLE",
       "is_in_inventory": true,
@@ -7064,7 +7064,7 @@
       "description": "A second stoppered glass vial of red restorative tonic labeled 'B'. Consuming it restores 25 HP.",
       "appearance": "small glass vial, bright red liquid, cork stopper, label B",
       "current_scene_id": "ENTRY_HALL",
-      "spatial_position": "in Alex Vale's inventory",
+      "spatial_position": "in the protagonist's inventory",
       "image_url": "assets/01a1842e-91c4-75fc-8323-d42e64857464_healing-vial-b_7a9f2422.jpg",
       "item_type": "CONSUMABLE",
       "is_in_inventory": false,
@@ -7550,7 +7550,7 @@
       "mana_change": 0,
       "text_log_content": "A newspaper printed on shimmering quantum paper. The ink shifts and rearranges itself to reflect future events depending on what day and hour it currently is.",
       "text_log_format": "DOCUMENT",
-      "on_read_script": "h = tw.time.hour\nd = tw.time.day\nif d == 1 and h < 12:\n    headline = \"EDITION DAY 1 (MORNING): Alex Vale Arrives at Test-Lab! Local bots brace for unprecedented quality assurance poking.\"\nelif d == 1 and h < 18:\n    headline = \"EDITION DAY 1 (AFTERNOON): Tachyon emissions detected in Time Machine Lab. Experts advise not stepping on the cat.\"\nelif d == 1:\n    headline = \"EDITION DAY 1 (EVENING): 18:00 Dusk Bell Rings! Schr\u00f6dinger the Dusk Cat spotted hunting temporal treats.\"\nelse:\n    headline = \"EDITION DAY \" + str(d) + \" (\" + time_lab_clock_str() + \"): Barnaby the Rooster hailed as interdimensional icon. Time travelers report dizziness!\"\ntw.story.narrate(\"You inspect the shimmering quantum ink of The Tomorrow Chronicle:\\n\\n\" + headline)"
+      "on_read_script": "h = tw.time.hour\nd = tw.time.day\nif d == 1 and h < 12:\n    headline = f\"EDITION DAY 1 (MORNING): {tw.player.name or 'The protagonist'} Arrives at Test-Lab! Local bots brace for unprecedented quality assurance poking.\"\nelif d == 1 and h < 18:\n    headline = \"EDITION DAY 1 (AFTERNOON): Tachyon emissions detected in Time Machine Lab. Experts advise not stepping on the cat.\"\nelif d == 1:\n    headline = \"EDITION DAY 1 (EVENING): 18:00 Dusk Bell Rings! Schr\u00f6dinger the Dusk Cat spotted hunting temporal treats.\"\nelse:\n    headline = \"EDITION DAY \" + str(d) + \" (\" + time_lab_clock_str() + \"): Barnaby the Rooster hailed as interdimensional icon. Time travelers report dizziness!\"\ntw.story.narrate(\"You inspect the shimmering quantum ink of The Tomorrow Chronicle:\\n\\n\" + headline)"
     },
     {
       "id": "ITEM_VENDING_COIN",
@@ -7852,7 +7852,7 @@
       "description": "A glass vial filled with glowing blue liquid. Consuming it restores 20 Mana.",
       "appearance": "small glass vial, glowing blue liquid, silver cap",
       "current_scene_id": "INVENTORY",
-      "spatial_position": "in Alex Vale's inventory",
+      "spatial_position": "in the protagonist's inventory",
       "image_url": "assets/01a1842e-91c4-75fc-8323-d42e64857464_mana-vial_0ecfd47a.jpg",
       "item_type": "CONSUMABLE",
       "is_in_inventory": true,
@@ -8530,7 +8530,7 @@
       "description": "A glass vial filled with invigorating green tonic. Consuming it restores 25 Stamina.",
       "appearance": "small glass vial, bright green liquid, brass cap",
       "current_scene_id": "INVENTORY",
-      "spatial_position": "in Alex Vale's inventory",
+      "spatial_position": "in the protagonist's inventory",
       "image_url": "assets/01a1842e-91c4-75fc-8323-d42e64857464_stamina-vial_6c9e9f27.jpg",
       "item_type": "CONSUMABLE",
       "is_in_inventory": true,
@@ -8715,7 +8715,7 @@
       "description": "Quilted padded chest armor that grants +2 to Armor Class when worn.",
       "appearance": "quilted dark gray padded jerkin, leather buckles, reinforced shoulders",
       "current_scene_id": "INVENTORY",
-      "spatial_position": "worn by Alex Vale",
+      "spatial_position": "worn by the protagonist",
       "image_url": "assets/01a1842e-91c4-75fc-8323-d42e64857464_test-armor_b8c32f84.jpg",
       "item_type": "WEARABLE",
       "wearable_slots": [
@@ -8805,7 +8805,7 @@
       "description": "A balanced steel practice sword with a blunted edge, equipped in the protagonist's main hand.",
       "appearance": "blunted steel practice sword, leather-wrapped hilt, simple iron crossguard",
       "current_scene_id": "ENTRY_HALL",
-      "spatial_position": "carried by Alex Vale",
+      "spatial_position": "carried by the protagonist",
       "image_url": "assets/01a1842e-91c4-75fc-8323-d42e64857464_test-sword_611a2a0a.jpg",
       "item_type": "WEAPON",
       "wearable_slots": [
@@ -9127,7 +9127,7 @@
       "description": "Turned raw corn, sugar and butter into a snack. Michelin is not calling, but still.",
       "tier": "bronze",
       "requirement": "The player crafts Delicious Popcorn.",
-      "is_earned": false,
+      "is_earned": true,
       "required_item_id": "ITEM_POPCORN",
       "required_scene_id": "",
       "required_defeated_npc_id": "",
@@ -9249,7 +9249,7 @@
       "title": "Reception & Orientation",
       "description": "Check in at the reception desk in the Entry Hall and review facility test protocols with Vera.",
       "walkthrough": "Talk to Vera the Reception Bot at the front desk or read the FAQ info console.",
-      "end_condition": "Alex Vale leaves the reception and enters any of the test facilities.",
+      "end_condition": "The protagonist leaves the reception and enters any of the test facilities.",
       "exp_reward": 25,
       "activation_scene_id": "ENTRY_HALL",
       "required_scene_id": "",
@@ -9457,7 +9457,7 @@
       "id": "FG_SEQ_FIELD_TRIALS",
       "order": 11,
       "title": "Companion & Talent Trials",
-      "description": "Beyond the Entry Hall's reinforced airlock lies the Companion & Talent Grounds, where simulated woodland borders steel combat lanes. Here Alex Vale evaluates squad recruitment, solo-only checkpoints, non-combat deduction, and coordinated robot skirmishes.",
+      "description": "Beyond the Entry Hall's reinforced airlock lies the Companion & Talent Grounds, where simulated woodland borders steel combat lanes. Here the protagonist evaluates squad recruitment, solo-only checkpoints, non-combat deduction, and coordinated robot skirmishes.",
       "walkthrough": "1. Enter the Field Briefing Deck from the Entry Hall and read the Field Grounds QA Manual. 2. Recruit Mara Vance directly, or pick up the High-Capacity Power Cell to activate R.E.X. Support Unit. 3. Optionally visit the Holographic Talent Grove, read the deduction memo, and unlock the Field Gear Depot footlocker with code 742 for extra gear, or search the hollow stump for Kerr's Lost Calibration Slate. 4. Enter the Narrow Sensor Booth solo (your companion waits outside). 5. Flip the Resonance Lock to OPEN and defeat Rogue Bot Alpha and Rogue Bot Beta in the Tactical Skirmish Range.",
       "end_condition": "Recruit a companion, enter the Narrow Sensor Booth, disengage the Resonance Lock, and defeat Rogue Bot Alpha.",
       "required_item_id": "",
@@ -9625,7 +9625,7 @@
       "is_active": true
     }
   ],
-  "init_script": "tw.vars.set(\"vera_greeted\", True)\ntw.story.direct(\n    \"Narrate how Vera the Reception Bot\u2014a thoroughly exhausted, sarcastic chrome android slumped behind the reception desk\u2014lets out a loud, static-laced mechanical sigh as Alex Vale arrives in the Entry Hall, tapping her clipboard with a metallic finger.\"\n)\ntw.npcs.say_directed(\n    \"RECEPTION_BOT\",\n    \"in an extremely annoyed, deadpan sarcastic tone, welcomes Alex to the Test-Lab, briefly explains that this is not a dramatic fantasy quest but a modular QA testing facility where each room tests a different engine feature (NPC conversations, locks and crafting, switches, riddles, combat, and teleporters), and tells Alex to click the FAQ Info Console on her desk for details instead of asking her questions\",\n)\n\n\ndef update_time_lab_fauna(announce=False):\n    h = tw.time.hour\n    rooster = tw.npcs.get(\"NPC_ROOSTER\")\n    cat = tw.npcs.get(\"NPC_CAT\")\n    if rooster:\n        if h == 6:\n            if rooster.is_hidden:\n                rooster.reveal()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Barnaby the Chrono-Rooster phases into reality upon his copper weather-vane stand!\")\n        else:\n            if not rooster.is_hidden:\n                rooster.hide()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Barnaby the Chrono-Rooster fades into temporal phase stasis.\")\n    if cat:\n        if h == 18:\n            if cat.is_hidden:\n                cat.reveal()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Schr\u00f6dinger the Dusk Cat materializes out of the chronal mist onto the warm tachyon coil!\")\n        else:\n            if not cat.is_hidden:\n                cat.hide()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Schr\u00f6dinger the Dusk Cat vanishes back into chronal stasis.\")\n\n\ndef rooster_crow(event=None):\n    update_time_lab_fauna(announce=False)\n    rooster = tw.npcs.get(\"NPC_ROOSTER\")\n    if rooster and rooster.is_with_player:\n        rooster.say(\"KIKERIKIII! COCK-A-DOODLE-DOO! 06:00 AM! Dawn has broken over the timeline!\")\n        tw.story.direct(\"Barnaby the Chrono-Rooster flaps his brass clockwork wings vigorously, his pendulum tail clicking as his loud morning crow echoes through the lab.\")\n    else:\n        tw.story.direct(\"From down the corridor toward the Time Machine Lab, the faint, metallic crowing of a mechanical rooster echoes through the facility.\")\n\n\ndef cat_meow(event=None):\n    update_time_lab_fauna(announce=False)\n    cat = tw.npcs.get(\"NPC_CAT\")\n    if cat and cat.is_with_player:\n        cat.say(\"MREEEOW! MIAUUUU! It is 18:00! Dusk has fallen! Where is my temporal salmon?!\")\n        tw.story.direct(\"Schr\u00f6dinger the Dusk Cat stretches lazily on the warm tachyon coil, purring like a miniature turbine before letting out a demanding evening meow.\")\n    else:\n        tw.story.direct(\"From the direction of the Time Machine Lab, a faint, muffled feline meow echoes through the facility.\")\n\n\ndef paradox_alarm(event=None):\n    tw.story.system(\"=== TEMPORAL PARADOX ALERT ===\")\n    chronos = tw.npcs.get(\"PROF_CHRONOS\")\n    if chronos and chronos.is_with_player:\n        tw.story.direct(\"Amber strobe lights flash across the vaulted ceiling as an emergency klaxon sounds in the Time Machine Lab!\")\n        chronos.say_directed(\"in a comically panicked scholarly voice, yells that the ten-minute paradox countdown has reached zero and checks three pocket watches at once to make sure reality hasn't folded in half\")\n    else:\n        tw.story.direct(\"An emergency klaxon wails faintly in the distance from the Time Machine Lab, accompanied by the muffled scholarly panic of Professor Chronos.\")\n\n\nif not tw.time.has_timer(\"ROOSTER_MORNING\"):\n    tw.time.every(\"24h\", rooster_crow, timer_id=\"ROOSTER_MORNING\", start=1320)\n\nif not tw.time.has_timer(\"CAT_EVENING\"):\n    tw.time.every(\"24h\", cat_meow, timer_id=\"CAT_EVENING\", start=600)\n\ndef handle_boombox_choice(choice):\n    tracks = [\n        (\"f29e315ec797\", \"Late G Minor\"),\n        (\"db58c393ce02\", \"Desant na Koloseumu\"),\n        (\"GLOWBERTINE_CREAM\", \"Glowbertine Cream\"),\n        (\"HEARTHFIRE_LULLABY\", \"Hearthfire Lullaby\"),\n        (\"MATIN_AU_CAFE\", \"Matin au Caf\u00e9\"),\n        (\"STONE_ECHOES\", \"Stone Echoes\"),\n        (\"LABORATORIUM\", \"Laboratorium\"),\n    ]\n    if 0 <= choice < len(tracks):\n        tid, title = tracks[choice]\n        tw.audio.play(tid)\n        tw.story.narrate(\"The boombox clicks and begins playing '\" + title + \"'.\")\n    elif choice == 7:\n        tw.audio.release()\n        tw.story.narrate(\"You reset the boombox to Auto, restoring the room's default soundtrack.\")",
+  "init_script": "tw.vars.set(\"vera_greeted\", True)\ntw.story.direct(\n    f\"Narrate how Vera the Reception Bot\u2014a thoroughly exhausted, sarcastic chrome android slumped behind the reception desk\u2014lets out a loud, static-laced mechanical sigh as {tw.player.name or 'the protagonist'} arrives in the Entry Hall, tapping her clipboard with a metallic finger.\"\n)\ntw.npcs.say_directed(\n    \"RECEPTION_BOT\",\n    f\"in an extremely annoyed, deadpan sarcastic tone, welcomes {tw.player.name or 'the protagonist'} to the Test-Lab, briefly explains that this is not a dramatic fantasy quest but a modular QA testing facility where each room tests a different engine feature (NPC conversations, locks and crafting, switches, riddles, combat, and teleporters), and tells {tw.player.name or 'the protagonist'} to click the FAQ Info Console on her desk for details instead of asking her questions\",\n)\n\n\ndef update_time_lab_fauna(announce=False):\n    h = tw.time.hour\n    rooster = tw.npcs.get(\"NPC_ROOSTER\")\n    cat = tw.npcs.get(\"NPC_CAT\")\n    if rooster:\n        if h == 6:\n            if rooster.is_hidden:\n                rooster.reveal()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Barnaby the Chrono-Rooster phases into reality upon his copper weather-vane stand!\")\n        else:\n            if not rooster.is_hidden:\n                rooster.hide()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Barnaby the Chrono-Rooster fades into temporal phase stasis.\")\n    if cat:\n        if h == 18:\n            if cat.is_hidden:\n                cat.reveal()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Schr\u00f6dinger the Dusk Cat materializes out of the chronal mist onto the warm tachyon coil!\")\n        else:\n            if not cat.is_hidden:\n                cat.hide()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Schr\u00f6dinger the Dusk Cat vanishes back into chronal stasis.\")\n\n\ndef rooster_crow(event=None):\n    update_time_lab_fauna(announce=False)\n    rooster = tw.npcs.get(\"NPC_ROOSTER\")\n    if rooster and rooster.is_with_player:\n        rooster.say(\"KIKERIKIII! COCK-A-DOODLE-DOO! 06:00 AM! Dawn has broken over the timeline!\")\n        tw.story.direct(\"Barnaby the Chrono-Rooster flaps his brass clockwork wings vigorously, his pendulum tail clicking as his loud morning crow echoes through the lab.\")\n    else:\n        tw.story.direct(\"From down the corridor toward the Time Machine Lab, the faint, metallic crowing of a mechanical rooster echoes through the facility.\")\n\n\ndef cat_meow(event=None):\n    update_time_lab_fauna(announce=False)\n    cat = tw.npcs.get(\"NPC_CAT\")\n    if cat and cat.is_with_player:\n        cat.say(\"MREEEOW! MIAUUUU! It is 18:00! Dusk has fallen! Where is my temporal salmon?!\")\n        tw.story.direct(\"Schr\u00f6dinger the Dusk Cat stretches lazily on the warm tachyon coil, purring like a miniature turbine before letting out a demanding evening meow.\")\n    else:\n        tw.story.direct(\"From the direction of the Time Machine Lab, a faint, muffled feline meow echoes through the facility.\")\n\n\ndef paradox_alarm(event=None):\n    tw.story.system(\"=== TEMPORAL PARADOX ALERT ===\")\n    chronos = tw.npcs.get(\"PROF_CHRONOS\")\n    if chronos and chronos.is_with_player:\n        tw.story.direct(\"Amber strobe lights flash across the vaulted ceiling as an emergency klaxon sounds in the Time Machine Lab!\")\n        chronos.say_directed(\"in a comically panicked scholarly voice, yells that the ten-minute paradox countdown has reached zero and checks three pocket watches at once to make sure reality hasn't folded in half\")\n    else:\n        tw.story.direct(\"An emergency klaxon wails faintly in the distance from the Time Machine Lab, accompanied by the muffled scholarly panic of Professor Chronos.\")\n\n\nif not tw.time.has_timer(\"ROOSTER_MORNING\"):\n    tw.time.every(\"24h\", rooster_crow, timer_id=\"ROOSTER_MORNING\", start=1320)\n\nif not tw.time.has_timer(\"CAT_EVENING\"):\n    tw.time.every(\"24h\", cat_meow, timer_id=\"CAT_EVENING\", start=600)\n\ndef handle_boombox_choice(choice):\n    tracks = [\n        (\"f29e315ec797\", \"Late G Minor\"),\n        (\"db58c393ce02\", \"Desant na Koloseumu\"),\n        (\"GLOWBERTINE_CREAM\", \"Glowbertine Cream\"),\n        (\"HEARTHFIRE_LULLABY\", \"Hearthfire Lullaby\"),\n        (\"MATIN_AU_CAFE\", \"Matin au Caf\u00e9\"),\n        (\"STONE_ECHOES\", \"Stone Echoes\"),\n        (\"LABORATORIUM\", \"Laboratorium\"),\n    ]\n    if 0 <= choice < len(tracks):\n        tid, title = tracks[choice]\n        tw.audio.play(tid)\n        tw.story.narrate(\"The boombox clicks and begins playing '\" + title + \"'.\")\n    elif choice == 7:\n        tw.audio.release()\n        tw.story.narrate(\"You reset the boombox to Auto, restoring the room's default soundtrack.\")",
   "dynamic_generation": {
     "scene_image_mode": "simple",
     "npc_image_mode": "simple",
