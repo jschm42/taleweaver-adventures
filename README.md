@@ -40,6 +40,7 @@ Community contributions are welcome! Because TaleWeaver reads adventures directl
   * **Language** (e.g. `English`, `German`)
   * **License** (compatible with [CC BY-NC 4.0](LICENSE))
   * **Cover image**
+  * **Age rating & content policy:** Mandatory `age_rating` (`0`, `6`, or `12` — strictly **12+ / PG-13 maximum**) and accurate `content_warnings`. Adventures that are unrated, rated `16` / `18`, or violate [CONTENT_POLICY.md](CONTENT_POLICY.md) are rejected automatically by `scripts/add_adventure.py` and the PR CI check.
 * **Rights:** Only submit adventures and assets you created yourself or have permission to share under the repository license.
 
 ### Step-by-Step PR Workflow
@@ -163,6 +164,7 @@ Every adventure lives unpacked in its own directory at the repository root:
   adventure.adv             blueprint (JSON)
   assets/                   scene images, portraits, cover art, audio
   README.md                 short summary
+CONTENT_POLICY.md           PG-13 (12+ maximum) repository content policy
 library.json                index the TaleWeaver app reads (generated, do not edit)
 scripts/add_adventure.py    unpacks .adz bundle(s), validates, and rebuilds library.json
 scripts/update-library.sh   Bash helper for updating, committing, pushing, and PRs

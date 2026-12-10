@@ -38,6 +38,23 @@ SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 # Longest asset file name kept as-is; see _short_name().
 MAX_ASSET_NAME = 80
 
+ALLOWED_AGE_RATINGS: tuple[int, ...] = (0, 6, 12)
+MAX_ALLOWED_AGE_RATING = 12
+CONTENT_WARNING_IDS: tuple[str, ...] = (
+    "mild_humor",
+    "suggestive_themes",
+    "fantasy_violence",
+    "mild_horror",
+    "horror",
+    "strong_language",
+    "substance_use",
+    "graphic_violence",
+    "sexual_content",
+)
+PROHIBITED_CONTENT_WARNINGS = frozenset(
+    {"horror", "strong_language", "graphic_violence", "sexual_content"}
+)
+
 
 class AdventureError(Exception):
     """Invalid input; reported without a traceback (exit code 1)."""
@@ -86,6 +103,7 @@ def read_bundle(bundle: Path) -> tuple[dict, dict[str, bytes]]:
     for key in ("origin_id", "title", "version"):
         if not adventure.get(key):
             raise AdventureError(f"{BLUEPRINT} in {bundle} has no adventure.{key}")
+    _validate_content_rating(adventure, f"{BLUEPRINT} in {bundle}")
     return adventure, files
 
 
@@ -152,6 +170,42 @@ def _readme(adventure: dict) -> str:
     return f"# {adventure['title']}\n\n{adventure.get('teaser') or ''}\n"
 
 
+def _validate_content_rating(adventure: dict, source_label: str) -> tuple[int, list[str]]:
+    """Validate ``age_rating`` and ``content_warnings`` for this PG-13 (<= 12+) library."""
+    age_rating = adventure.get("age_rating")
+    if isinstance(age_rating, bool) or not isinstance(age_rating, int) or age_rating not in ALLOWED_AGE_RATINGS:
+        raise AdventureError(
+            f"{source_label} has invalid adventure.age_rating ({age_rating!r}); "
+            "this official repository requires an integer age_rating in {0, 6, 12} "
+            "(12+ / PG-13 maximum; see CONTENT_POLICY.md)"
+        )
+
+    raw_warnings = adventure.get("content_warnings")
+    if raw_warnings is None:
+        return age_rating, []
+    if not isinstance(raw_warnings, list) or not all(isinstance(item, str) for item in raw_warnings):
+        raise AdventureError(f"{source_label}: adventure.content_warnings must be a list of strings")
+
+    seen: set[str] = set()
+    warnings: list[str] = []
+    for item in raw_warnings:
+        tag = item.strip()
+        if tag not in CONTENT_WARNING_IDS:
+            raise AdventureError(
+                f"{source_label}: unknown content warning {item!r}; "
+                f"allowed IDs: {', '.join(CONTENT_WARNING_IDS)}"
+            )
+        if tag in PROHIBITED_CONTENT_WARNINGS:
+            raise AdventureError(
+                f"{source_label}: content warning {tag!r} is not permitted in this "
+                "PG-13 (12+ maximum) repository; see CONTENT_POLICY.md"
+            )
+        if tag not in seen:
+            seen.add(tag)
+            warnings.append(tag)
+    return age_rating, warnings
+
+
 def _metadata_warnings(adventure: dict, files: list[str] | set[str]) -> list[str]:
     """Return soft warnings for missing recommended metadata fields."""
     warnings: list[str] = []
@@ -216,6 +270,7 @@ def _asset_files(source_dir: Path) -> list[str]:
 
 def _index_entry(source_dir: Path) -> dict:
     adventure = _read_adventure(source_dir)
+    age_rating, content_warnings = _validate_content_rating(adventure, f"{source_dir.name}/{BLUEPRINT}")
     files = [BLUEPRINT, *_asset_files(source_dir)]
     paths = [source_dir / name for name in files]
     cover = adventure.get("image_url") or ""
@@ -228,6 +283,8 @@ def _index_entry(source_dir: Path) -> dict:
         "author": adventure.get("creator") or adventure.get("author") or "",
         "language": adventure.get("language") or "",
         "license": adventure.get("license") or "",
+        "age_rating": age_rating,
+        "content_warnings": content_warnings,
         "cover": cover if cover in files else None,
         "size_bytes": sum(os.path.getsize(_fs(path)) for path in paths),
         "files": files,
@@ -262,6 +319,7 @@ def check_index() -> int:
         for key in ("origin_id", "title", "version"):
             if not adventure.get(key):
                 raise AdventureError(f"{source_dir.name}/{BLUEPRINT} has no adventure.{key}")
+        _validate_content_rating(adventure, f"{source_dir.name}/{BLUEPRINT}")
         origin_id = adventure["origin_id"]
         if origin_id in seen_ids:
             raise AdventureError(
@@ -311,6 +369,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         for bundle in args.bundles:
             adventure, files = read_bundle(bundle)
+            age_rating, content_warnings = _validate_content_rating(adventure, str(bundle))
             files, shortened = shorten_asset_names(files)
             target, action = install(adventure, files, args.slug)
             warnings = _metadata_warnings(adventure, set(files))
@@ -319,6 +378,8 @@ def main(argv: list[str] | None = None) -> int:
                     "slug": target.name,
                     "title": adventure["title"],
                     "version": adventure["version"],
+                    "age_rating": age_rating,
+                    "content_warnings": content_warnings,
                     "action": action,
                     "warnings": warnings,
                 }

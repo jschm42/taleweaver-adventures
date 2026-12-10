@@ -12,6 +12,10 @@
     "license": "CC BY-NC 4.0",
     "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
     "language": "English",
+    "age_rating": 12,
+    "content_warnings": [
+      "substance_use"
+    ],
     "original_prompt": "Detective Jack Steele goes undercover at the Greasy Spoon diner, a front for the mob. His informant, Toothpick Charlie, is missing. Steele must navigate the diner's suspicious staff, learn their slang, find keys, crack a safe, and unlock the walk-in freezer before Charlie freezes to death. Along the way, he uncovers evidence of mob corruption.",
     "image_url": "assets/sledge-and-order-argon-co-tmbfozio_cover_7f6c5fee.jpg",
     "rule_enforcement_mode": "story",
