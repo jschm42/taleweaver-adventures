@@ -420,17 +420,16 @@
       "slug": "suburban-sabotage",
       "title": "Suburban Sabotage",
       "teaser": "Two hours until Grandma's inspection! Fix the sink, glue the Ming dish, and uncover a wild family plot.",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "author": "Jean Schmitz",
       "language": "English",
       "license": "CC BY-NC 4.0",
       "age_rating": 12,
       "content_warnings": [
-        "mild_humor",
-        "suggestive_themes"
+        "mild_humor"
       ],
       "cover": "assets/cover_cd340651f8304478bd420e4d273355d1.png",
-      "size_bytes": 25017709,
+      "size_bytes": 25017707,
       "files": [
         "adventure.adv",
         "assets/0420a702_scene.jpg",
