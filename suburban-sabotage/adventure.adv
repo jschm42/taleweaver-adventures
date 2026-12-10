@@ -1,12 +1,12 @@
 {
   "format": "TaleWeaver",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "adventure": {
     "origin_id": "20e23627-93ab-46a3-b93d-7fde43a15f62",
     "title": "Suburban Sabotage",
     "teaser": "Two hours until Grandma's inspection! Fix the sink, glue the Ming dish, and uncover a wild family plot.",
     "cover_appearance": "chaotic suburban kitchen, flooded sink, broken Ming vase, cartoon 90s adventure style, vibrant",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "creator": "Jean Schmitz",
     "copyright": "Copyright (c) 2026 by Jean Schmitz",
     "license": "CC BY-NC 4.0",
@@ -290,7 +290,7 @@
     "min_awards": null,
     "max_awards": null,
     "plot": "It is 03:30 PM on a chaotic Saturday afternoon at the Miller home. At 06:00 PM sharp, Dad's wealthy, tyrannical mother Grandma Evelyn arrives for dinner inspection. If the house is not spotless and the casserole is not baking inside Grandma's sacred Ming porcelain dish, she will evict the Millers and ship Grandpa Joe off to the Shady Pines nursing home. Ten-year-old Jack must lure Mom out of her office, recover Dad's golden wrench from a piranha tank, ward off annoying neighbor Kevin with Dad's 'Sports Magazines', glue the shattered Ming dish, bake the casserole, and uncover the hilarious truth behind Grandpa Joe's kitchen sabotage to blackmail Grandma with her own prenup contract and poolboy photos!",
-    "rules": "Every turn advances the clock by 3 minutes. At 04:00 (30m elapsed), neighbor Kevin shows up and randomly wastes 3 extra minutes when changing rooms until Jack gives him the Sports Magazines. Jack must complete all four victory conditions before 06:00 (120m elapsed): fix the sink, get rid of Kevin, bake the spiced casserole in the glued Ming dish, and set the Poolboy Blackmail Dossier trap.",
+    "rules": "Every turn advances the clock by 3 minutes. At 04:00 (30m elapsed), neighbor Kevin shows up and randomly wastes 3 extra minutes when changing rooms until Jack gives him the Sports Magazines. Jack must complete all four victory conditions before 06:00 (120m elapsed): fix the sink, get rid of Kevin, bake the spiced casserole in the glued Ming dish, and set the Poolboy Blackmail Dossier trap. Keep all jokes and double entendres strictly PG-13 / 90s sitcom style (filtered through an innocent ten-year-old's perspective); never generate explicit sexual content, nudity, or profanity.",
     "intro_text": "It is 03:30 PM on Saturday afternoon, and the Miller family kitchen looks like a disaster zone. Dirty dishes tower over the counter, murky water drips steadily from the clogged sink pipe onto the linoleum floor, and the wall clock ticks away mercilessly. In exactly two hours  - at 06:00 PM sharp - Grandma Evelyn arrives with her white inspection gloves and an eviction notice.\n\nRight here in the kitchen, your father is wedged halfway under the sink pipe, sweating through his polo shirt and muttering in total panic because he cannot find his prized golden wrench. The door to Mom's office next to the ##FRIDGE is locked tight from the inside as Mom sobs into her phone, leaving ten-year-old you as the sole crisis manager left standing.",
     "completed_condition": "When Grandma arrives at 06:00 PM (or earlier via the kitchen wall clock), the kitchen sink is repaired, Kevin is gone, the spiced casserole is baking in the glued Ming dish, and the Blackmail Dossier is ready for her.",
     "gameover_condition": "The clock reaches 06:00 PM before all preparations and the blackmail trap are complete, or Jack loses the game.",
@@ -321,33 +321,128 @@
     "cover_source_adventure_name": null,
     "cover_similarity_percent": 50,
     "allow_reuse_source_assets": true,
+    "character_presets": [
+      {
+        "id": "HERO",
+        "name": "Jack Miller",
+        "role": "Ten-year-old youngest son and reluctant family crisis manager",
+        "teaser": "",
+        "description": "A clever, resourceful ten-year-old boy in red sneakers and a striped t-shirt, suddenly tasked with saving the entire Miller household from total catastrophe before dinner.",
+        "goal": "Fix the sink, glue the Ming dish and bake the casserole, get rid of Kevin, and uncover Grandpa's secret plan before Grandma arrives at 18:00.",
+        "character": "Bright, innocent, literal-minded about adult 'gymnastics', and remarkably cool under domestic pressure.",
+        "appearance": "ten-year-old boy, messy brown hair, striped shirt, blue jeans, red sneakers, determined grin",
+        "voice": "",
+        "profile_image": "assets/298aed91_protagonist.jpg",
+        "tags": [],
+        "strength": 8,
+        "dexterity": 14,
+        "intelligence": 14,
+        "wisdom": 12,
+        "charisma": 13,
+        "armor_class": 10,
+        "hp": 30,
+        "stamina": 80,
+        "mana": 50,
+        "talents": [
+          {
+            "id": "KID_LOGIC",
+            "name": "Kid Logic",
+            "description": "Jack uses his innocent ten-year-old perspective to notice obvious clues adults overlook.",
+            "target_type": "ANY",
+            "cost_type": "mana",
+            "cost": 5,
+            "max_uses": 10,
+            "gm_hint": "Give a witty 90s LucasArts style observation about the target from an innocent ten-year-old's perspective, nudging Jack toward the next puzzle step.",
+            "on_use_script": "",
+            "on_use_text": "You squint and apply pure ten-year-old detective logic!",
+            "is_locked": false,
+            "unlock_required_item_id": null,
+            "unlock_required_scene_id": null,
+            "unlock_required_defeated_npc_id": null,
+            "unlock_guard_expression": null,
+            "unlock_text": null
+          }
+        ],
+        "special_actions": [],
+        "exp": 0,
+        "starting_inventory": [],
+        "starting_equipment": {},
+        "on_hp_change_script": "",
+        "on_hp_change_text": "",
+        "on_status_change_script": "",
+        "on_status_change_text": ""
+      }
+    ],
+    "character_selection": {
+      "hero_sources": "adventure",
+      "mode": "fixed",
+      "default_hero_id": "HERO",
+      "known_tags": [],
+      "allow_library": false,
+      "allow_portrait_redraw": false,
+      "stat_rules": null,
+      "library_kit": {
+        "inventory": [],
+        "equipment": {}
+      },
+      "roster_version": 2
+    },
     "start_scene_id": "KITCHEN"
   },
   "protagonist": {
     "name": "Jack Miller",
     "role": "Ten-year-old youngest son and reluctant family crisis manager",
+    "teaser": "",
     "description": "A clever, resourceful ten-year-old boy in red sneakers and a striped t-shirt, suddenly tasked with saving the entire Miller household from total catastrophe before dinner.",
     "goal": "Fix the sink, glue the Ming dish and bake the casserole, get rid of Kevin, and uncover Grandpa's secret plan before Grandma arrives at 18:00.",
     "character": "Bright, innocent, literal-minded about adult 'gymnastics', and remarkably cool under domestic pressure.",
     "appearance": "ten-year-old boy, messy brown hair, striped shirt, blue jeans, red sneakers, determined grin",
-    "voice": null,
+    "voice": "",
     "profile_image": "assets/298aed91_protagonist.jpg",
-    "hp": 30,
-    "max_hp": 30,
-    "stamina": 80,
-    "max_stamina": 80,
-    "mana": 50,
-    "max_mana": 50,
-    "exp": 0,
+    "tags": [],
     "strength": 8,
     "dexterity": 14,
     "intelligence": 14,
     "wisdom": 12,
     "charisma": 13,
     "armor_class": 10,
+    "hp": 30,
+    "stamina": 80,
+    "mana": 50,
+    "talents": [
+      {
+        "id": "KID_LOGIC",
+        "name": "Kid Logic",
+        "description": "Jack uses his innocent ten-year-old perspective to notice obvious clues adults overlook.",
+        "target_type": "ANY",
+        "cost_type": "mana",
+        "cost": 5,
+        "max_uses": 10,
+        "gm_hint": "Give a witty 90s LucasArts style observation about the target from an innocent ten-year-old's perspective, nudging Jack toward the next puzzle step.",
+        "on_use_script": "",
+        "on_use_text": "You squint and apply pure ten-year-old detective logic!",
+        "is_locked": false,
+        "unlock_required_item_id": null,
+        "unlock_required_scene_id": null,
+        "unlock_required_defeated_npc_id": null,
+        "unlock_guard_expression": null,
+        "unlock_text": null
+      }
+    ],
+    "special_actions": [],
+    "exp": 0,
+    "starting_inventory": [],
+    "starting_equipment": {},
+    "on_hp_change_script": "",
+    "on_hp_change_text": "",
+    "on_status_change_script": "",
+    "on_status_change_text": "",
+    "inventory": [],
+    "equipment": {},
+    "max_hp": 30,
+    "max_stamina": 80,
+    "max_mana": 50,
     "stats": {
-      "special_actions": [],
-      "unlocked_actions": [],
       "talents": [
         {
           "id": "KID_LOGIC",
@@ -368,18 +463,13 @@
           "unlock_text": null
         }
       ],
-      "unlocked_talents": [
-        "KID_LOGIC"
-      ],
-      "talent_uses": {},
-      "on_hp_change_script": null,
-      "on_hp_change_text": null,
-      "on_status_change_script": null,
-      "on_status_change_text": null
-    },
-    "status_effects": [],
-    "starting_inventory": [],
-    "starting_equipment": {}
+      "special_actions": [],
+      "tags": [],
+      "on_hp_change_script": "",
+      "on_hp_change_text": "",
+      "on_status_change_script": "",
+      "on_status_change_text": ""
+    }
   },
   "start_scene_id": "KITCHEN",
   "sections": [
@@ -594,7 +684,7 @@
   ],
   "exits": [
     {
-      "id": "01a2121a-cf14-7b68-80f7-6b0af5728e51",
+      "id": "01a21687-58b5-7637-aae6-cad9c1e4fdfd",
       "from_scene_id": "HALLWAY",
       "to_scene_id": "MOMS_OFFICE",
       "label": "the door to Mom's office",
@@ -621,7 +711,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a2121a-cf15-7a70-a3a9-ea553dd08b3c",
+      "id": "01a21687-58b6-75d0-89e1-11cf91fc99cb",
       "from_scene_id": "HALLWAY",
       "to_scene_id": "TINAS_ROOM",
       "label": "Wooden door",
@@ -648,7 +738,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a2121a-cf16-7d87-9696-17842e677459",
+      "id": "01a21687-58b7-75ef-aa65-b1562e7e63a8",
       "from_scene_id": "KITCHEN",
       "to_scene_id": "LIVING_ROOM",
       "label": "the hallway arch",
@@ -675,7 +765,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a2121a-cf17-7cc6-b25e-f2e605834f14",
+      "id": "01a21687-58b8-7a57-ae9c-2c54e61b37cf",
       "from_scene_id": "KITCHEN",
       "to_scene_id": "BACKYARD",
       "label": "the patio sliding door",
@@ -702,7 +792,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a2121a-cf18-77af-81bc-5230843a6e5e",
+      "id": "01a21687-58b9-7d15-b6a7-c6eb91e12ff2",
       "from_scene_id": "KITCHEN",
       "to_scene_id": "HALLWAY",
       "label": "the narrow side corridor past the pantry",
@@ -729,7 +819,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a2121a-cf19-7bb0-9b5c-53ba9f32551c",
+      "id": "01a21687-58ba-737d-9197-8f559e9c2a4a",
       "from_scene_id": "LIVING_ROOM",
       "to_scene_id": "GRANDPAS_ROOM",
       "label": "the ground-floor guest room door",
@@ -756,7 +846,7 @@
       "is_bidirectional": true
     },
     {
-      "id": "01a2121a-cf1a-7deb-97c7-ab1a551c7b51",
+      "id": "01a21687-58bb-79ea-b846-2393d3706c1c",
       "from_scene_id": "LIVING_ROOM",
       "to_scene_id": "SECRET_MANCAVE",
       "label": "the hidden steel door behind the bookshelf",
@@ -949,7 +1039,7 @@
           "id": "MANCAVE_KEY",
           "name": "Heavy Steel Door Key",
           "description": "A heavy, jagged steel key with a skull keychain that unlocks the hidden door behind the living room bookshelf.",
-          "image_url": "/data/adventures/library/01a2121a-ccb9-7ed9-b77c-1cc651734f5d/088068ca_mancave-key.webp",
+          "image_url": "/data/adventures/library/01a21687-584d-79d6-abe8-b440c8c4f00d/088068ca_mancave-key.webp",
           "item_type": "KEY",
           "text_log_content": "A heavy, jagged steel key with a skull keychain that unlocks the hidden door behind the living room bookshelf.",
           "stat_modifier_strength": 0,
