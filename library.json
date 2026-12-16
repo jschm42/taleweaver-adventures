@@ -429,7 +429,7 @@
         "mild_humor"
       ],
       "cover": "assets/cover_cd340651f8304478bd420e4d273355d1.png",
-      "size_bytes": 25017707,
+      "size_bytes": 25017712,
       "files": [
         "adventure.adv",
         "assets/0420a702_scene.jpg",
@@ -509,16 +509,18 @@
       "slug": "test-lab",
       "title": "Test-Lab",
       "teaser": "A dedicated testing facility built to explore and benchmark TaleWeaver's engine capabilities—from reactive storytelling and tactical combat to complex world puzzles and in-game image generation.",
-      "version": "1.5.1",
+      "version": "1.5.2",
       "author": "Jean Schmitz",
-      "language": "English",
+      "language": "",
       "license": "CC BY-NC 4.0",
-      "age_rating": 6,
+      "age_rating": 12,
       "content_warnings": [
-        "fantasy_violence"
+        "mild_humor",
+        "fantasy_violence",
+        "mild_horror"
       ],
       "cover": "assets/f751ce8c_cover.webp",
-      "size_bytes": 79425328,
+      "size_bytes": 79427377,
       "files": [
         "adventure.adv",
         "assets/017bff70_scene.webp",
