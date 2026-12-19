@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Unpack a TaleWeaver ``.adz`` into this repository and rebuild ``library.json``.
+"""Unpack one or more TaleWeaver ``.adz`` bundles into this repository and rebuild ``library.json``.
 
-    python scripts/add_adventure.py path/to/adventure.adz [--slug NAME]
+    python scripts/add_adventure.py path/to/adventure.adz [more.adz ...] [--slug NAME]
     python scripts/add_adventure.py --rebuild
+    python scripts/add_adventure.py --check
 
-The adventure lands in ``<slug>/`` (``adventure.adv`` + ``assets/``). A directory that
+Each adventure lands in ``<slug>/`` (``adventure.adv`` + ``assets/``). A directory that
 already holds the same ``origin_id`` is replaced, so a retitled adventure keeps its slug.
 ``library.json`` is then regenerated from every ``<slug>/adventure.adv``; the TaleWeaver
 app reads it and fetches the listed files straight from this repository.
 
-Nothing is committed or pushed - review the diff, then commit and push by hand.
+Nothing is committed or pushed - review the diff, then commit and push by hand
+(or use ``scripts/update-library.sh`` / ``scripts/update-library.ps1``).
 Standard library only.
 """
 
@@ -35,6 +37,23 @@ MAX_UNPACKED_BYTES = 500 * 1024 * 1024
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 # Longest asset file name kept as-is; see _short_name().
 MAX_ASSET_NAME = 80
+
+ALLOWED_AGE_RATINGS: tuple[int, ...] = (0, 6, 12)
+MAX_ALLOWED_AGE_RATING = 12
+CONTENT_WARNING_IDS: tuple[str, ...] = (
+    "mild_humor",
+    "suggestive_themes",
+    "fantasy_violence",
+    "mild_horror",
+    "horror",
+    "strong_language",
+    "substance_use",
+    "graphic_violence",
+    "sexual_content",
+)
+PROHIBITED_CONTENT_WARNINGS = frozenset(
+    {"horror", "strong_language", "graphic_violence", "sexual_content"}
+)
 
 
 class AdventureError(Exception):
@@ -84,6 +103,7 @@ def read_bundle(bundle: Path) -> tuple[dict, dict[str, bytes]]:
     for key in ("origin_id", "title", "version"):
         if not adventure.get(key):
             raise AdventureError(f"{BLUEPRINT} in {bundle} has no adventure.{key}")
+    _validate_content_rating(adventure, f"{BLUEPRINT} in {bundle}")
     return adventure, files
 
 
@@ -150,9 +170,63 @@ def _readme(adventure: dict) -> str:
     return f"# {adventure['title']}\n\n{adventure.get('teaser') or ''}\n"
 
 
-def install(adventure: dict, files: dict[str, bytes], slug: str | None) -> Path:
+def _validate_content_rating(adventure: dict, source_label: str) -> tuple[int, list[str]]:
+    """Validate ``age_rating`` and ``content_warnings`` for this PG-13 (<= 12+) library."""
+    age_rating = adventure.get("age_rating")
+    if isinstance(age_rating, bool) or not isinstance(age_rating, int) or age_rating not in ALLOWED_AGE_RATINGS:
+        raise AdventureError(
+            f"{source_label} has invalid adventure.age_rating ({age_rating!r}); "
+            "this official repository requires an integer age_rating in {0, 6, 12} "
+            "(12+ / PG-13 maximum; see CONTENT_POLICY.md)"
+        )
+
+    raw_warnings = adventure.get("content_warnings")
+    if raw_warnings is None:
+        return age_rating, []
+    if not isinstance(raw_warnings, list) or not all(isinstance(item, str) for item in raw_warnings):
+        raise AdventureError(f"{source_label}: adventure.content_warnings must be a list of strings")
+
+    seen: set[str] = set()
+    warnings: list[str] = []
+    for item in raw_warnings:
+        tag = item.strip()
+        if tag not in CONTENT_WARNING_IDS:
+            raise AdventureError(
+                f"{source_label}: unknown content warning {item!r}; "
+                f"allowed IDs: {', '.join(CONTENT_WARNING_IDS)}"
+            )
+        if tag in PROHIBITED_CONTENT_WARNINGS:
+            raise AdventureError(
+                f"{source_label}: content warning {tag!r} is not permitted in this "
+                "PG-13 (12+ maximum) repository; see CONTENT_POLICY.md"
+            )
+        if tag not in seen:
+            seen.add(tag)
+            warnings.append(tag)
+    return age_rating, warnings
+
+
+def _metadata_warnings(adventure: dict, files: list[str] | set[str]) -> list[str]:
+    """Return soft warnings for missing recommended metadata fields."""
+    warnings: list[str] = []
+    if not adventure.get("teaser"):
+        warnings.append("missing teaser")
+    if not (adventure.get("creator") or adventure.get("author")):
+        warnings.append("missing author/creator")
+    if not adventure.get("language"):
+        warnings.append("missing language")
+    if not adventure.get("license"):
+        warnings.append("missing license")
+    cover = adventure.get("image_url") or ""
+    if not cover or cover not in files:
+        warnings.append("missing or broken cover image")
+    return warnings
+
+
+def install(adventure: dict, files: dict[str, bytes], slug: str | None) -> tuple[Path, str]:
     """Replace the adventure's source directory with the bundle contents."""
     existing = _existing_dir(adventure["origin_id"])
+    action = "updated" if existing else "added"
     slug = slug or (existing.name if existing else slugify(adventure["title"]))
     if not SLUG_RE.fullmatch(slug):
         raise AdventureError(f"invalid slug {slug!r}; pass --slug with lowercase-kebab-case")
@@ -180,7 +254,7 @@ def install(adventure: dict, files: dict[str, bytes], slug: str | None) -> Path:
 
     shutil.rmtree(_fs(target), ignore_errors=True)
     os.replace(_fs(staging), _fs(target))
-    return target
+    return target, action
 
 
 def _asset_files(source_dir: Path) -> list[str]:
@@ -196,6 +270,7 @@ def _asset_files(source_dir: Path) -> list[str]:
 
 def _index_entry(source_dir: Path) -> dict:
     adventure = _read_adventure(source_dir)
+    age_rating, content_warnings = _validate_content_rating(adventure, f"{source_dir.name}/{BLUEPRINT}")
     files = [BLUEPRINT, *_asset_files(source_dir)]
     paths = [source_dir / name for name in files]
     cover = adventure.get("image_url") or ""
@@ -208,6 +283,8 @@ def _index_entry(source_dir: Path) -> dict:
         "author": adventure.get("creator") or adventure.get("author") or "",
         "language": adventure.get("language") or "",
         "license": adventure.get("license") or "",
+        "age_rating": age_rating,
+        "content_warnings": content_warnings,
         "cover": cover if cover in files else None,
         "size_bytes": sum(os.path.getsize(_fs(path)) for path in paths),
         "files": files,
@@ -229,24 +306,93 @@ def write_index() -> int:
     return len(index["adventures"])
 
 
+def check_index() -> int:
+    """Validate all adventure directories and verify ``library.json`` is up to date."""
+    seen_ids: dict[str, str] = {}
+    for source_dir in _source_dirs():
+        if not SLUG_RE.fullmatch(source_dir.name):
+            raise AdventureError(f"invalid directory slug {source_dir.name!r}; expected lowercase-kebab-case")
+        try:
+            adventure = _read_adventure(source_dir)
+        except (OSError, UnicodeDecodeError, ValueError, AttributeError) as exc:
+            raise AdventureError(f"{source_dir.name}/{BLUEPRINT} is not valid JSON: {exc}") from exc
+        for key in ("origin_id", "title", "version"):
+            if not adventure.get(key):
+                raise AdventureError(f"{source_dir.name}/{BLUEPRINT} has no adventure.{key}")
+        _validate_content_rating(adventure, f"{source_dir.name}/{BLUEPRINT}")
+        origin_id = adventure["origin_id"]
+        if origin_id in seen_ids:
+            raise AdventureError(
+                f"duplicate adventure.origin_id {origin_id!r} in {seen_ids[origin_id]}/ and {source_dir.name}/"
+            )
+        seen_ids[origin_id] = source_dir.name
+        files = {BLUEPRINT, *_asset_files(source_dir)}
+        for warning in _metadata_warnings(adventure, files):
+            print(f"warning: {source_dir.name}: {warning}")
+
+    expected = json.dumps(build_index(), indent=2, ensure_ascii=False) + "\n"
+    if not INDEX_PATH.is_file():
+        raise AdventureError("library.json does not exist; run: python scripts/add_adventure.py --rebuild")
+    with open(_fs(INDEX_PATH), "r", encoding="utf-8", newline="") as handle:
+        current = handle.read()
+    if current != expected:
+        raise AdventureError("library.json is out of date; run: python scripts/add_adventure.py --rebuild")
+    return len(seen_ids)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("bundle", nargs="?", type=Path, help=".adz file to add or update")
+    parser.add_argument("bundles", nargs="*", type=Path, help=".adz file(s) to add or update")
     parser.add_argument("--slug", help="directory name for a new adventure (default: from the title)")
     parser.add_argument("--rebuild", action="store_true", help="only regenerate library.json")
+    parser.add_argument("--check", action="store_true", help="verify adventures and check that library.json is up to date")
+    parser.add_argument("--report-json", type=Path, help="write a JSON summary of processed adventures to PATH")
     args = parser.parse_args(argv)
-    if not args.bundle and not args.rebuild:
-        parser.error("give a .adz file or --rebuild")
 
+    if args.check:
+        if args.bundles or args.rebuild or args.slug:
+            parser.error("--check cannot be combined with .adz files, --rebuild, or --slug")
+        try:
+            count = check_index()
+        except AdventureError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        print(f"OK: library.json is up to date ({count} adventures)")
+        return 0
+
+    if not args.bundles and not args.rebuild:
+        parser.error("give one or more .adz files, --rebuild, or --check")
+    if args.slug and len(args.bundles) != 1:
+        parser.error("--slug can only be used with a single .adz file")
+
+    records: list[dict] = []
     try:
-        if args.bundle:
-            adventure, files = read_bundle(args.bundle)
+        for bundle in args.bundles:
+            adventure, files = read_bundle(bundle)
+            age_rating, content_warnings = _validate_content_rating(adventure, str(bundle))
             files, shortened = shorten_asset_names(files)
-            target = install(adventure, files, args.slug)
-            print(f"unpacked {len(files)} files -> {target.name}/ ({adventure['title']} v{adventure['version']})")
+            target, action = install(adventure, files, args.slug)
+            warnings = _metadata_warnings(adventure, set(files))
+            records.append(
+                {
+                    "slug": target.name,
+                    "title": adventure["title"],
+                    "version": adventure["version"],
+                    "age_rating": age_rating,
+                    "content_warnings": content_warnings,
+                    "action": action,
+                    "warnings": warnings,
+                }
+            )
+            print(f"unpacked {len(files)} files -> {target.name}/ ({adventure['title']} v{adventure['version']}, {action})")
             if shortened:
                 print(f"shortened {shortened} overlong asset name(s) and updated {BLUEPRINT}")
+            for warning in warnings:
+                print(f"warning: {target.name}: {warning}")
         count = write_index()
+        if args.report_json:
+            report = json.dumps({"adventures": records, "total": count}, indent=2, ensure_ascii=False) + "\n"
+            args.report_json.write_text(report, encoding="utf-8", newline="\n")
     except AdventureError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

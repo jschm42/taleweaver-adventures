@@ -1,0 +1,56 @@
+name: Validate PR
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ensure no .adz bundles are tracked
+        run: |
+          tracked_adz="$(git ls-files '*.adz')"
+          if [ -n "$tracked_adz" ]; then
+            echo "error: .adz bundles must not be committed:" >&2
+            echo "$tracked_adz" >&2
+            exit 1
+          fi
+
+      - name: Validate adventures and library.json
+        run: python scripts/add_adventure.py --check
+
+      - name: Summarize content ratings
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("library.json").read_text(encoding="utf-8"))
+          print("### Adventure Content Ratings\n")
+          print("| Slug | Title | Age Rating | Content Warnings |")
+          print("|---|---|---|---|")
+          for item in data.get("adventures", []):
+              warnings = ", ".join(item.get("content_warnings") or []) or "none"
+              print(f"| `{item['slug']}` | {item['title']} | {item.get('age_rating')}+ | {warnings} |")
+          PY
+
+      - name: Check Bash helper syntax
+        run: bash -n scripts/update-library.sh

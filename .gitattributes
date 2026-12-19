@@ -5,6 +5,7 @@
 # adventure as the app downloads it from GitHub, and that must not depend on the OS.
 *.adv text eol=lf
 *.json text eol=lf
+*.sh text eol=lf
 
 # Adventure bundles are binary ZIP containers; never diff, merge or eol-convert them.
 *.adz binary -diff -merge
