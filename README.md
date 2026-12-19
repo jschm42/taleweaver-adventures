@@ -74,8 +74,8 @@ The visual immersion in these adventures is made possible by state-of-the-art AI
 
 ## ⚖️ License & AI Content
 
-*   **Repository License:** All files in this repository (adventure blueprints, packaged adventures, concepts, documentation, and assets) are licensed under the [Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](LICENSE). You are free to share and adapt the material for non-commercial purposes, provided that appropriate credit is given. See the [LICENSE](LICENSE) file for the full legal text.
-*   **AI-Generated Content:** Content produced by AI models (text and images) is subject to the terms of the respective providers. Images generated with Black Forest Labs' FLUX models are typically available for use under their specific open or commercial licenses, but the surrounding adventure material in this repository remains under CC BY-NC 4.0.
+- **Repository License:** All original source code, documentation, and human-authored assets in this repository are licensed under the MIT License. See the `LICENSE` file for the full legal text.
+- **AI-Generated Assets:** Some image assets included in this repository were generated using third-party AI models, including Black Forest Labs' FLUX 2/3, OpenAI's GPT Image 2.5 Sunburst (`openai/gpt-image-2.5-sunburst`), and Google's Nano Banana 3 (accessed via API / OpenRouter). Under the respective providers' API terms, these outputs are generally permitted for open-source and commercial use, though purely AI-generated imagery may not be eligible for copyright protection in many jurisdictions. These assets remain subject to each provider's acceptable use policies and terms of service. Embedded provenance metadata or watermarks (such as SynthID or C2PA credentials) should not be intentionally stripped or altered to obscure their origin.
 
 ---
 *Weave your own stories. Explore the infinite.*
