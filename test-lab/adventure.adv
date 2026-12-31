@@ -5548,9 +5548,9 @@
       "is_final_state": false,
       "inventory": [],
       "metadata_json": {
-        "damage_dice": "1d8",
+        "damage_dice": "1d4+1",
         "weapon_cost_type": "stamina",
-        "weapon_cost_value": 20,
+        "weapon_cost_value": 10,
         "weapon_category": "RANGED",
         "weapon_hit_stat": "dexterity",
         "weapon_effects": [
@@ -5608,9 +5608,9 @@
       "is_final_state": false,
       "inventory": [],
       "metadata_json": {
-        "damage_dice": "1d8",
-        "weapon_cost_type": "stamina",
-        "weapon_cost_value": 20,
+        "damage_dice": "1d6+1",
+        "weapon_cost_type": "mana",
+        "weapon_cost_value": 15,
         "weapon_category": "MAGIC",
         "weapon_hit_stat": "intelligence",
         "weapon_effects": [
@@ -5644,9 +5644,9 @@
       "is_final_state": false,
       "inventory": [],
       "metadata_json": {
-        "damage_dice": "1d8",
+        "damage_dice": "1d6",
         "weapon_cost_type": "stamina",
-        "weapon_cost_value": 20,
+        "weapon_cost_value": 10,
         "weapon_category": "MELEE",
         "weapon_hit_stat": "strength",
         "weapon_effects": [
@@ -5735,7 +5735,7 @@
       "is_final_state": false,
       "inventory": [],
       "metadata_json": {
-        "damage_dice": "1d8",
+        "damage_dice": "1d10",
         "weapon_cost_type": "stamina",
         "weapon_cost_value": 20,
         "weapon_category": "MELEE",
@@ -5791,7 +5791,7 @@
       "metadata_json": {
         "damage_dice": "1d8",
         "weapon_cost_type": "stamina",
-        "weapon_cost_value": 20,
+        "weapon_cost_value": 15,
         "weapon_category": "RANGED",
         "weapon_hit_stat": "dexterity",
         "weapon_effects": [
@@ -6838,9 +6838,9 @@
       "stat_modifier_armor_class": 0,
       "inventory": [],
       "metadata_json": {
-        "damage_dice": "1d8",
+        "damage_dice": "1d8+1",
         "weapon_cost_type": "stamina",
-        "weapon_cost_value": 20,
+        "weapon_cost_value": 15,
         "weapon_category": "MELEE",
         "weapon_hit_stat": "strength"
       },
