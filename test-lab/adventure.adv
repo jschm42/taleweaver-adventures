@@ -6,7 +6,7 @@
     "title": "Test-Lab",
     "teaser": "A dedicated testing facility built to explore and benchmark TaleWeaver's engine capabilities\u2014from reactive storytelling and tactical combat to complex world puzzles and in-game image generation.",
     "cover_appearance": "clean stone and brass testing laboratory, workbench with gears, training arena doors, warm lighting",
-    "version": "1.5.3",
+    "version": "1.6.0",
     "creator": "Jean Schmitz",
     "copyright": "Copyright (c) 2026 by Jean Schmitz",
     "license": "CC BY-NC 4.0",
@@ -440,7 +440,7 @@
     "max_awards": null,
     "plot": "The Test-Lab is not a place in a story; it is a bench. The three rooms are instrumentation, and Alex Vale is the hand on the dial. There is no villain, no buried conspiracy, no pending catastrophe. The \"mystery\" the five people in the Conversation Hall keep circling \u2014 whether the workshop door stood open or closed, and how Bram's key could be in his pocket at the same time \u2014 is a deliberate unresolvable squabble used to exercise dialogue. It has no solution, because none was built. Never let it resolve into a revelation, a culprit, or a quest.",
     "rules": "This is a quality-assurance sandbox run under Event Scripts and Strict Adherence. Three connected, revisitable rooms exist and no others: SOCIAL_HALL, WORKSHOP, COMBAT_ARENA. Nothing ends the session on its own \u2014 defeating an opponent, taking an item, opening a door or flipping a switch never triggers an ending. The session concludes only when the tester declares the testing finished. The protagonist, Alex Vale, is defeated only by reaching 0 HP in combat.\n",
-    "intro_text": "Welcome to the Test-Lab!\n\nThis is not a story but a workbench: \nthe lab serves quality assurance and is a playground for the features of the TaleWeaver engine. Each room isolates one area so you can try it, break it and try it again.\n\nThe Conversation Hall is for NPC dialog, the Object Workshop for containers, locks, readable notes and crafting, and the Switch Lab for switches and the effects they trigger. The Combat Arena tests turn-based combat against passive sparring partners, and in the Teleportation Lab Professor Pip Fenwick is waiting to demonstrate scripted teleports.\n\nNothing here ends on its own. Explore in any order, and end the session whenever your tests are done.",
+    "intro_text": "Welcome to the Test-Lab!\n\nThis is not a story but a workbench: \nthe lab serves quality assurance and is a playground for the features of the TaleWeaver engine. Each room isolates one area so you can try it, break it and try it again.\n\nThe Conversation Hall is for NPC dialog, the Object Workshop for containers, locks, readable notes and crafting, and the Switch Lab for switches and the effects they trigger. The Combat Arena tests turn-based combat against passive sparring partners, and in the Teleportation Lab Professor Pip Fenwick is waiting to demonstrate scripted teleports. The Dice Lab rolls visible dice checks and shows how characters react to you.\n\nNothing here ends on its own. Explore in any order, and end the session whenever your tests are done.",
     "completed_condition": "The tester voluntarily finishes after exploring the lab.",
     "gameover_condition": "The protagonist is defeated in combat.",
     "completed_guard_expression": "",
@@ -1550,7 +1550,7 @@
     {
       "id": "MAIN",
       "label": "Test-Lab Core",
-      "description": "The central testing facility housing the core static lab rooms (Entry Hall, Workshop, Switch Lab, Combat Arena, Social Hall, Art Lab, Time Machine Lab, and Teleportation Field).",
+      "description": "The central testing facility housing the core static lab rooms (Entry Hall, Workshop, Switch Lab, Combat Arena, Social Hall, Art Lab, Time Machine Lab, Dice Lab, and Teleportation Field).",
       "map_x": 50.0,
       "map_y": 50.0,
       "order_index": 0,
@@ -1830,7 +1830,7 @@
     {
       "id": "ENTRY_HALL",
       "label": "Entry Hall",
-      "description": "Entry hall of the Test-Lab. A narrow room of stainless-steel panels, hazard-striped floor tape, and a flickering fluorescent tube. Behind a scratched reception desk sits Vera the Reception Bot next to a glowing FAQ Info Console and a 'What's New' noticeboard. Doorways lead to the Conversation Hall, the Object Workshop, the Combat Arena, the Switch Lab, the Dusty Alchemy Lab, the Time Machine Lab, the colorful Art Lab, and\u2014through a shifting archway\u2014the new Dynamics Lab, while a glowing teleporter hums against the wall on its way to the Teleportation Lab.",
+      "description": "Entry hall of the Test-Lab. A narrow room of stainless-steel panels, hazard-striped floor tape, and a flickering fluorescent tube. Behind a scratched reception desk sits Vera the Reception Bot next to a glowing FAQ Info Console and a 'What's New' noticeboard. Doorways lead to the Conversation Hall, the Object Workshop, the Combat Arena, the Switch Lab, the Dusty Alchemy Lab, the Time Machine Lab, the colorful Art Lab, the felt-lined Dice Lab, and\u2014through a shifting archway\u2014the new Dynamics Lab, while a glowing teleporter hums against the wall on its way to the Teleportation Lab.",
       "image_url": "assets/01a18b89-cd56-72bd-a393-2c2e53bb548c_scene_8c51da45.jpg",
       "audio_track_id": "f29e315ec797",
       "decorative_objects": [
@@ -1846,7 +1846,7 @@
       "on_enter_scene_text": "The door seals behind you with a soft hiss. A wall placard reads: TEST SESSION IN PROGRESS \u2014 NO SCHEDULED END. Five corridors, an art studio passage, and one humming teleporter wait for you to choose where the testing starts.",
       "on_leave_scene_script": null,
       "on_leave_scene_text": null,
-      "helpers_script": "def build_entry_faq_tree():\n    hero = tw.player.name or \"the protagonist\"\n    return {\n        \"dialogue_id\": \"entry_faq_console\",\n        \"npc_id\": \"RECEPTION_BOT\",\n        \"initial_node\": \"root\",\n        \"nodes\": {\n            \"root\": {\n                \"npc_text\": \"WELCOME TO THE TEST-LAB AUTOMATED FAQ TERMINAL (v4.4 - 'Please Read This Instead Of Talking To Vera' Edition). Select a topic with your fleshy human finger:\",\n                \"responses\": [\n                    {\"text\": \"What is the 'Test-Lab' and why am I here?\", \"next_node\": \"what_is_test_lab\"},\n                    {\"text\": \"What rooms and experiments are in this facility?\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"How do I win or lose in the Test-Lab?\", \"next_node\": \"win_lose\"},\n                    {\"text\": \"What is the deal with the humming teleporter in the corner?\", \"next_node\": \"faq_teleport\"},\n                    {\"text\": \"Why is Vera the Reception Bot so annoyed?\", \"next_node\": \"faq_vera\", \"once\": True},\n                    {\"text\": \"Log off. I am ready to start testing.\", \"next_node\": None},\n                ],\n            },\n            \"what_is_test_lab\": {\n                \"npc_text\": f\"There is no ancient prophecy, no dark lord, and no missing princess. You are {hero}, a QA test operator hired for one afternoon to poke every mechanic in the TaleWeaver engine--dialogs, containers, locks, crafting, switches, riddles, teleporters, time management, image generation, audio, and turn-based combat--until you are satisfied they work as advertised.\",\n                \"responses\": [\n                    {\"text\": \"What rooms can I visit?\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                    {\"text\": \"Got it. Close terminal.\", \"next_node\": None},\n                ],\n            },\n            \"rooms_overview\": {\n                \"npc_text\": \"Seven doors and one questionable teleporter branch off from this Entry Hall. Which department's liability waiver would you like to read?\",\n                \"responses\": [\n                    {\"text\": \"Art Lab (Image Generation)\", \"next_node\": \"rooms_art_lab\"},\n                    {\"text\": \"Time Machine Lab\", \"next_node\": \"rooms_time_lab\"},\n                    {\"text\": \"Conversation Lab & Object Workshop\", \"next_node\": \"rooms_social_workshop\"},\n                    {\"text\": \"Switch Lab & Dusty Alchemy Lab\", \"next_node\": \"rooms_switch_alchemy\"},\n                    {\"text\": \"Combat Lab\", \"next_node\": \"rooms_combat\"},\n                    {\"text\": \"Teleportation Lab\", \"next_node\": \"faq_teleport\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_art_lab\": {\n                \"npc_text\": \"ART LAB: Our brand new studio for testing in-game image generation scripting (tw.image.generate). Resident artists include Pierre the eccentric street caricaturist with absurd proportions, and Babu the chimpanzee prodigy who creates childlike banana-themed finger paintings. Features a physical toggle switch to swap between Simple Model and HQ Model generation.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_time_lab\": {\n                \"npc_text\": \"TIME MACHINE LAB: Headed by Professor Timothy Chronos. Dedicated to QA testing the in-game clock, turn pacing, pause states, and scheduled timers. Features the Chronos-5000 machine, Barnaby the Rooster (crows at 06:00), Schr\u00f6dinger the Dusk Cat (meows at 18:00), a Paradox Hourglass, and The Tomorrow Chronicle.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_social_workshop\": {\n                \"npc_text\": \"CONVERSATION HALL: Four opinionated regulars sit around an oak table waiting for you to test free-form NPC chat, plus a wall panel that forces them to get angry, get happy, or burst into song. OBJECT WORKSHOP: Lockboxes, keypad codes (hint: read the note on the bench, it is literally 4217), crafting ingredients, and a locked room.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_switch_alchemy\": {\n                \"npc_text\": \"SWITCH LAB (TV & RADIO ROOM): Repair a broken TV remote, tune the vintage radio, make magic popcorn, and flip through LLM-powered TV channels. DUSTY ALCHEMY LAB: A mysterious riddle room with caskets.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_combat\": {\n                \"npc_text\": \"COMBAT ARENA: Home to Training Guard Harlan and Spark Mage Ilya. They are polite enough to wait until you swing first before beating you up in turn-based combat. Defeating them drops real loot, and no, you do not have to feel bad about it--they signed the form.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"win_lose\": {\n                \"npc_text\": \"LOSING: Let your HP hit zero in the Combat Arena or choke on Grimsby's riddle gas. WINNING: Nothing ends automatically. Explore in any order, break what you can, and tell the system whenever your QA session is complete.\",\n                \"responses\": [\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                    {\"text\": \"Fair enough. Close terminal.\", \"next_node\": None},\n                ],\n            },\n            \"faq_teleport\": {\n                \"npc_text\": \"Step onto the glowing teleporter pad in this hall to beam into the Teleportation Lab, where Professor Pip Fenwick is attempting to teleport Unit Seven out of the Conversation Hall. Spoiler alert: his targeting coil has a loose screw, so expect rodents and displaced senior citizens before he gets it right.\",\n                \"responses\": [\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                    {\"text\": \"I have to see this. Close terminal.\", \"next_node\": None},\n                ],\n            },\n            \"faq_vera\": {\n                \"npc_text\": \"Vera was built with a Class-9 Quantum Intelligence Core capable of calculating eleven-dimensional astrophysics, and management assigned her to hand out visitor badges and explain keypad code 4217 to QA testers. Frankly, it is a miracle she has not vented the hallway.\",\n                \"responses\": [\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                    {\"text\": \"I will leave her in peace. Close terminal.\", \"next_node\": None},\n                ],\n            },\n        },\n    }\n\n\ndef greet_at_reception():\n    hero = tw.player.name or \"the protagonist\"\n    if not tw.vars.get(\"vera_greeted\", False):\n        tw.vars.set(\"vera_greeted\", True)\n        tw.story.direct(\n            f\"Narrate how Vera the Reception Bot--a thoroughly exhausted, sarcastic chrome android slumped behind the reception desk--lets out a loud, static-laced mechanical sigh as {hero} arrives in the Entry Hall, tapping her clipboard with a metallic finger.\"\n        )\n        tw.npcs.say_directed(\n            \"RECEPTION_BOT\",\n            f\"in an extremely annoyed, deadpan sarcastic tone, welcomes {hero} to the Test-Lab, explains that this is a modular QA facility testing engine mechanics (dialogs, locks and crafting, switches, riddles, combat, teleporters, time pacing, dynamic music, and the new Art Lab image generation), points to the FAQ Info Console and the What's New noticeboard on her desk, and warns {hero} not to ask her questions directly\",\n        )\n        return\n\n    tw.story.direct(\n        f\"Briefly mention Vera the Reception Bot barely looking up from her desk as {hero} returns to the Entry Hall.\"\n    )\n    tw.npcs.say_directed(\n        \"RECEPTION_BOT\",\n        f\"makes a short, dryly sarcastic remark about {hero} still being in one piece, reminding them that the FAQ Info Console and What's New bulletin are still right there\",\n    )",
+      "helpers_script": "def build_entry_faq_tree():\n    hero = tw.player.name or \"the protagonist\"\n    return {\n        \"dialogue_id\": \"entry_faq_console\",\n        \"npc_id\": \"RECEPTION_BOT\",\n        \"initial_node\": \"root\",\n        \"nodes\": {\n            \"root\": {\n                \"npc_text\": \"WELCOME TO THE TEST-LAB AUTOMATED FAQ TERMINAL (v4.4 - 'Please Read This Instead Of Talking To Vera' Edition). Select a topic with your fleshy human finger:\",\n                \"responses\": [\n                    {\"text\": \"What is the 'Test-Lab' and why am I here?\", \"next_node\": \"what_is_test_lab\"},\n                    {\"text\": \"What rooms and experiments are in this facility?\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"How do I win or lose in the Test-Lab?\", \"next_node\": \"win_lose\"},\n                    {\"text\": \"What is the deal with the humming teleporter in the corner?\", \"next_node\": \"faq_teleport\"},\n                    {\"text\": \"Why is Vera the Reception Bot so annoyed?\", \"next_node\": \"faq_vera\", \"once\": True},\n                    {\"text\": \"Log off. I am ready to start testing.\", \"next_node\": None},\n                ],\n            },\n            \"what_is_test_lab\": {\n                \"npc_text\": f\"There is no ancient prophecy, no dark lord, and no missing princess. You are {hero}, a QA test operator hired for one afternoon to poke every mechanic in the TaleWeaver engine--dialogs, containers, locks, crafting, switches, riddles, teleporters, time management, image generation, audio, and turn-based combat--until you are satisfied they work as advertised.\",\n                \"responses\": [\n                    {\"text\": \"What rooms can I visit?\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                    {\"text\": \"Got it. Close terminal.\", \"next_node\": None},\n                ],\n            },\n            \"rooms_overview\": {\n                \"npc_text\": \"A row of doors and one questionable teleporter branch off from this Entry Hall. Which department's liability waiver would you like to read?\",\n                \"responses\": [\n                    {\"text\": \"Art Lab (Image Generation)\", \"next_node\": \"rooms_art_lab\"},\n                    {\"text\": \"Time Machine Lab\", \"next_node\": \"rooms_time_lab\"},\n                    {\"text\": \"Conversation Lab & Object Workshop\", \"next_node\": \"rooms_social_workshop\"},\n                    {\"text\": \"Switch Lab & Dusty Alchemy Lab\", \"next_node\": \"rooms_switch_alchemy\"},\n                    {\"text\": \"Combat Lab\", \"next_node\": \"rooms_combat\"},\n                    {\"text\": \"Teleportation Lab\", \"next_node\": \"faq_teleport\"},\n                    {\"text\": \"Dice Lab\", \"next_node\": \"rooms_dice\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_art_lab\": {\n                \"npc_text\": \"ART LAB: Our brand new studio for testing in-game image generation scripting (tw.image.generate). Resident artists include Pierre the eccentric street caricaturist with absurd proportions, and Babu the chimpanzee prodigy who creates childlike banana-themed finger paintings. Features a physical toggle switch to swap between Simple Model and HQ Model generation.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_time_lab\": {\n                \"npc_text\": \"TIME MACHINE LAB: Headed by Professor Timothy Chronos. Dedicated to QA testing the in-game clock, turn pacing, pause states, and scheduled timers. Features the Chronos-5000 machine, Barnaby the Rooster (crows at 06:00), Schr\u00f6dinger the Dusk Cat (meows at 18:00), a Paradox Hourglass, and The Tomorrow Chronicle.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_social_workshop\": {\n                \"npc_text\": \"CONVERSATION HALL: Four opinionated regulars sit around an oak table waiting for you to test free-form NPC chat, plus a wall panel that forces them to get angry, get happy, or burst into song. OBJECT WORKSHOP: Lockboxes, keypad codes (hint: read the note on the bench, it is literally 4217), crafting ingredients, and a locked room.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_switch_alchemy\": {\n                \"npc_text\": \"SWITCH LAB (TV & RADIO ROOM): Repair a broken TV remote, tune the vintage radio, make magic popcorn, and flip through LLM-powered TV channels. DUSTY ALCHEMY LAB: A mysterious riddle room with caskets.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_combat\": {\n                \"npc_text\": \"COMBAT ARENA: Home to Training Guard Harlan and Spark Mage Ilya. They are polite enough to wait until you swing first before beating you up in turn-based combat. Defeating them drops real loot, and no, you do not have to feel bad about it--they signed the form.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"rooms_dice\": {\n                \"npc_text\": \"DICE LAB: Odette the Croupier rolls visible d20 checks for you, on dialog answers, from a console, and for anything risky you type yourself. Behind the steel shutter, Inspector Brandt demonstrates attitudes and reaction rolls. Read the handbook first. Nobody does, but read it.\",\n                \"responses\": [\n                    {\"text\": \"Check the other rooms.\", \"next_node\": \"rooms_overview\"},\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                ],\n            },\n            \"win_lose\": {\n                \"npc_text\": \"LOSING: Let your HP hit zero in the Combat Arena or choke on Grimsby's riddle gas. WINNING: Nothing ends automatically. Explore in any order, break what you can, and tell the system whenever your QA session is complete.\",\n                \"responses\": [\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                    {\"text\": \"Fair enough. Close terminal.\", \"next_node\": None},\n                ],\n            },\n            \"faq_teleport\": {\n                \"npc_text\": \"Step onto the glowing teleporter pad in this hall to beam into the Teleportation Lab, where Professor Pip Fenwick is attempting to teleport Unit Seven out of the Conversation Hall. Spoiler alert: his targeting coil has a loose screw, so expect rodents and displaced senior citizens before he gets it right.\",\n                \"responses\": [\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                    {\"text\": \"I have to see this. Close terminal.\", \"next_node\": None},\n                ],\n            },\n            \"faq_vera\": {\n                \"npc_text\": \"Vera was built with a Class-9 Quantum Intelligence Core capable of calculating eleven-dimensional astrophysics, and management assigned her to hand out visitor badges and explain keypad code 4217 to QA testers. Frankly, it is a miracle she has not vented the hallway.\",\n                \"responses\": [\n                    {\"text\": \"Back to the main FAQ menu.\", \"next_node\": \"root\"},\n                    {\"text\": \"I will leave her in peace. Close terminal.\", \"next_node\": None},\n                ],\n            },\n        },\n    }\n\n\ndef greet_at_reception():\n    hero = tw.player.name or \"the protagonist\"\n    if not tw.vars.get(\"vera_greeted\", False):\n        tw.vars.set(\"vera_greeted\", True)\n        tw.story.direct(\n            f\"Narrate how Vera the Reception Bot--a thoroughly exhausted, sarcastic chrome android slumped behind the reception desk--lets out a loud, static-laced mechanical sigh as {hero} arrives in the Entry Hall, tapping her clipboard with a metallic finger.\"\n        )\n        tw.npcs.say_directed(\n            \"RECEPTION_BOT\",\n            f\"in an extremely annoyed, deadpan sarcastic tone, welcomes {hero} to the Test-Lab, explains that this is a modular QA facility testing engine mechanics (dialogs, locks and crafting, switches, riddles, combat, teleporters, time pacing, dynamic music, and the new Art Lab image generation), points to the FAQ Info Console and the What's New noticeboard on her desk, and warns {hero} not to ask her questions directly\",\n        )\n        return\n\n    tw.story.direct(\n        f\"Briefly mention Vera the Reception Bot barely looking up from her desk as {hero} returns to the Entry Hall.\"\n    )\n    tw.npcs.say_directed(\n        \"RECEPTION_BOT\",\n        f\"makes a short, dryly sarcastic remark about {hero} still being in one piece, reminding them that the FAQ Info Console and What's New bulletin are still right there\",\n    )",
       "dynamic_zone": null,
       "is_respawn_point": false,
       "section_id": "MAIN",
@@ -2447,6 +2447,72 @@
       "on_leave_scene_script": null,
       "on_leave_scene_text": null,
       "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "MAIN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "DICE_LAB",
+      "label": "Dice Lab",
+      "description": "A windowless gaming room lined with green felt, half casino and half measuring laboratory. Odette the Croupier presides over a crescent-shaped dice table under a brass lamp, with a large printed chart of odds behind her. A Dice Console with a steel tumbler stands to the left, a squat combination safe to the right. In the back wall a heavy steel shutter closes off the Reaction Booth. A padded door leads back to the Entry Hall.",
+      "image_url": "assets/7cdf1fa0_scene.webp",
+      "audio_track_id": null,
+      "decorative_objects": [
+        "brass table lamp",
+        "printed odds chart",
+        "trays of colored dice",
+        "green felt walls",
+        "velvet rope",
+        "row of empty bar stools"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": "Dice rattle somewhere behind the felt. A sign over the table reads: THE HOUSE DOES NOT CHEAT. THE HOUSE MEASURES.",
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": "ODETTE_BLUFF = {\n    \"dialogue_id\": \"odette_bluff\",\n    \"npc_id\": \"DICE_CROUPIER\",\n    \"initial_node\": \"claim\",\n    \"nodes\": {\n        \"claim\": {\n            \"npc_text\": \"This is the tree test. I say I have a pair of sixes under this cup. Convince me that you know better.\",\n            \"responses\": [\n                {\n                    \"text\": \"You blinked. There is nothing under it.\",\n                    \"next_node\": \"caught\",\n                    \"partial_node\": \"half_caught\",\n                    \"fail_node\": \"laughed_off\",\n                    \"check\": {\"stat\": \"wisdom\", \"difficulty\": \"medium\", \"reason\": \"Read Odette's face\"},\n                    \"script\": \"note_dice_grade(dialog_choice['check']['grade'])\",\n                    \"fail_script\": \"note_dice_grade(dialog_choice['check']['grade'])\",\n                },\n                {\n                    \"text\": \"Two sixes come up once in thirty-six throws. Twice today already.\",\n                    \"next_node\": \"caught\",\n                    \"fail_node\": \"laughed_off\",\n                    \"check\": {\"stat\": \"intelligence\", \"difficulty\": \"easy\", \"reason\": \"Do the arithmetic aloud\"},\n                    \"script\": \"note_dice_grade(dialog_choice['check']['grade'])\",\n                    \"fail_script\": \"note_dice_grade(dialog_choice['check']['grade'])\",\n                },\n                {\"text\": \"I believe you. Keep your cup.\", \"next_node\": None},\n            ],\n        },\n        \"caught\": {\n            \"npc_text\": \"Empty. Well spotted. You just reached the success node.\",\n            \"responses\": [\n                {\"text\": \"Again, please.\", \"next_node\": \"claim\"},\n                {\"text\": \"That will do.\", \"next_node\": None},\n            ],\n        },\n        \"half_caught\": {\n            \"npc_text\": \"One six. So you are half right, and this is the node for a narrow success. It costs you a step of my goodwill.\",\n            \"responses\": [\n                {\"text\": \"Again, please.\", \"next_node\": \"claim\"},\n                {\"text\": \"That will do.\", \"next_node\": None},\n            ],\n        },\n        \"laughed_off\": {\n            \"npc_text\": \"No. That was the failure node. The answer you just tried is locked now, until something about you changes.\",\n            \"responses\": [\n                {\"text\": \"Let me see the cup again.\", \"next_node\": \"claim\"},\n                {\"text\": \"That will do.\", \"next_node\": None},\n            ],\n        },\n    },\n}\n\n\ndef show_dice_table():\n    tw.dialog.choose(\n        \"Odette spreads her fingers on the green felt. \\\"Four levels, four stakes. The number next to an answer is your chance. What will it be?\\\"\",\n        [\n            {\"label\": \"You look like someone who enjoys her work.\", \"check\": {\"stat\": \"charisma\", \"difficulty\": \"easy\", \"reason\": \"Pay Odette a compliment\"}},\n            {\"label\": \"The house can spare me one free throw.\", \"check\": {\"stat\": \"charisma\", \"difficulty\": \"medium\", \"reason\": \"Talk Odette into a free throw\"}},\n            {\n                \"label\": \"The odds on your chart are printed wrong.\",\n                \"check\": {\n                    \"stat\": \"intelligence\",\n                    \"difficulty\": \"hard\",\n                    \"reason\": \"Find the mistake in the chart\",\n                    \"bonuses\": [{\"label\": \"Dice Lab Handbook\", \"value\": 2, \"if\": \"tw.player.has_item('DICE_HANDBOOK')\"}],\n                },\n            },\n            {\n                \"label\": \"[Palm a die from her tray]\",\n                \"check\": {\"stat\": \"dexterity\", \"difficulty\": \"very_hard\", \"reason\": \"Palm a die unseen\", \"retry\": True},\n            },\n            \"Show me the dialogue tree with the cup.\",\n            {\"label\": \"No dice today. Just open the shutter and tell me the safe code.\", \"visible_if\": \"not tw.flags.get('DICE_SAFE_WAY')\"},\n            \"Nothing for now.\",\n        ],\n        on_choice=\"on_dice_table_choice\",\n        speaker=\"Odette the Croupier\",\n    )\n\n\ndef on_dice_table_choice(index):\n    result = dialog_choice.get(\"check\")\n    if result:\n        note_dice_grade(result[\"grade\"])\n        settle_dice_table(index, result)\n    elif index == 4:\n        tw.dialog.tree(ODETTE_BLUFF)\n    elif index == 5:\n        # The way without dice: everything behind a check can be reached here as well.\n        tw.flags.set(\"DICE_SAFE_WAY\", True)\n        open_reaction_booth()\n        tw.npcs.say(\"DICE_CROUPIER\", \"Sensible. The shutter is up, and the safe opens with one, six, two, four.\")\n    else:\n        tw.npcs.say(\"DICE_CROUPIER\", \"The table is open all afternoon.\")\n\n\ndef settle_dice_table(index, result):\n    odette = tw.npcs.get(\"DICE_CROUPIER\")\n    if index == 0 and result[\"success\"]:\n        odette.change_attitude(1, reason=\"a compliment that landed\")\n        odette.say(\"Flattery, level easy. Noted, and enjoyed. My attitude now adds to every check you aim at me.\")\n    elif index == 0:\n        odette.say(\"I have heard that one from the vending machine.\")\n    elif index == 1 and result[\"success\"]:\n        tw.player.heal(5)\n        odette.say(\"One free throw, on the house. It comes with five hit points.\")\n    elif index == 1:\n        odette.say(\"The house spares nothing. That is why it is a house.\")\n    elif index == 2 and result[\"success\"]:\n        odette.say(\"Row three, second column. You are right, and I will have it reprinted.\")\n    elif index == 2:\n        odette.say(\"The chart is correct. The handbook on the side table might have helped.\")\n    elif result[\"success\"]:\n        odette.say(\"I did not see that. Officially.\")\n    else:\n        odette.say(\"Put it back. This answer may be tried again at once, so do be my guest.\")\n\n\ndef show_dice_console():\n    seen = tw.vars.get(\"dice_grades_seen\", [])\n    tw.dialog.choose(\n        \"DICE CONSOLE. Script rolls with tw.checks. Grades recorded so far: \" + (\", \".join(seen) or \"none\"),\n        [\n            \"Show my chances for every attribute\",\n            \"Roll dexterity, easy (16)\",\n            \"Roll dexterity, medium (20)\",\n            \"Roll dexterity, hard (24)\",\n            \"Roll dexterity, very hard (28)\",\n            \"Roll dexterity, medium, with one bonus and two penalties\",\n            \"Reset the recorded grades\",\n            \"Step back\",\n        ],\n        on_choice=\"on_dice_console_choice\",\n    )\n\n\ndef on_dice_console_choice(index):\n    levels = [\"easy\", \"medium\", \"hard\", \"very_hard\"]\n    if index == 0:\n        rows = []\n        for stat in [\"strength\", \"dexterity\", \"intelligence\", \"wisdom\", \"charisma\"]:\n            odds = [str(tw.checks.chance(stat, level)) + \" %\" for level in levels]\n            rows.append(stat.capitalize() + \": \" + \" / \".join(odds))\n        tw.story.system(\"Your chances (easy / medium / hard / very hard)\\n\" + \"\\n\".join(rows))\n    elif index <= 4:\n        report_console_roll(tw.checks.roll(\"dexterity\", levels[index - 1], reason=\"Catch the console's steel die\"))\n    elif index == 5:\n        report_console_roll(\n            tw.checks.roll(\n                \"dexterity\",\n                \"medium\",\n                reason=\"Catch the die from a tilted table\",\n                bonuses=[{\"label\": \"Felt gloves\", \"value\": 2}, {\"label\": \"Tilted table\", \"value\": -2}, {\"label\": \"Bad light\", \"value\": -2}],\n            )\n        )\n    elif index == 6:\n        tw.vars.set(\"dice_grades_seen\", [])\n        tw.story.system(\"Dice Lab protocol: recorded grades cleared.\")\n\n\ndef report_console_roll(result):\n    note_dice_grade(result[\"grade\"])\n    lines = {\n        \"critical\": \"A natural 20. The console plays a fanfare it has clearly been saving up.\",\n        \"success\": \"The console prints a green slip: goal reached.\",\n        \"narrow\": \"The console prints a yellow slip: goal reached, at a price. The script sets the price, and this one waives it.\",\n        \"failure\": \"The console prints a red slip: goal not reached.\",\n        \"fumble\": \"A natural 1. The steel die rolls off the table, and the console asks who is going to pick that up.\",\n    }\n    tw.story.narrate(lines[result[\"grade\"]])\n",
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "MAIN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit",
+      "checks": [
+        {
+          "id": "SPOT_TRICK",
+          "attempt": "Study the dice table for a trick",
+          "stat": "wisdom",
+          "difficulty": "medium",
+          "secret": "The table is not rigged. A small brass plate under its rim reads: 'Certified fair. Inspector O. Brandt.'",
+          "outcomes": {
+            "success": "Under the rim, a finger finds a small engraved brass plate.",
+            "narrow": "The plate under the rim is found, along with a splinter.",
+            "failure": "Felt, wood, brass. Whatever there is to see stays hidden.",
+            "fumble": "A tray of dice goes over, and Odette counts them back in very slowly."
+          },
+          "on_success_script": "note_dice_grade(check['grade'])",
+          "on_failure_script": "note_dice_grade(check['grade'])"
+        }
+      ]
+    },
+    {
+      "id": "REACTION_BOOTH",
+      "label": "Reaction Booth",
+      "description": "A narrow interview room behind the Dice Lab's steel shutter. Inspector Brandt sits at a plain steel table with a stack of certification forms and a rubber stamp. Beside him, a Reaction Console shows a dial that runs from hostile to devoted. A one-way mirror fills one wall, and the raised shutter leads back to the Dice Lab.",
+      "image_url": "assets/636a6a0b_scene.webp",
+      "audio_track_id": null,
+      "decorative_objects": [
+        "one-way mirror",
+        "stack of certification forms",
+        "steel table",
+        "ticking wall clock",
+        "potted plastic fern"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": "A wall sign reads: SUBJECTS REACT. PLEASE DO NOT TAKE IT PERSONALLY.",
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": "def show_reaction_console():\n    brandt = tw.npcs.get(\"INSPECTOR_BRANDT\")\n    tw.dialog.choose(\n        \"REACTION CONSOLE. Subject: Inspector Brandt. Attitude: \" + str(brandt.attitude) + \" (\" + str(brandt.attitude_label) + \")\",\n        [\n            \"Raise his attitude by one step\",\n            \"Lower his attitude by one step\",\n            \"Roll a reaction (2d6 + attitude)\",\n            \"Roll a reaction to an insult (-2)\",\n            \"Roll a reaction to a favour (+2)\",\n            \"Reset him to wary\",\n            \"Step back\",\n        ],\n        on_choice=\"on_reaction_console_choice\",\n    )\n\n\ndef on_reaction_console_choice(index):\n    brandt = tw.npcs.get(\"INSPECTOR_BRANDT\")\n    if index == 0:\n        brandt.change_attitude(1, reason=\"Reaction Console\")\n    elif index == 1:\n        brandt.change_attitude(-1, reason=\"Reaction Console\")\n    elif index in (2, 3, 4):\n        modifier = {2: 0, 3: -2, 4: 2}[index]\n        result = brandt.react(modifier=modifier, reason=\"Reaction Console test\")\n        tw.vars.set(\"dice_reactions\", tw.vars.get(\"dice_reactions\", 0) + 1)\n        tw.story.system(\"Reaction Console: total \" + str(result[\"total\"]) + \". The next message to Brandt shows how he takes it.\")\n    elif index == 5:\n        brandt.attitude = -1\n        tw.story.system(\"Reaction Console: Inspector Brandt is wary again.\")\n",
       "dynamic_zone": null,
       "is_respawn_point": false,
       "section_id": "MAIN",
@@ -3105,6 +3171,77 @@
       "on_unlock_failure_text": null,
       "dynamic_zone": null,
       "is_bidirectional": true
+    },
+    {
+      "id": "ENTRY_HALL_TO_DICE_LAB",
+      "from_scene_id": "ENTRY_HALL",
+      "to_scene_id": "DICE_LAB",
+      "label": "Felt-lined door",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": false,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "lock_description": "",
+      "code_to_unlock": "",
+      "item_to_unlock": "",
+      "rule_to_unlock": "",
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "DICE_LAB_TO_REACTION_BOOTH",
+      "from_scene_id": "DICE_LAB",
+      "to_scene_id": "REACTION_BOOTH",
+      "label": "Steel shutter",
+      "exit_type": "bidirectional",
+      "is_locked": true,
+      "is_revealed": false,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "lock_description": "A heavy steel shutter with a jammed motor. It can be forced up, or Odette can open it.",
+      "code_to_unlock": "",
+      "item_to_unlock": "",
+      "rule_to_unlock": "",
+      "unlock_expression": "tw.flags.get('DICE_SHUTTER_OPEN') == True",
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true,
+      "checks": [
+        {
+          "id": "FORCE_SHUTTER",
+          "attempt": "Force the steel shutter up by hand",
+          "stat": "strength",
+          "difficulty": "medium",
+          "guard_expression": "not tw.flags.get('DICE_SHUTTER_OPEN')",
+          "outcomes": {
+            "success": "The shutter grinds up and locks in place.",
+            "narrow": "The shutter goes up at last, and so does the pulse.",
+            "failure": "The shutter rises a hand's width and drops shut again.",
+            "fumble": "The shutter drops shut with a crash that makes every die in the room jump."
+          },
+          "on_success_script": "note_dice_grade(check['grade'])\nopen_reaction_booth()",
+          "on_failure_script": "note_dice_grade(check['grade'])"
+        }
+      ]
     },
     {
       "id": "01a2561d-23b5-7c9a-8862-5a34a9cba782",
@@ -4720,7 +4857,7 @@
         "special_actions": [],
         "attack_mode": "PASSIVE"
       },
-      "on_interact_script": "hero = tw.player.name or \"the protagonist\"\ntw.npcs.say_directed('RECEPTION_BOT', f\"lets out an exaggerated mechanical sigh, points {hero} to the updated What's New bulletin and the shifting archway leading to the brand-new Dynamics Lab\u2014complete with a medieval village square, a monster-filled dungeon, and an old witch's cottage\u2014and dryly adds that if {hero} really needs more company than Momo, Babu in the Art Lab and a dire wolf in the Combat Lab are apparently up for recruitment\")",
+      "on_interact_script": "hero = tw.player.name or \"the protagonist\"\ntw.npcs.say_directed('RECEPTION_BOT', f\"lets out an exaggerated mechanical sigh, points {hero} to the updated What's New bulletin, the felt-lined door of the brand-new Dice Lab, where even failure comes with a printed chance, and the shifting archway leading to the Dynamics Lab\u2014complete with a medieval village square, a monster-filled dungeon, and an old witch's cottage\u2014and dryly adds that if {hero} really needs more company than Twig, Babu in the Art Lab and a dire wolf in the Combat Lab are apparently up for recruitment\")",
       "on_receive_item_script": "hero = tw.player.name or \"the protagonist\"\ntw.npcs.say_directed('RECEPTION_BOT', f\"stares with profound digital exhaustion at the received item, stamps a red VOID form on it, and dryly asks if {hero} is actively trying to overload the facility lost-and-found bin\")"
     },
     {
@@ -5459,6 +5596,114 @@
       },
       "on_interact_script": "on_social_npc_interact('VESPER')",
       "on_receive_item_script": "on_social_npc_receive_item('VESPER', received_item_ids)"
+    },
+    {
+      "id": "DICE_CROUPIER",
+      "entity_type": "NPC",
+      "name": "Odette the Croupier",
+      "description": "A silver-haired croupier in a bottle-green waistcoat who runs the Dice Lab's table. She states probabilities the way others talk about the weather and takes visible pleasure in a clean roll, whoever wins.",
+      "appearance": "elderly female croupier, silver bob haircut, bottle-green waistcoat, white shirt with sleeve garters, brass die pendant",
+      "current_scene_id": "DICE_LAB",
+      "spatial_position": "standing behind the crescent-shaped dice table",
+      "image_url": "assets/aa61c4d8_dice-croupier.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "goal": "Let every tester see all five grades of a dice check and nobody leave the table confused.",
+      "character": "Dry, courteous, exact and quietly amused; explains odds in one sentence and never gloats.",
+      "hp": 40,
+      "max_hp": 40,
+      "mana": 0,
+      "max_mana": 0,
+      "stamina": 40,
+      "max_stamina": 40,
+      "voice": "22N9cF8z0o7y23njdyaY",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "special_actions": [],
+        "attack_mode": "PASSIVE",
+        "attitude": 0
+      },
+      "on_interact_script": "show_dice_table()"
+    },
+    {
+      "id": "INSPECTOR_BRANDT",
+      "entity_type": "NPC",
+      "name": "Inspector Brandt",
+      "description": "A broad-shouldered certification inspector in a grey three-piece suit who approves the Guild's dice. He distrusts testers on principle, but he can be talked to, and he remembers how he was treated.",
+      "appearance": "heavyset male inspector, grey three-piece suit, thick moustache, reading glasses on a cord, rubber stamp in hand",
+      "current_scene_id": "REACTION_BOOTH",
+      "spatial_position": "seated at the steel table behind a stack of forms",
+      "image_url": "assets/5a2be249_inspector-brandt.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "goal": "Certify the Dice Lab without being flattered, hurried or fooled.",
+      "character": "Gruff, correct and suspicious; warms up slowly to honesty and politeness and freezes at the first insult.",
+      "hp": 40,
+      "max_hp": 40,
+      "mana": 0,
+      "max_mana": 0,
+      "stamina": 40,
+      "max_stamina": 40,
+      "voice": "FrS6cKLB1wg4WYgPa9GW",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "special_actions": [],
+        "attack_mode": "PASSIVE",
+        "attitude": -1,
+        "red_lines": [
+          "Hands over his rubber stamp",
+          "Certifies a result that was not really rolled"
+        ],
+        "checks": [
+          {
+            "id": "SAFE_CODE",
+            "attempt": "Get Inspector Brandt to reveal the code of the safe in the Dice Lab",
+            "stat": "charisma",
+            "difficulty": "medium",
+            "secret": "The safe in the Dice Lab opens with the code 1624.",
+            "outcomes": {
+              "success": "Brandt writes the number on the corner of a form and tears it off.",
+              "narrow": "Brandt gives up the number, and he does not like having done it.",
+              "failure": "Brandt squares his forms and says that a safe is called that for a reason.",
+              "fumble": "Brandt notes the question down, with the time."
+            },
+            "on_success_script": "note_dice_grade(check['grade'])\ntw.memories.add('Inspector Brandt revealed the code of the Dice Lab safe: 1624.')",
+            "on_failure_script": "note_dice_grade(check['grade'])"
+          },
+          {
+            "id": "SIGN_REPORT",
+            "attempt": "Get Inspector Brandt to sign the tester's visitor report",
+            "stat": "charisma",
+            "difficulty": "hard",
+            "retry": true,
+            "bonuses": [
+              {
+                "label": "You carry the Certified Die",
+                "value": 2,
+                "if": "tw.player.has_item('CERTIFIED_DIE')"
+              }
+            ],
+            "outcomes": {
+              "success": "Brandt reads the report twice and signs it.",
+              "narrow": "Brandt signs, with a remark in the margin.",
+              "failure": "Brandt hands the report back unsigned and points at a missing comma.",
+              "fumble": "Brandt files the report under 'fiction'."
+            },
+            "on_success_script": "note_dice_grade(check['grade'])\ntw.flags.set('BRANDT_SIGNED', True)",
+            "on_failure_script": "note_dice_grade(check['grade'])"
+          }
+        ]
+      }
     }
   ],
   "objects": [
@@ -8937,7 +9182,7 @@
       "id": "WHATS_NEW_NOTICE",
       "entity_type": "OBJECT",
       "name": "What's New Bulletin",
-      "description": "A freshly printed QA changelog bulletin pinned beside Vera, highlighting the new Dynamics Lab, the Companion & Party system and NPC conversations (listening mode and gossip).",
+      "description": "A freshly printed QA changelog bulletin pinned beside Vera, highlighting the new Dice Lab, the Dynamics Lab, the Companion & Party system and NPC conversations (listening mode and gossip).",
       "appearance": "bulletin printout with bold 'WHAT'S NEW' lettering and colorful QA checkmarks",
       "current_scene_id": "ENTRY_HALL",
       "image_url": "assets/989c86c5_whats-new-notice.webp",
@@ -8950,8 +9195,186 @@
       "hp_change": 0,
       "stamina_change": 0,
       "mana_change": 0,
-      "text_log_content": "=== WHAT'S NEW IN THE TEST-LAB ===\n\n1. NEW: DYNAMICS LAB (PROCEDURAL SCENES)\n\u2022 Shifting archway in Entry Hall -> Medieval village square.\n\u2022 Dynamic exits: Combat Dungeon (enemies & loot) + Witch's House cluster (multi-room cottage).\n\n2. COMPANIONS & PARTY SYSTEM\n\u2022 Momo (Mogwai-kin) starts in your party!\n\u2022 Optional recruits: Babu the Chimp (Art Lab) & Fang the Dire Wolf (Combat Lab).\n\n3. ART LAB & AUDIO\n\u2022 Paint-splattered door: tw.image.generate() & Quality Switch.\n\n4. NEW: NPC CONVERSATIONS\n\u2022 Li",
+      "text_log_content": "=== WHAT'S NEW IN THE TEST-LAB ===\n\n1. NEW: DICE LAB\n\u2022 Felt-lined door in the Entry Hall.\n\u2022 Visible d20 checks in dialogs, scripts and free chat.\n\u2022 Reaction Booth: NPC attitudes and reaction rolls.\n\n2. DYNAMICS LAB\n\u2022 Shifting archway: dungeon, witch's house and more.\n\n3. COMPANIONS\n\u2022 Twig starts in your party. Babu (Art Lab) and Fang (Combat Lab) can be recruited.\n\n4. NPC CONVERSATIONS\n\u2022 Use listening mode in the Conversation Lab and plant gossip at its Test Panel.",
       "text_log_format": "DOCUMENT"
+    },
+    {
+      "id": "DICE_CONSOLE",
+      "entity_type": "OBJECT",
+      "name": "Dice Console",
+      "description": "A steel console with a glass tumbler that throws a fist-sized d20. It rolls checks straight from a script, at every level, and shows the tester's chances for all five attributes.",
+      "appearance": "steel laboratory console, glass tumbler with a large steel twenty-sided die, green display",
+      "current_scene_id": "DICE_LAB",
+      "spatial_position": "standing to the left of the dice table",
+      "image_url": "assets/87fcd3e4_dice-console.webp",
+      "item_type": "STATIC",
+      "wearable_slots": [],
+      "is_in_inventory": false,
+      "is_hidden": false,
+      "is_portable": false,
+      "combination_ingredients": [],
+      "reveals_item_id": "",
+      "is_final_state": false,
+      "stat_modifier_strength": 0,
+      "stat_modifier_dexterity": 0,
+      "stat_modifier_intelligence": 0,
+      "stat_modifier_wisdom": 0,
+      "stat_modifier_charisma": 0,
+      "stat_modifier_armor_class": 0,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0,
+      "on_interact_script": "show_dice_console()"
+    },
+    {
+      "id": "DICE_SAFE",
+      "entity_type": "OBJECT",
+      "name": "Combination Safe",
+      "description": "A squat iron safe with a four-digit dial. A label reads: 'Pick it (dexterity, hard) or know the code. Odette and the Inspector both know it.'",
+      "appearance": "small squat iron safe, brass four-digit dial, green felt feet",
+      "current_scene_id": "DICE_LAB",
+      "spatial_position": "to the right of the dice table",
+      "image_url": "assets/1bcb6111_dice-safe.webp",
+      "item_type": "CONTAINER",
+      "wearable_slots": [],
+      "is_in_inventory": false,
+      "is_hidden": false,
+      "is_portable": false,
+      "combination_ingredients": [],
+      "reveals_item_id": "",
+      "is_final_state": false,
+      "stat_modifier_strength": 0,
+      "stat_modifier_dexterity": 0,
+      "stat_modifier_intelligence": 0,
+      "stat_modifier_wisdom": 0,
+      "stat_modifier_charisma": 0,
+      "stat_modifier_armor_class": 0,
+      "inventory": [
+        "CERTIFIED_DIE"
+      ],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0,
+      "locked": true,
+      "code_to_unlock": "1624",
+      "item_to_unlock": "",
+      "rule_to_unlock": "",
+      "on_unlock_success_text": "The dial clicks four times and the safe swings open.",
+      "on_unlock_failure_text": "The dial spins back to zero. Wrong code.",
+      "metadata_json": {
+        "checks": [
+          {
+            "id": "PICK_SAFE",
+            "attempt": "Pick or crack the safe without its code",
+            "stat": "dexterity",
+            "difficulty": "hard",
+            "guard_expression": "tw.objects.is_locked('DICE_SAFE')",
+            "bonuses": [
+              {
+                "label": "Lockpick",
+                "value": 2,
+                "if": "tw.player.has_item('ITEM_LOCKPICK')"
+              }
+            ],
+            "outcomes": {
+              "success": "The last tumbler falls and the safe door swings open.",
+              "narrow": "The safe opens, after longer than anyone would like to admit.",
+              "failure": "The tumblers slip back, one after another.",
+              "fumble": "The dial comes off, is stared at, and is quietly screwed back on."
+            },
+            "on_success_script": "note_dice_grade(check['grade'])\ntw.objects.unlock('DICE_SAFE')",
+            "on_failure_script": "note_dice_grade(check['grade'])"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CERTIFIED_DIE",
+      "entity_type": "OBJECT",
+      "name": "Certified Die",
+      "description": "A heavy brass d20 engraved with the Guild's seal. It is perfectly fair, which the certificate describes as 'its only flaw'.",
+      "appearance": "heavy polished brass twenty-sided die, engraved guild seal",
+      "current_scene_id": "DICE_LAB",
+      "spatial_position": "inside the Combination Safe",
+      "image_url": "assets/8748d550_certified-die.webp",
+      "item_type": "PICKABLE",
+      "wearable_slots": [],
+      "is_in_inventory": false,
+      "is_hidden": false,
+      "is_portable": true,
+      "combination_ingredients": [],
+      "reveals_item_id": "",
+      "is_final_state": false,
+      "stat_modifier_strength": 0,
+      "stat_modifier_dexterity": 0,
+      "stat_modifier_intelligence": 0,
+      "stat_modifier_wisdom": 0,
+      "stat_modifier_charisma": 0,
+      "stat_modifier_armor_class": 0,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "DICE_HANDBOOK",
+      "entity_type": "OBJECT",
+      "name": "Dice Lab Handbook",
+      "description": "A thin green handbook on dice checks and reaction rolls. Carrying it helps when arguing about the odds chart.",
+      "appearance": "thin green cloth-bound handbook, embossed golden d20 on the cover",
+      "current_scene_id": "DICE_LAB",
+      "spatial_position": "on a side table near the door",
+      "image_url": "assets/1f0d0132_dice-handbook.webp",
+      "item_type": "READABLE",
+      "wearable_slots": [],
+      "is_in_inventory": false,
+      "is_hidden": false,
+      "is_portable": true,
+      "combination_ingredients": [],
+      "reveals_item_id": "",
+      "is_final_state": false,
+      "stat_modifier_strength": 0,
+      "stat_modifier_dexterity": 0,
+      "stat_modifier_intelligence": 0,
+      "stat_modifier_wisdom": 0,
+      "stat_modifier_charisma": 0,
+      "stat_modifier_armor_class": 0,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0,
+      "text_log_content": "=== DICE LAB HANDBOOK ===\n\nd20 + attribute + bonuses against 16 / 20 / 24 / 28.\nMissed by 3 or less: narrow success, at a price.\n\nDICE LAB\n\u2022 Odette: checks on answers, dialogue tree\n\u2022 Dice Console: script rolls, your chances\n\u2022 Safe: \"I pick the lock\" (lockpick +2) or code\n\u2022 Shutter: \"I force the shutter up\"\n\u2022 \"I study the table for a trick\"\n\nREACTION BOOTH\n\u2022 Inspector Brandt: free chat, goals, red lines\n\u2022 Reaction Console: attitude, 2d6 reactions\n\nNo luck? Odette offers a way without dice.\nDebug: /debug dice 20 sets the next die.",
+      "text_log_format": "DOCUMENT"
+    },
+    {
+      "id": "REACTION_CONSOLE",
+      "entity_type": "OBJECT",
+      "name": "Reaction Console",
+      "description": "A wall console with a dial from hostile to devoted. It reads and changes Inspector Brandt's attitude and rolls his reactions.",
+      "appearance": "wall-mounted console with a large semicircular dial from red to green, brass needle",
+      "current_scene_id": "REACTION_BOOTH",
+      "spatial_position": "mounted on the wall beside Inspector Brandt",
+      "image_url": "assets/fd695f68_reaction-console.webp",
+      "item_type": "STATIC",
+      "wearable_slots": [],
+      "is_in_inventory": false,
+      "is_hidden": false,
+      "is_portable": false,
+      "combination_ingredients": [],
+      "reveals_item_id": "",
+      "is_final_state": false,
+      "stat_modifier_strength": 0,
+      "stat_modifier_dexterity": 0,
+      "stat_modifier_intelligence": 0,
+      "stat_modifier_wisdom": 0,
+      "stat_modifier_charisma": 0,
+      "stat_modifier_armor_class": 0,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0,
+      "on_interact_script": "show_reaction_console()"
     }
   ],
   "quests": [
@@ -9094,6 +9517,20 @@
       "required_defeated_npc_id": "",
       "guard_expression": "tw.vars.get('SP_CLAPPER_RETURNED') == True",
       "section_id": "STORY_PAVILION"
+    },
+    {
+      "id": "QUEST_FAIR_AND_SQUARE",
+      "title": "Fair and Square",
+      "description": "The Dice Lab keeps its Certified Die in a safe. Pick the lock, talk the code out of someone, or ask for the way without dice.",
+      "goal": "The player has the Certified Die (CERTIFIED_DIE) in the inventory.",
+      "impact": "",
+      "exp_reward": 100,
+      "is_main": false,
+      "status": "open",
+      "required_item_id": "CERTIFIED_DIE",
+      "required_scene_id": "",
+      "required_defeated_npc_id": "",
+      "guard_expression": ""
     }
   ],
   "awards": [
@@ -9248,6 +9685,18 @@
       "required_defeated_npc_id": "",
       "guard_expression": "tw.vars.get('SP_CLAPPER_RETURNED') == True",
       "is_earned": false
+    },
+    {
+      "key": "AWARD_FULL_SPREAD",
+      "title": "Full Spread",
+      "description": "Saw a dice check end in all five ways, from fumble to natural 20. Statistically, you have earned a break.",
+      "tier": "silver",
+      "requirement": "All five grades of a dice check are recorded in the Dice Lab.",
+      "is_earned": false,
+      "required_item_id": "",
+      "required_scene_id": "",
+      "required_defeated_npc_id": "",
+      "guard_expression": "len(tw.vars.get('dice_grades_seen', [])) >= 5"
     }
   ],
   "sequences": [
@@ -9521,6 +9970,27 @@
         }
       ],
       "scripts": []
+    },
+    {
+      "id": "SEQ_DICE_LAB",
+      "order": 13,
+      "title": "Dice & Reactions Lab",
+      "description": "Roll visible dice checks with Odette the Croupier and see how Inspector Brandt takes to visitors.",
+      "walkthrough": "Talk to Odette or use the Dice Console and roll three checks. Force the steel shutter or ask Odette to open it, then meet Inspector Brandt in the Reaction Booth.",
+      "end_condition": "At least three dice checks rolled in the Dice Lab.",
+      "exp_reward": 75,
+      "activation_scene_id": "DICE_LAB",
+      "required_scene_id": "",
+      "required_item_id": "",
+      "required_defeated_npc_id": "",
+      "guard_expression": "tw.vars.get('dice_lab_checks', 0) >= 3",
+      "on_start_sequence_script": "",
+      "on_start_sequence_text": "Dice Lab open. The odds are printed on the wall.",
+      "on_end_sequence_script": "",
+      "on_end_sequence_text": "Dice protocol complete. The results are fair, whether you like them or not.",
+      "helpers_script": "",
+      "soft_rules": [],
+      "scripts": []
     }
   ],
   "scripts": [
@@ -9633,7 +10103,7 @@
       "is_active": true
     }
   ],
-  "init_script": "tw.vars.set(\"vera_greeted\", True)\ntw.story.direct(\n    f\"Narrate how Vera the Reception Bot\u2014a thoroughly exhausted, sarcastic chrome android slumped behind the reception desk\u2014lets out a loud, static-laced mechanical sigh as {tw.player.name or 'the protagonist'} arrives in the Entry Hall, tapping her clipboard with a metallic finger.\"\n)\ntw.npcs.say_directed(\n    \"RECEPTION_BOT\",\n    f\"in an extremely annoyed, deadpan sarcastic tone, welcomes {tw.player.name or 'the protagonist'} to the Test-Lab, briefly explains that this is not a dramatic fantasy quest but a modular QA testing facility where each room tests a different engine feature (NPC conversations, locks and crafting, switches, riddles, combat, and teleporters), and tells {tw.player.name or 'the protagonist'} to click the FAQ Info Console on her desk for details instead of asking her questions\",\n)\n\n\ndef update_time_lab_fauna(announce=False):\n    h = tw.time.hour\n    rooster = tw.npcs.get(\"NPC_ROOSTER\")\n    cat = tw.npcs.get(\"NPC_CAT\")\n    if rooster:\n        if h == 6:\n            if rooster.is_hidden:\n                rooster.reveal()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Barnaby the Chrono-Rooster phases into reality upon his copper weather-vane stand!\")\n        else:\n            if not rooster.is_hidden:\n                rooster.hide()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Barnaby the Chrono-Rooster fades into temporal phase stasis.\")\n    if cat:\n        if h == 18:\n            if cat.is_hidden:\n                cat.reveal()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Schr\u00f6dinger the Dusk Cat materializes out of the chronal mist onto the warm tachyon coil!\")\n        else:\n            if not cat.is_hidden:\n                cat.hide()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Schr\u00f6dinger the Dusk Cat vanishes back into chronal stasis.\")\n\n\ndef rooster_crow(event=None):\n    update_time_lab_fauna(announce=False)\n    rooster = tw.npcs.get(\"NPC_ROOSTER\")\n    if rooster and rooster.is_with_player:\n        rooster.say(\"KIKERIKIII! COCK-A-DOODLE-DOO! 06:00 AM! Dawn has broken over the timeline!\")\n        tw.story.direct(\"Barnaby the Chrono-Rooster flaps his brass clockwork wings vigorously, his pendulum tail clicking as his loud morning crow echoes through the lab.\")\n    else:\n        tw.story.direct(\"From down the corridor toward the Time Machine Lab, the faint, metallic crowing of a mechanical rooster echoes through the facility.\")\n\n\ndef cat_meow(event=None):\n    update_time_lab_fauna(announce=False)\n    cat = tw.npcs.get(\"NPC_CAT\")\n    if cat and cat.is_with_player:\n        cat.say(\"MREEEOW! MIAUUUU! It is 18:00! Dusk has fallen! Where is my temporal salmon?!\")\n        tw.story.direct(\"Schr\u00f6dinger the Dusk Cat stretches lazily on the warm tachyon coil, purring like a miniature turbine before letting out a demanding evening meow.\")\n    else:\n        tw.story.direct(\"From the direction of the Time Machine Lab, a faint, muffled feline meow echoes through the facility.\")\n\n\ndef paradox_alarm(event=None):\n    tw.story.system(\"=== TEMPORAL PARADOX ALERT ===\")\n    chronos = tw.npcs.get(\"PROF_CHRONOS\")\n    if chronos and chronos.is_with_player:\n        tw.story.direct(\"Amber strobe lights flash across the vaulted ceiling as an emergency klaxon sounds in the Time Machine Lab!\")\n        chronos.say_directed(\"in a comically panicked scholarly voice, yells that the ten-minute paradox countdown has reached zero and checks three pocket watches at once to make sure reality hasn't folded in half\")\n    else:\n        tw.story.direct(\"An emergency klaxon wails faintly in the distance from the Time Machine Lab, accompanied by the muffled scholarly panic of Professor Chronos.\")\n\n\nif not tw.time.has_timer(\"ROOSTER_MORNING\"):\n    tw.time.every(\"24h\", rooster_crow, timer_id=\"ROOSTER_MORNING\", start=1320)\n\nif not tw.time.has_timer(\"CAT_EVENING\"):\n    tw.time.every(\"24h\", cat_meow, timer_id=\"CAT_EVENING\", start=600)\n\ndef handle_boombox_choice(choice):\n    tracks = [\n        (\"f29e315ec797\", \"Late G Minor\"),\n        (\"db58c393ce02\", \"Desant na Koloseumu\"),\n        (\"GLOWBERTINE_CREAM\", \"Glowbertine Cream\"),\n        (\"HEARTHFIRE_LULLABY\", \"Hearthfire Lullaby\"),\n        (\"MATIN_AU_CAFE\", \"Matin au Caf\u00e9\"),\n        (\"STONE_ECHOES\", \"Stone Echoes\"),\n        (\"LABORATORIUM\", \"Laboratorium\"),\n    ]\n    if 0 <= choice < len(tracks):\n        tid, title = tracks[choice]\n        tw.audio.play(tid)\n        tw.story.narrate(\"The boombox clicks and begins playing '\" + title + \"'.\")\n    elif choice == 7:\n        tw.audio.release()\n        tw.story.narrate(\"You reset the boombox to Auto, restoring the room's default soundtrack.\")",
+  "init_script": "tw.vars.set(\"vera_greeted\", True)\ntw.story.direct(\n    f\"Narrate how Vera the Reception Bot\u2014a thoroughly exhausted, sarcastic chrome android slumped behind the reception desk\u2014lets out a loud, static-laced mechanical sigh as {tw.player.name or 'the protagonist'} arrives in the Entry Hall, tapping her clipboard with a metallic finger.\"\n)\ntw.npcs.say_directed(\n    \"RECEPTION_BOT\",\n    f\"in an extremely annoyed, deadpan sarcastic tone, welcomes {tw.player.name or 'the protagonist'} to the Test-Lab, briefly explains that this is not a dramatic fantasy quest but a modular QA testing facility where each room tests a different engine feature (NPC conversations, locks and crafting, switches, riddles, combat, and teleporters), and tells {tw.player.name or 'the protagonist'} to click the FAQ Info Console on her desk for details instead of asking her questions\",\n)\n\n\ndef update_time_lab_fauna(announce=False):\n    h = tw.time.hour\n    rooster = tw.npcs.get(\"NPC_ROOSTER\")\n    cat = tw.npcs.get(\"NPC_CAT\")\n    if rooster:\n        if h == 6:\n            if rooster.is_hidden:\n                rooster.reveal()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Barnaby the Chrono-Rooster phases into reality upon his copper weather-vane stand!\")\n        else:\n            if not rooster.is_hidden:\n                rooster.hide()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Barnaby the Chrono-Rooster fades into temporal phase stasis.\")\n    if cat:\n        if h == 18:\n            if cat.is_hidden:\n                cat.reveal()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Schr\u00f6dinger the Dusk Cat materializes out of the chronal mist onto the warm tachyon coil!\")\n        else:\n            if not cat.is_hidden:\n                cat.hide()\n                if announce and tw.scene.id == \"TIME_MACHINE_LAB\":\n                    tw.story.direct(\"Schr\u00f6dinger the Dusk Cat vanishes back into chronal stasis.\")\n\n\ndef rooster_crow(event=None):\n    update_time_lab_fauna(announce=False)\n    rooster = tw.npcs.get(\"NPC_ROOSTER\")\n    if rooster and rooster.is_with_player:\n        rooster.say(\"KIKERIKIII! COCK-A-DOODLE-DOO! 06:00 AM! Dawn has broken over the timeline!\")\n        tw.story.direct(\"Barnaby the Chrono-Rooster flaps his brass clockwork wings vigorously, his pendulum tail clicking as his loud morning crow echoes through the lab.\")\n    else:\n        tw.story.direct(\"From down the corridor toward the Time Machine Lab, the faint, metallic crowing of a mechanical rooster echoes through the facility.\")\n\n\ndef cat_meow(event=None):\n    update_time_lab_fauna(announce=False)\n    cat = tw.npcs.get(\"NPC_CAT\")\n    if cat and cat.is_with_player:\n        cat.say(\"MREEEOW! MIAUUUU! It is 18:00! Dusk has fallen! Where is my temporal salmon?!\")\n        tw.story.direct(\"Schr\u00f6dinger the Dusk Cat stretches lazily on the warm tachyon coil, purring like a miniature turbine before letting out a demanding evening meow.\")\n    else:\n        tw.story.direct(\"From the direction of the Time Machine Lab, a faint, muffled feline meow echoes through the facility.\")\n\n\ndef paradox_alarm(event=None):\n    tw.story.system(\"=== TEMPORAL PARADOX ALERT ===\")\n    chronos = tw.npcs.get(\"PROF_CHRONOS\")\n    if chronos and chronos.is_with_player:\n        tw.story.direct(\"Amber strobe lights flash across the vaulted ceiling as an emergency klaxon sounds in the Time Machine Lab!\")\n        chronos.say_directed(\"in a comically panicked scholarly voice, yells that the ten-minute paradox countdown has reached zero and checks three pocket watches at once to make sure reality hasn't folded in half\")\n    else:\n        tw.story.direct(\"An emergency klaxon wails faintly in the distance from the Time Machine Lab, accompanied by the muffled scholarly panic of Professor Chronos.\")\n\n\nif not tw.time.has_timer(\"ROOSTER_MORNING\"):\n    tw.time.every(\"24h\", rooster_crow, timer_id=\"ROOSTER_MORNING\", start=1320)\n\nif not tw.time.has_timer(\"CAT_EVENING\"):\n    tw.time.every(\"24h\", cat_meow, timer_id=\"CAT_EVENING\", start=600)\n\ndef handle_boombox_choice(choice):\n    tracks = [\n        (\"f29e315ec797\", \"Late G Minor\"),\n        (\"db58c393ce02\", \"Desant na Koloseumu\"),\n        (\"GLOWBERTINE_CREAM\", \"Glowbertine Cream\"),\n        (\"HEARTHFIRE_LULLABY\", \"Hearthfire Lullaby\"),\n        (\"MATIN_AU_CAFE\", \"Matin au Caf\u00e9\"),\n        (\"STONE_ECHOES\", \"Stone Echoes\"),\n        (\"LABORATORIUM\", \"Laboratorium\"),\n    ]\n    if 0 <= choice < len(tracks):\n        tid, title = tracks[choice]\n        tw.audio.play(tid)\n        tw.story.narrate(\"The boombox clicks and begins playing '\" + title + \"'.\")\n    elif choice == 7:\n        tw.audio.release()\n        tw.story.narrate(\"You reset the boombox to Auto, restoring the room's default soundtrack.\")\n\ndef note_dice_grade(grade):\n    # Every check of the Dice Lab reports its grade here; five different ones earn the award.\n    if not grade:\n        return\n    tw.vars.set(\"dice_lab_checks\", tw.vars.get(\"dice_lab_checks\", 0) + 1)\n    seen = list(tw.vars.get(\"dice_grades_seen\", []))\n    if grade not in seen:\n        seen.append(grade)\n        tw.vars.set(\"dice_grades_seen\", seen)\n        tw.story.system(\"Dice Lab protocol: new grade recorded (\" + grade + \"), \" + str(len(seen)) + \" of 5.\")\n\n\ndef open_reaction_booth():\n    if tw.flags.get(\"DICE_SHUTTER_OPEN\"):\n        return\n    tw.flags.set(\"DICE_SHUTTER_OPEN\", True)\n    tw.exits.unlock(\"DICE_LAB\", \"REACTION_BOOTH\")\n",
   "dynamic_generation": {
     "scene_image_mode": "simple",
     "npc_image_mode": "simple",
