@@ -6,12 +6,12 @@
     "title": "Alderford",
     "teaser": "Your home town has known you since you were in the cradle. Time to give it something new to talk about - Alderford also serves as a feasibility study for an open-world-style adventure that makes use of NPC features including daily routines, time-of-day schedules, chatter, and timed encounters.",
     "cover_appearance": null,
-    "version": "1.1.1",
+    "version": "1.2.0",
     "creator": "Jean Schmitz",
     "copyright": "Copyright (c) 2026 by Jean Schmitz",
     "license": "CC BY-NC 4.0",
     "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "trailer_url": null,
+    "trailer_url": "https://www.youtube.com/watch?v=i6JDByOCfWI",
     "banner_text": "",
     "age_rating": 12,
     "content_warnings": [
@@ -66,7 +66,98 @@
       "image_url": "/assets/catalog/tones/5fe78e50_classic-rpg.webp"
     },
     "narrator_voice": null,
-    "audio_tracks": [],
+    "audio_tracks": [
+      {
+        "id": "CELTIC_LEGENDS_I_INSTRUMENTAL",
+        "name": "Celtic Legends I (Instrumental)",
+        "prompt": "",
+        "url": "assets/CELTIC_LEGENDS_I_INSTRUMENTAL_127aab72.mp3",
+        "source": "uploaded",
+        "reference_scene_id": null,
+        "created_at": "2027-01-01T18:11:47+00:00"
+      },
+      {
+        "id": "MAIN",
+        "name": "Main",
+        "prompt": "Warm medieval folk theme, solo lute opens with a simple memorable melody, joined by wooden flute, fiddle and soft hurdy-gurdy drone, hopeful and slightly cheeky, small-town charm, not epic, 92 BPM, D major, acoustic, intimate room sound, instrumental",
+        "url": "assets/THEME_f3ab9b33.mp3",
+        "source": "generated",
+        "reference_scene_id": null,
+        "created_at": "2027-01-01T18:14:55+00:00"
+      },
+      {
+        "id": "THE_CITY",
+        "name": "The City",
+        "prompt": "Relaxed medieval slice-of-life background music, fingerpicked lute, recorder, light frame drum, gentle hurdy-gurdy, unhurried morning mood, sparse melody, steady low dynamics, no big climax, 84 BPM, G major, seamless loop feel, instrumental",
+        "url": "assets/THE_CITY_56e1008c.mp3",
+        "source": "generated",
+        "reference_scene_id": null,
+        "created_at": "2027-01-01T18:17:27+00:00"
+      },
+      {
+        "id": "MARKET",
+        "name": "Market",
+        "prompt": "Lively medieval market dance, fiddle and shawm trading phrases, tambourine, hand claps, hurdy-gurdy, bouncing 6/8 rhythm, cheerful and crowded, dry humor, street musicians playing live, 116 BPM, D mixolydian, instrumental",
+        "url": "assets/MARKET_94d50055.mp3",
+        "source": "generated",
+        "reference_scene_id": null,
+        "created_at": "2027-01-01T18:18:51+00:00"
+      },
+      {
+        "id": "TAVERN",
+        "name": "Tavern",
+        "prompt": "Cozy medieval tavern tune, lute and fiddle by the hearth, low whistle, foot stomps, upright bass drone, golden and a little tipsy, swaying 3/4, warm close room, 104 BPM, A dorian, instrumental",
+        "url": "assets/TAVERN_91f1a760.mp3",
+        "source": "generated",
+        "reference_scene_id": null,
+        "created_at": "2027-01-01T18:19:35+00:00"
+      },
+      {
+        "id": "NIGHT",
+        "name": "Night",
+        "prompt": "Quiet medieval night ambience, sparse plucked psaltery, low cello drone, distant muted bell, soft heartbeat frame drum, watchful and sneaky, lots of silence, mild tension, 62 BPM, E minor, instrumental",
+        "url": "assets/NIGHT_20cf90d8.mp3",
+        "source": "generated",
+        "reference_scene_id": null,
+        "created_at": "2027-01-01T18:20:34+00:00"
+      },
+      {
+        "id": "RIVER",
+        "name": "River",
+        "prompt": "Gentle pastoral river music, flowing harp arpeggios, low whistle, soft viola, airy and misty, slow drifting melody, peaceful with a hint of secrets, 70 BPM, C lydian, spacious natural reverb, instrumental",
+        "url": "assets/RIVER_38a1805f.mp3",
+        "source": "generated",
+        "reference_scene_id": null,
+        "created_at": "2027-01-01T18:20:51+00:00"
+      },
+      {
+        "id": "THOMB",
+        "name": "Thomb",
+        "prompt": "Dark medieval chamber ambience, bowed psaltery, deep hurdy-gurdy drone, slow hollow wooden knocks, faint wordless choir, cold stone reverb, eerie but sorrowful rather than evil, very slow, 50 BPM, D phrygian, instrumental",
+        "url": "assets/THOMB_e2f04695.mp3",
+        "source": "generated",
+        "reference_scene_id": null,
+        "created_at": "2027-01-01T18:21:20+00:00"
+      },
+      {
+        "id": "FIGHT",
+        "name": "Fight",
+        "prompt": "Scrappy medieval skirmish music, driving frame drums, aggressive fiddle ostinato, rattling percussion, growling hurdy-gurdy, tense and gritty, small-scale fight not an epic battle, 138 BPM, D minor, instrumental, loopable",
+        "url": "assets/FIGHT_d3f72c52.mp3",
+        "source": "generated",
+        "reference_scene_id": null,
+        "created_at": "2027-01-01T18:21:47+00:00"
+      },
+      {
+        "id": "NEXT_FULL_MOON",
+        "name": "Next Full Moon",
+        "prompt": "",
+        "url": "assets/NEXT_FULL_MOON_c1a127d2.mp3",
+        "source": "uploaded",
+        "reference_scene_id": null,
+        "created_at": "2027-01-01T18:23:38+00:00"
+      }
+    ],
     "cutscenes": [
       {
         "id": "ONE_NIGHT_IN_ALDERFORD",
@@ -188,7 +279,7 @@
         }
       ]
     },
-    "title_track_id": null,
+    "title_track_id": "CELTIC_LEGENDS_I_INSTRUMENTAL",
     "ui_theme": {
       "skin": "chronicle"
     },
@@ -441,8 +532,9 @@
       "description": "Two warm, low-ceilinged rooms that smell of wool and porridge. A loom fills half the front room, skeins of blue and madder-red wool dry on lines above the hearth, and a ladder leads to a narrow bed under the eaves. The window looks out on Clay Lane.",
       "image_url": "assets/4447ca47_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "MAIN",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "a loom",
         "drying skeins of wool",
@@ -466,8 +558,9 @@
       "description": "A hot, bright room under a sooty ceiling. The domed oven glows, loaves cool on slatted racks, and a fine white dust lies on everything including the baker. A creaking ladder leads up to the loft where Oda sleeps.",
       "image_url": "assets/7ea75f30_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "THE_CITY",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "a domed oven",
         "flour-dusted shelves",
@@ -491,8 +584,9 @@
       "description": "A small whitewashed stone hall beside an ancient yew tree. Inside stand plain benches, beeswax candles on a long reading table, and a lectern holding the town chronicle. Outside in the yard, carved memorial stones lean around the yew beside a broad mossy Speaking Stone where anyone in town may step up on Sunday\u2014or any day\u2014to speak their mind. Worn steps lead down to an iron door. After nightfall, cold mist curls from the yew roots and restless dead stir among the stones.",
       "image_url": "assets/4351f52a_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "THE_CITY",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "plain benches",
         "leaning gravestones",
@@ -516,8 +610,9 @@
       "description": "A crooked lane of small timber houses leaning towards each other like old friends. Washing hangs across it, flower boxes sag on the sills, and a cat owns the rain barrel. Walls are thin here: everyone hears everything and most of them comment on it.",
       "image_url": "assets/3dc184d7_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "THE_CITY",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "washing lines",
         "a rain barrel",
@@ -541,8 +636,9 @@
       "description": "A cold, dry chamber of pale stone beneath the yew yard. Carved stone plinths of the town's founders stand in two rows, stone alcoves line the walls, and a dark bronze lamp hangs over the largest plinth. The slow knocking stops when somebody enters. Then it starts again.",
       "image_url": "assets/2c43659b_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "THOMB",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "carved stone biers",
         "a cracked stone mourner",
@@ -566,8 +662,9 @@
       "description": "A sturdy stone-and-timber cottage shared by Isolde the herbalist and Bram the tinker. Dried herbs hang above shelves of brassware and lanterns.",
       "image_url": "assets/42821f5e_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "THE_CITY",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "bundles of dried herbs",
         "brass kettles",
@@ -591,8 +688,9 @@
       "description": "A wide, soot-black workshop with an earthen floor. The fire breathes red with every stroke of the bellows, horseshoes and hinges hang in strict rows, and the anvil stands in the middle like a squat iron pedestal.",
       "image_url": "assets/2f694c67_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "THE_CITY",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "an anvil",
         "a leather bellows",
@@ -616,8 +714,9 @@
       "description": "A squat timber gatehouse over the only way through the palisade. A heavy winch, a glowing brazier and a rack of halberds stand under the arch, and a toll board lists prices nobody has paid for years.",
       "image_url": "assets/3226348b_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "THE_CITY",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "a heavy winch",
         "a brazier",
@@ -641,8 +740,9 @@
       "description": "Rope, nails, candles, buckets and bolts of sacking, all arranged with severe precision. A ledger lies open at a perfect right angle on its stand, next to a small brass bell nobody dares to ring twice.",
       "image_url": "assets/655c38bc_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "THE_CITY",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "coils of rope",
         "barrels of nails",
@@ -666,8 +766,9 @@
       "description": "A narrow green-lit room hung with drying herbs. Clay jars crowd the shelves under labels only Isolde can read, a brass scale stands on the counter, and a moth-eaten stuffed heron watches customers with one glass eye.",
       "image_url": "assets/cefeef93_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "THE_CITY",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "hanging bundles of herbs",
         "clay jars",
@@ -691,8 +792,9 @@
       "description": "A cobbled square around a stone well and a broad, ancient oak tree ringed by a weathered bench where people rest and watch the hours pass. Shopfronts with painted signs line the square, and a wooden stage stands along the north edge. Every morning from half past seven to noon, merchants set up stalls for the daily market\u2014growing especially crowded on Saturday. Every afternoon at half past two, players perform a drama on the stage. At night, two lanterns leave most of the cobbles to the shadows.",
       "image_url": "assets/96ad8680_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "MARKET",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "a stone well",
         "an ancient oak tree with a circular bench",
@@ -718,8 +820,9 @@
       "description": "A tall wooden mill that trembles whenever the wheel turns. Flour hangs in the light like smoke, sacks are stacked to the beams, and a trapdoor with a rope handle is weighted down with a very deliberate barrel.",
       "image_url": "assets/23c9875a_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "RIVER",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "a turning millstone",
         "flour sacks",
@@ -743,8 +846,9 @@
       "description": "A low brick vault under the mill, knee-deep in black water. Broken planks drift between slimy arches, gnawed sacks lie on a ledge, and a rusted sluice wheel sticks out of the far wall. Something large splashes when the light moves.",
       "image_url": "assets/117baca0_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "THOMB",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "floating planks",
         "slimy brick arches",
@@ -768,8 +872,9 @@
       "description": "A narrow two-story house with bright shutters. Theatrical props, velvet capes, and dog-eared scripts crowd every shelf.",
       "image_url": "assets/a5434673_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "THE_CITY",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "painted trunks",
         "a lute rack",
@@ -793,8 +898,9 @@
       "description": "A low timber cottage smelling of woodsmoke, salted trout, and damp river reeds. Nets hang from the rafters to dry.",
       "image_url": "assets/e468e89c_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "RIVER",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "drying river nets",
         "a smoking hearth",
@@ -818,8 +924,9 @@
       "description": "A wide gravel ford and reedbed downstream from the mill. By day, otters slip between the stones and reeds rustle with birds; after dusk, mist clings to the water and sharper shapes prowl the bank.",
       "image_url": "assets/79014743_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "RIVER",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "stepping stones",
         "tall river reeds",
@@ -843,8 +950,9 @@
       "description": "A rutted road along the broad, slow river. Old willows trail their branches in the water and form a thick curtain against the rocky bank, and a painted pedlar's wagon often camps beside the mossy milestone. At night the water shines like tin.",
       "image_url": "assets/205b79af_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "RIVER",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "a ferryman's post",
         "reeds",
@@ -869,8 +977,9 @@
       "description": "A long, low lodging house with one shared table, a smoking stove and a row of curtained bunks, each with its owner's few things around it. The day folk snore while the watchman works, and the other way round.",
       "image_url": "assets/42982622_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "THE_CITY",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "boots by the door",
         "a long shared table",
@@ -894,8 +1003,9 @@
       "description": "A dry hollow in the river bank, hidden behind willow and ivy. Old tide marks, empty casks and a rotten rowing boat tell of forgotten business; a small smokeless fire, a blanket and a row of bandages tell of something newer.",
       "image_url": "assets/2f93a258_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "RIVER",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "a rotten rowing boat",
         "tide marks",
@@ -919,8 +1029,9 @@
       "description": "A broad room with a long oak bar and a wide hearth. At noon it is empty and smells of yesterday; after dark it is warm, loud and golden, and the painted heron above the door has heard every secret in town.",
       "image_url": "assets/8e35c2ad_scene.webp",
       "image_variants": null,
-      "audio_track_id": null,
+      "audio_track_id": "TAVERN",
       "checks": null,
+      "spawners": null,
       "decorative_objects": [
         "a long oak bar",
         "a wide hearth",
@@ -2112,7 +2223,8 @@
         "special_actions": [],
         "attack_mode": "ATTACK_ON_SIGHT"
       },
-      "on_defeat_script": "tw.flags.set('CELLAR_CLEAR')"
+      "on_defeat_script": "tw.flags.set('CELLAR_CLEAR')\nif tw.audio.current == 'FIGHT':\n    tw.audio.release()",
+      "on_protagonist_enters_scene_script": "if not tw.flags.get('CELLAR_CLEAR'):\n    tw.audio.play('FIGHT')"
     },
     {
       "id": "CORIN",
@@ -2735,7 +2847,8 @@
         "special_chance": 40,
         "chatty": false
       },
-      "on_defeat_script": "tw.vars.set('wolf_down_day', tw.time.day)\ntw.story.direct('The mire wolf limps away into the night reeds.')"
+      "on_defeat_script": "tw.vars.set('wolf_down_day', tw.time.day)\ntw.story.direct('The mire wolf limps away into the night reeds.')\nif tw.audio.current == 'FIGHT':\n    tw.audio.release()",
+      "on_protagonist_enters_scene_script": "if not tw.npcs.get('MIRE_WOLF').is_hidden:\n    tw.audio.play('FIGHT')"
     },
     {
       "id": "NIGHT_THIEF_1",
@@ -3509,7 +3622,8 @@
         "special_chance": 40,
         "chatty": false
       },
-      "on_defeat_script": "tw.vars.set('yew_shade_down_day', tw.time.day)\ntw.story.direct('The hollow shade unravels into cold mist and sinks back among the yew roots.')"
+      "on_defeat_script": "tw.vars.set('yew_shade_down_day', tw.time.day)\ntw.story.direct('The hollow shade unravels into cold mist and sinks back among the yew roots.')\nif tw.audio.current == 'FIGHT':\n    tw.audio.release()",
+      "on_protagonist_enters_scene_script": "if not tw.npcs.get('YEW_SHADE').is_hidden:\n    tw.audio.play('FIGHT')"
     }
   ],
   "objects": [
@@ -4192,9 +4306,18 @@
       "code": "def sync_timed_npc(npc_id, active, down_var=None):\n    npc = tw.npcs.get(npc_id)\n    if not npc:\n        return\n    if down_var and tw.vars.get(down_var) == tw.time.day:\n        active = False\n    if active and npc.is_hidden:\n        tw.npcs.reveal(npc_id)\n    elif not active and not npc.is_hidden:\n        tw.npcs.hide(npc_id)\n\nh = tw.time.hour\nm = tw.time.minute\nundead_time = h >= 21 or h < 5\nthief_time = h >= 22 or h < 4 or (h == 4 and m < 30)\nday_fauna = 6 <= h < 20\nnight_fauna = not day_fauna\n\nsync_timed_npc('YEW_SHADE', undead_time, 'yew_shade_down_day')\nsync_timed_npc('RESTLESS_BONES', undead_time, 'restless_bones_down_day')\n\nosric = tw.npcs.get('OSRIC')\nosric_scene = osric.current_scene_id if osric else ''\nfor tid, dvar in (('NIGHT_THIEF_1', 'thief1_down_day'), ('NIGHT_THIEF_2', 'thief2_down_day')):\n    thief = tw.npcs.get(tid)\n    thief_active = thief_time and (not thief or thief.current_scene_id != osric_scene)\n    sync_timed_npc(tid, thief_active, dvar)\n\nsync_timed_npc('RIVER_OTTER', day_fauna)\nsync_timed_npc('WILD_BOAR', day_fauna, 'boar_down_day')\nsync_timed_npc('MIRE_WOLF', night_fauna, 'wolf_down_day')\nsync_timed_npc('RIVER_TOAD', night_fauna, 'toad_down_day')",
       "priority": 10,
       "is_active": true
+    },
+    {
+      "id": "AUDIO_CYCLE",
+      "name": "Scene audio, night ambience & marketplace drama song",
+      "trigger": "on_logic_pass_done",
+      "target": null,
+      "code": "h = tw.time.hour\nm = tw.time.minute\ncurrent_track = tw.audio.current\n\n# Release the drama song once the player leaves Market Square.\nif current_track == 'NEXT_FULL_MOON' and tw.scene.id != 'MARKET_SQUARE':\n    tw.audio.release()\n    current_track = None\n\n# Release fight music if no aggressive foe is present in the current scene.\nif current_track == 'FIGHT':\n    has_foe = False\n    for foe_id in ('CELLAR_RAT', 'MIRE_WOLF', 'YEW_SHADE'):\n        foe = tw.npcs.get(foe_id)\n        if foe and not foe.is_hidden and foe.current_scene_id == tw.scene.id:\n            has_foe = True\n            break\n    if not has_foe:\n        tw.audio.release()\n        current_track = None\n\n# Outdoor night ambience (21:00-05:00) unless a special track is playing.\noutdoor_scenes = ('MARKET_SQUARE', 'CLAY_LANE', 'CHAPEL', 'GATEHOUSE', 'RIVER_ROAD', 'RIVER_FORD')\nis_night = h >= 21 or h < 5\nif is_night and tw.scene.id in outdoor_scenes:\n    if current_track not in ('NEXT_FULL_MOON', 'FIGHT', 'NIGHT'):\n        tw.audio.play('NIGHT')\nelif current_track == 'NIGHT':\n    tw.audio.release()\n\n# Afternoon drama on Market Square (14:30-16:30): only ask once Joris and Maren are actually present.\ndrama_time = (h == 14 and m >= 30) or h == 15 or (h == 16 and m < 30)\nif tw.scene.id == 'MARKET_SQUARE' and drama_time:\n    joris = tw.npcs.get('JORIS')\n    maren = tw.npcs.get('MAREN')\n    cast_here = (\n        joris\n        and not joris.is_hidden\n        and joris.current_scene_id == 'MARKET_SQUARE'\n        and maren\n        and not maren.is_hidden\n        and maren.current_scene_id == 'MARKET_SQUARE'\n    )\n    if cast_here and tw.vars.get('drama_song_asked_day') != tw.time.day:\n        tw.vars.set('drama_song_asked_day', tw.time.day)\n        tw.dialog.choose(\n            'Joris lowers his lute between acts and catches your eye from the stage. \"Care to hear our newest song?\"',\n            ['Yes, play it!', 'Not right now.'],\n            on_choice='on_drama_song_choice',\n            speaker='Joris Reed',\n            narrate=False,\n        )",
+      "priority": 20,
+      "is_active": true
     }
   ],
-  "init_script": "def on_corin_choice(index):\n    if index == 0:\n        tw.vars.set('corin_fate', 'hidden')\n        tw.npcs.remember('PIP', 'secret', 'Tamsin knows about Corin and promised to keep quiet for now.')\n        tw.story.direct('Corin is relieved but feverish. He needs a proper tonic; the herbalist would know one.')\n        return\n\n    if index == 1:\n        tw.player.transfer_item('FEVER_TONIC', 'CORIN')\n        tw.vars.set('corin_fate', 'home')\n        tw.npcs.move('CORIN', 'ROW_HOUSE', 'on a cot by the stove')\n        tw.memories.add('Tamsin brought the deserter Corin home. The town has quietly agreed not to notice him.')\n        tw.story.direct('The tonic works. Pip helps carry Corin home before dawn.')\n\n    if index == 2:\n        tw.vars.set('corin_fate', 'reported')\n        tw.npcs.hide('CORIN')\n        tw.npcs.remember('PIP', 'betrayal', 'Tamsin turned his brother in.')\n        tw.npcs.set_character('PIP', 'Quiet, bitter and exact. He does his work and says nothing to Tamsin beyond what he must.')\n        tw.memories.add('Tamsin reported the deserter Corin. Hilda took him into custody.')\n\n    tw.flags.set('NIGHT_THIEF_SOLVED')\n\ndef ask_pip():\n    if tw.flags.get('CAVE_KNOWN'):\n        return\n    if not (tw.player.has_item('BLANKET_SCRAP') or tw.flags.get('PIP_CONFRONTED') or tw.npcs.topic_heard('pip_nights')):\n        return\n    tw.dialog.choose(\n        'Pip will not quite meet your eye. He knows that you know something.',\n        [\n            'Ask him kindly where he goes at night.',\n            'Tell him honestly what you have noticed.',\n            'Leave it for now.',\n        ],\n        on_choice='on_pip_choice',\n        speaker='Pip',\n        narrate=True,\n    )\n\ndef on_pip_choice(index):\n    if index == 2 or tw.flags.get('CAVE_KNOWN'):\n        return\n    tw.flags.set('CAVE_KNOWN')\n    tw.exits.unlock('RIVER_ROAD', 'SMUGGLERS_CAVE')\n    tw.story.direct('Pip gives in and tells Tamsin about the gap behind the willow curtain, but not who waits there.')",
+  "init_script": "def on_corin_choice(index):\n    if index == 0:\n        tw.vars.set('corin_fate', 'hidden')\n        tw.npcs.remember('PIP', 'secret', 'Tamsin knows about Corin and promised to keep quiet for now.')\n        tw.story.direct('Corin is relieved but feverish. He needs a proper tonic; the herbalist would know one.')\n        return\n\n    if index == 1:\n        tw.player.transfer_item('FEVER_TONIC', 'CORIN')\n        tw.vars.set('corin_fate', 'home')\n        tw.npcs.move('CORIN', 'ROW_HOUSE', 'on a cot by the stove')\n        tw.memories.add('Tamsin brought the deserter Corin home. The town has quietly agreed not to notice him.')\n        tw.story.direct('The tonic works. Pip helps carry Corin home before dawn.')\n\n    if index == 2:\n        tw.vars.set('corin_fate', 'reported')\n        tw.npcs.hide('CORIN')\n        tw.npcs.remember('PIP', 'betrayal', 'Tamsin turned his brother in.')\n        tw.npcs.set_character('PIP', 'Quiet, bitter and exact. He does his work and says nothing to Tamsin beyond what he must.')\n        tw.memories.add('Tamsin reported the deserter Corin. Hilda took him into custody.')\n\n    tw.flags.set('NIGHT_THIEF_SOLVED')\n\ndef ask_pip():\n    if tw.flags.get('CAVE_KNOWN'):\n        return\n    if not (tw.player.has_item('BLANKET_SCRAP') or tw.flags.get('PIP_CONFRONTED') or tw.npcs.topic_heard('pip_nights')):\n        return\n    tw.dialog.choose(\n        'Pip will not quite meet your eye. He knows that you know something.',\n        [\n            'Ask him kindly where he goes at night.',\n            'Tell him honestly what you have noticed.',\n            'Leave it for now.',\n        ],\n        on_choice='on_pip_choice',\n        speaker='Pip',\n        narrate=True,\n    )\n\ndef on_pip_choice(index):\n    if index == 2 or tw.flags.get('CAVE_KNOWN'):\n        return\n    tw.flags.set('CAVE_KNOWN')\n    tw.exits.unlock('RIVER_ROAD', 'SMUGGLERS_CAVE')\n    tw.story.direct('Pip gives in and tells Tamsin about the gap behind the willow curtain, but not who waits there.')\n\ndef on_drama_song_choice(index):\n    if index == 0:\n        tw.audio.stop_speech(fade=0.5)\n        tw.audio.play('NEXT_FULL_MOON', loop=False)\n        tw.story.skip_narration()\n        tw.story.direct('Joris strikes a bright chord on his lute, and Maren sings \"Next Full Moon\" across the crowded square.')\n    else:\n        tw.story.direct('Joris nods with a grin and returns to the play.')",
   "dynamic_generation": {
     "scene_image_mode": "simple",
     "npc_image_mode": "simple",
