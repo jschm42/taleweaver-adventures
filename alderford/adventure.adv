@@ -1,0 +1,4224 @@
+{
+  "format": "TaleWeaver",
+  "version": "1.7.0",
+  "adventure": {
+    "origin_id": "1997a6cd-1dae-4ed2-a6f4-78a6734d0d85",
+    "title": "Alderford",
+    "teaser": "Your home town has known you since you were in the cradle. Time to give it something new to talk about - Alderford also serves as a feasibility study for an open-world-style adventure that makes use of NPC features including daily routines, time-of-day schedules, chatter, and timed encounters.",
+    "cover_appearance": null,
+    "version": "1.1.0",
+    "creator": "Jean Schmitz",
+    "copyright": "Copyright (c) 2026 by Jean Schmitz",
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "trailer_url": null,
+    "banner_text": "",
+    "age_rating": 12,
+    "content_warnings": [
+      "mild_humor",
+      "fantasy_violence",
+      "mild_horror"
+    ],
+    "content_guidelines": null,
+    "language": "English",
+    "original_prompt": "# Alderford\n\nAlderford is a small medieval market town at a river ford: one square, a handful of trades, a palisade, a gate that closes at night. Nothing here waits for the player. People get up, work, gossip, drink and sleep by the clock. The adventure is an open sandbox: every task is optional, may be done in any order, and the town goes on afterwards.\nDesign rule: low-key and lifelike. No chosen one, no world-ending threat, no counting puzzles. The time of day and the day of the week are the main mechanics; every hour that matters is mentioned by somebody in town.\nCreate exactly the scenes and characters declared here. The start is a Friday at 07:00, so market day is the next morning.\n\n[World]\nlanguage: English\nage_rating: 12\ncontent_warnings: fantasy_violence, mild_horror\ntone: ~warm, grounded slice of life with dry humor\nprogression: dynamic\nat_zero_hp: respawn\nrespawn_hp: 40%\nnpc_chatter: normal\ngossip: yes\nteaser: Your home town has known you since you were in the cradle. Time to give it something new to talk about.\npremise: Alderford is a small medieval market town at a river ford, some two hundred souls behind a wooden palisade. Tamsin Weaver, twenty, grew up here and has just told everyone she means to be an adventurer; people are fond of her and not yet convinced. Everybody knows her by name. The people follow their own days: shops keep hours, the gate closes from 21:00 to 06:00, Saturday is market day, Sunday is for chapel and rest. Small things have gone missing from houses at night lately. There is no main quest: she helps neighbours, explores two small dungeons and lives here. Magic is rare and quiet; the dangers are local.\nplot: Pip, the baker's apprentice, steals bread, blankets and lamp oil at night for his elder brother Corin. Corin, Tamsin's childhood friend, deserted the baron's levy and lies wounded in the old smugglers' cave. Tamsin can follow Pip at night or win his trust, then decide what happens to Corin. Everything else is optional town life.\nrules: |\n  Respect the clock. Describe light, sounds and smells that fit the hour, and let people do what their routine says.\n  Shops do not trade when their owner is away or asleep. People woken at night are grumpy but not hostile.\n  There is no money system. Neighbours pay in favours, goods and trust.\n  Never push the player towards a task. Mention at most one rumour per scene.\nwin: The story has no fixed ending; the player decides when it is over.\nwin_guard: False\ninit_script: |\n  def on_corin_choice(index):\n      if index == 0:\n          tw.vars.set('corin_fate', 'hidden')\n          tw.npcs.remember('PIP', 'secret', 'Tamsin knows about Corin and promised to keep quiet for now.')\n          tw.story.direct('Corin is relieved but feverish. He needs a proper tonic; the herbalist would know one.')\n          return\n\n      if index == 1:\n          tw.player.transfer_item('FEVER_TONIC', 'CORIN')\n          tw.vars.set('corin_fate', 'home')\n          tw.npcs.move('CORIN', 'ROW_HOUSE', 'on a cot by the stove')\n          tw.memories.add('Tamsin brought the deserter Corin home. The town has quietly agreed not to notice him.')\n          tw.story.direct('The tonic works. Pip helps carry Corin home before dawn.')\n\n      if index == 2:\n          tw.vars.set('corin_fate', 'reported')\n          tw.npcs.hide('CORIN')\n          tw.npcs.remember('PIP', 'betrayal', 'Tamsin turned his brother in.')\n          tw.npcs.set_character('PIP', 'Quiet, bitter and exact. He does his work and says nothing to Tamsin beyond what he must.')\n          tw.memories.add('Tamsin reported the deserter Corin. Hilda took him into custody.')\n\n      tw.flags.set('NIGHT_THIEF_SOLVED')\n\n[Protagonist] Tamsin Weaver\nrole: Aspiring adventurer\ngoal: Prove that she can be the adventurer she says she is, starting at home\nteaser: The weaver's daughter. Good with a knife, better with people, late for breakfast.\ncharacter: Curious, stubborn, quick to help. She knows everyone in town and still expects to be surprised.\nappearance: A wiry woman of twenty with freckles, a chestnut braid, a patched green cloak and sturdy new boots she is very proud of.\nhp: 90\nstr: 11\ndex: 14\nint: 12\nwis: 12\ncha: 14\nac: 12\nweapon: FATHERS_KNIFE\ninventory: TRAIL_BREAD\n  [Talent: TOWN_CHILD] Child of the Town\n  She knows whose kin, whose quarrel and whose habits these are.\n  target: npc\n  cost: stamina 10\n  gm: Tell the player one true everyday fact about the target: a habit, a usual haunt at this hour, a relationship or a worry. Do not reveal secrets.\n\n[Weapon: FATHERS_KNIFE] Father's Hunting Knife\ndamage: 1d6+1\ncategory: MELEE\nhit: dex\n\n[Item: TRAIL_BREAD] Heel of Rye Bread\ntype: CONSUMABLE\nheal: 10\n\n[Section: ALDERFORD_TOWN] Alderford\nposition: 45, 50\nTimber houses, muddy lanes and one proud square behind a palisade.\n\n[Section: RIVER_LANDS] The River Lands\nposition: 68, 45\nThe road, the mill and the willow banks outside the gate.\n\n## Town\n\n[Scene: HERO_HOME] The Weaver's House\nsection: ALDERFORD_TOWN\nrespawn: yes\ndecor: a loom, drying skeins of wool, a narrow bed under the eaves, a blackened kettle\nTwo warm rooms that smell of wool and porridge. Home.\n\n[Scene: CLAY_LANE] Clay Lane\nsection: ALDERFORD_TOWN\ndecor: washing lines, a rain barrel, a sleeping cat, crooked flower boxes\nA crooked lane of small houses where everyone hears everything.\n\n[Scene: ROW_HOUSE] The Row House\nsection: ALDERFORD_TOWN\ndecor: boots by the door, a long shared table, a smoking stove, curtained bunks\nShared lodgings with thin walls. The day folk snore while the watchman works, and the other way round.\n\n[Scene: MARKET_SQUARE] Market Square\nsection: ALDERFORD_TOWN\nfast_travel: yes\ndecor: a stone well, a notice post, stacked trestles, pigeons, a worn market cross\nThe heart of the town. Quiet at dawn, busy by day, crowded on Saturday, lit by two lanterns at night.\n\n[Scene: BAKERY] Oda's Bakery\nsection: ALDERFORD_TOWN\ndecor: a domed oven, flour-dusted shelves, cooling racks, a creaking loft ladder\nHot, bright and awake hours before the rest of the town. Oda sleeps in the loft.\n\n[Scene: FORGE] The Forge\nsection: ALDERFORD_TOWN\ndecor: an anvil, a leather bellows, racks of horseshoes, a quenching trough\nOpen to the square on one side, glowing red inside.\n\n[Scene: HERB_SHOP] Isolde's Herb Shop\nsection: ALDERFORD_TOWN\ndecor: hanging bundles of herbs, clay jars, a brass scale, a stuffed heron\nGreen light, a hundred smells, and labels only Isolde can read.\n\n[Scene: GENERAL_STORE] Matthis's General Store\nsection: ALDERFORD_TOWN\ndecor: coils of rope, barrels of nails, a ledger on a stand, a counter bell\nEverything the town needs, arranged with severe precision.\n\n[Scene: TAVERN] The Crooked Heron\nsection: ALDERFORD_TOWN\ndecor: a long oak bar, a wide hearth, a chalk tally board, a painted heron sign\nEmpty and sour-smelling at noon, warm and loud after dark.\n\n[Scene: CHAPEL] Chapel and Churchyard\nsection: ALDERFORD_TOWN\ndecor: plain benches, leaning gravestones, a bell rope, an old yew tree\nA small stone chapel. Between the graves behind it, steps lead down to an iron door.\n\n[Scene: GATEHOUSE] The Town Gate\nsection: ALDERFORD_TOWN\ndecor: a heavy winch, a brazier, a toll board, halberds in a rack\nThe only way in or out. Closed from 21:00 to 06:00.\n\n[Exit: HERO_HOME <-> CLAY_LANE] a green-painted door\nrevealed: yes\n[Exit: CLAY_LANE <-> ROW_HOUSE] a door that never quite shuts\n[Exit: CLAY_LANE <-> MARKET_SQUARE] a cobbled archway\nrevealed: yes\n[Exit: MARKET_SQUARE <-> BAKERY] a warm half-door\nopen_hours: 06:00-14:00\nopen_days: mon-sat\nkey_item: BAKERY_KEY\nlocked: no\nclosed_text: The half-door is bolted. Oda opens at six, except on Sundays.\n[Exit: MARKET_SQUARE <-> FORGE] a wide soot-black gateway\nopen_hours: 07:00-18:00\nopen_days: mon-sat\nclosed_text: The forge gate is chained and the fire is banked.\n[Exit: MARKET_SQUARE <-> HERB_SHOP] a low door under a heron sign\nopen_hours: 09:00-18:00\nopen_days: mon-sat\nopen_with: ISOLDE\nclosed_text: No Isolde, no herbs. She gathers along the river before nine and after two.\n[Exit: MARKET_SQUARE <-> GENERAL_STORE] a glazed shop door\nopen_hours: 08:00-12:00, 14:00-18:00\nopen_days: mon-sat\nclosed_text: A neat card says: closed. Matthis takes his noon break from twelve to two, to the minute.\n[Exit: MARKET_SQUARE <-> TAVERN] a broad tavern door\nopen_hours: 11:00-01:00\nclosed_text: The shutters are down. Greta opens at eleven.\n[Exit: MARKET_SQUARE <-> CHAPEL] a lychgate\n[Exit: MARKET_SQUARE <-> GATEHOUSE] a cart-rutted street\n[Exit: GATEHOUSE <-> RIVER_ROAD] the town gate\nopen_hours: 06:00-21:00\nkey_item: GATE_KEY\nlocked: no\nclosed_text: The gate is barred for the night. Only the watchman and whoever he trusts can use the wicket door.\n\n## River lands and dungeons\n\n[Scene: RIVER_ROAD] River Road\nsection: RIVER_LANDS\nfast_travel: yes\ndecor: a ferryman's post, reeds, a curtain of old willows, cart tracks, a mossy milestone\nThe road follows the river under old willows. At night the water shines and pale flowers open on the bank.\n\n[Scene: MILL] Wendel's Mill\nsection: RIVER_LANDS\ndecor: a turning millstone, flour sacks, a dripping waterwheel, cobwebs white with flour\nEverything shakes a little when the wheel turns.\n\n[Scene: MILL_CELLAR] The Flooded Mill Cellar\nsection: RIVER_LANDS\ndecor: floating planks, slimy brick arches, gnawed sacks, a rusted sluice pipe\nKnee-deep black water, and something large that splashes when the light moves.\n\n[Scene: CRYPT] The Founders' Crypt\nsection: ALDERFORD_TOWN\ndecor: carved stone biers, a cracked angel, burial niches, dry wreaths\nCold and dry. The knocking stops when somebody enters. Then it starts again.\n\n[Scene: SMUGGLERS_CAVE] The Smugglers' Cave\nsection: RIVER_LANDS\ndecor: a rotten rowing boat, tide marks, empty casks, a small smokeless fire\nA dry hollow behind the willows, forgotten by everyone who is over thirty.\n\n[Exit: RIVER_ROAD <-> MILL] a plank bridge over the millrace\nopen_hours: 07:00-19:00\nclosed_text: The mill is shut and the plank bridge drawn in. Wendel works from seven to seven.\n[Exit: MILL -> MILL_CELLAR] a trapdoor with a rope handle\nbidirectional: yes\n[Exit: CHAPEL -> CRYPT] an iron door below the churchyard\nbidirectional: yes\nkey_item: CRYPT_KEY\nlock: A heavy old lock. Father Anselm keeps the key.\n[Exit: RIVER_ROAD -> SMUGGLERS_CAVE] a gap behind the willow curtain\nbidirectional: yes\nguard: tw.flags.get('CAVE_KNOWN')\nlock: Only willow, ivy and rock. If there is a way through, somebody would have to show it.\n\n## People\n\n[NPC: MARTA] Marta Weaver\nin: HERO_HOME\ntype: HUMANOID\nkillable: no\nmemory: 4\nTamsin's mother, a weaver of forty-six. Proud, worried, and better informed than the watch. Raised Tamsin alone.\nrelation: ODA = friend | thirty years of shared mornings\nrelation: SELKA = friend | buys her dyes on market day\nroutine: 09:00-11:00 = CHAPEL | singing slightly off key | days: sun | wears: her good blue shawl\nroutine: 09:00-13:00 = MARKET_SQUARE | selling cloth at her stall | days: sat | at: the cloth stall\nroutine: 16:00-17:00 = MARKET_SQUARE | fetching water and news | at: the well\nroutine: 19:00-21:00 = TAVERN | sharing one small beer with Oda | days: fri\nroutine: 22:00-06:00 = HERO_HOME | asleep\n\n[NPC: ODA] Oda Baker\nin: BAKERY\ntype: HUMANOID\nkillable: no\nmemory: 4\nstay_while_engaged: yes\nThe baker, broad, loud and kind. Bread, a blanket and lamp oil have vanished from her house, and she blames rats, then ghosts.\nrelation: PIP = family | took him in when his brother left; loves him like a son\nrelation: MARTA = friend\ntopic: Pip yawning over the dough | with: PIP | convey: Pip is out most nights around ten and will not say where he goes | id: pip_nights\nroutine: 07:00-13:00 = MARKET_SQUARE | selling honey loaves | days: sat | at: the bread stall\nroutine: 09:00-11:00 = CHAPEL | trying not to nod off | days: sun\nroutine: 04:00-14:00 = BAKERY | kneading, baking and serving | days: mon-fri | at: the oven | wears: a floury apron\nroutine: 16:00-18:00 = CLAY_LANE | gossiping on a doorstep\nroutine: 19:00-21:00 = TAVERN | drinking with Marta | days: fri\nroutine: 21:00-04:00 = BAKERY | asleep in the loft | at: the loft\non_interact: |\n  if not tw.vars.get('oda_asked'):\n      tw.vars.set('oda_asked', True)\n      tw.story.direct('Oda mentions that her flour is stuck at the mill and Wendel sends excuses about his cellar.')\non_receive_item: |\n  if 'FLOUR_SACK' in received_item_ids:\n      tw.flags.set('FLOUR_DELIVERED')\n      tw.player.take_item('BAKERY_KEY')\n      tw.story.direct('Oda is delighted and gives Tamsin the bakery key: come in at any hour, there is always bread.')\n\n[NPC: PIP] Pip\nin: BAKERY\ntype: HUMANOID\nkillable: no\nmemory: 4\nchatty: yes\nOda's apprentice, eighteen, thin, quick and permanently tired. He takes food and small things for someone at night and hates lying about it. He never gives the reason unless caught or truly trusted.\nrelation: ODA = family | owes her everything\nrelation: OSRIC = rival | the watchman nearly caught him twice\nroutine: 07:00-13:00 = MARKET_SQUARE | carrying trays for Oda | days: sat\nroutine: 05:00-14:00 = BAKERY | shaping loaves and yawning | days: mon-fri\nroutine: 15:00-17:00 = MARKET_SQUARE | dozing in the sun | at: the steps of the market cross\nroutine: 21:30-23:00 = RIVER_ROAD | slipping along the willows with a bundle | wears: a dark hood\nroutine: 23:00-02:00 = SMUGGLERS_CAVE | tending to someone\non_receive_item: |\n  if 'BLANKET_SCRAP' in received_item_ids:\n      tw.flags.set('PIP_CONFRONTED')\n      tw.story.direct('Pip goes pale at the torn piece of blanket. A kind word would make him talk now.')\n\n[NPC: BRUNA] Bruna Smith\nin: ROW_HOUSE\ntype: HUMANOID\nkillable: no\nmemory: 3\nstay_while_engaged: yes\nThe smith, thirty-four, laconic, with burn scars and exact standards. Will not call Tamsin an adventurer until she has seen proof.\nrelation: GRETA = partner | everyone knows, nobody mentions it\nrelation: MATTHIS = rival | his nails are rubbish and she says so\nroutine: 07:00-18:00 = FORGE | hammering at the anvil | days: mon-sat | at: the anvil | wears: a scorched leather apron\nroutine: 19:00-23:00 = TAVERN | drinking in contented silence | at: the end of the bar\nroutine: 10:00-15:00 = RIVER_ROAD | fishing without catching anything | days: sun\non_interact: |\n  if not tw.vars.get('bruna_asked'):\n      tw.vars.set('bruna_asked', True)\n      tw.story.direct('Bruna says the river washes good iron into the old mill cellar. Bring her a lump and she will forge something worth carrying.')\non_receive_item: |\n  if 'RIVER_IRON' in received_item_ids:\n      tw.flags.set('IRON_DELIVERED')\n      tw.player.take_item('RIVER_BLADE')\n      tw.story.direct('Bruna works the iron and hands over a finished short blade. For the first time she says the word adventurer without smiling.')\n\n[NPC: ISOLDE] Isolde Fenn\nin: ROW_HOUSE\ntype: HUMANOID\nkillable: no\nmemory: 3\nstay_while_engaged: yes\nThe herbalist, sixty, sharp-tongued and observant. She has noticed that somebody is asking around about fever herbs.\nrelation: ANSELM = rival | an old argument about prayers and poultices\nrelation: WENDEL = friend\ntopic: a fever nobody admits to | with: GRETA | convey: Pip asked Isolde what helps against wound fever, \"for a friend\" | id: fever_question\nroutine: 07:00-09:00 = RIVER_ROAD | gathering herbs | at: the willow bank | wears: a wide straw hat\nroutine: 09:00-14:00 = HERB_SHOP | grinding and weighing herbs | days: mon-sat\nroutine: 14:00-15:30 = RIVER_ROAD | gathering herbs again\nroutine: 15:30-18:00 = HERB_SHOP | brewing something that smells terrible | days: mon-sat\nroutine: 19:00-20:30 = TAVERN | eating soup and judging people\non_interact: |\n  if not tw.vars.get('isolde_asked'):\n      tw.vars.set('isolde_asked', True)\n      tw.story.direct('Isolde wants moonwort for a fever tonic. It opens on the river bank only between ten at night and four in the morning, and her knees no longer like the dark.')\non_receive_item: |\n  if 'MOONWORT' in received_item_ids:\n      tw.flags.set('MOONWORT_DELIVERED')\n      tw.player.take_item('FEVER_TONIC')\n      tw.story.direct('Isolde brews the tonic and gives Tamsin the first bottle: strong stuff, for a real fever.')\n\n[NPC: MATTHIS] Matthis Krell\nin: ROW_HOUSE\ntype: HUMANOID\nkillable: no\nmemory: 2\nThe storekeeper, fifty, precise to the minute, hopelessly in love with the pedlar Selka and unable to say so.\ninventory: SEALED_LETTER\nrelation: SELKA = friend | in love, tells nobody, everybody knows\nrelation: BRUNA = rival | her opinion of his nails\nroutine: 08:00-12:00 = GENERAL_STORE | serving customers | days: mon-sat | at: the counter | wears: a spotless grey apron\nroutine: 12:00-14:00 = MARKET_SQUARE | eating the same lunch on the same bench | days: mon-sat\nroutine: 14:00-18:00 = GENERAL_STORE | counting stock | days: mon-sat\nroutine: 09:00-11:00 = CHAPEL | sitting very straight | days: sun\nroutine: 18:30-20:00 = TAVERN | drinking one glass of wine\non_interact: |\n  if not tw.vars.get('letter_given'):\n      tw.vars.set('letter_given', True)\n      tw.npcs.give_to_player('MATTHIS', 'SEALED_LETTER')\n      tw.story.direct('Matthis blushes and entrusts Tamsin with a sealed letter for Selka, to be delivered at her stall on market day, Saturday morning.')\n\n[NPC: GRETA] Greta Holm\nin: TAVERN\ntype: HUMANOID\nkillable: no\nmemory: 3\nThe innkeeper, forty, a widow with a big laugh and a good memory. Lost her late husband's ring at a burial in the crypt.\nrelation: BRUNA = partner\nrelation: ISOLDE = friend\nroutine: 09:00-10:30 = MARKET_SQUARE | buying supplies\nroutine: 11:00-01:00 = TAVERN | pouring, laughing, keeping the peace | at: the bar\nroutine: 02:00-08:30 = TAVERN | asleep upstairs | at: the upper floor\non_interact: |\n  if not tw.vars.get('greta_asked'):\n      tw.vars.set('greta_asked', True)\n      tw.story.direct('Greta rubs a pale mark on her finger. She lost her ring at the last burial, down in the crypt, and has not had the heart to go back.')\non_receive_item: |\n  if 'GRETAS_RING' in received_item_ids:\n      tw.flags.set('RING_RETURNED')\n      tw.story.direct('Greta cannot speak for a moment. From now on Tamsin eats and drinks at the Crooked Heron for free.')\n\n[NPC: ANSELM] Father Anselm\nin: CHAPEL\ntype: HUMANOID\nkillable: no\nmemory: 2\nThe priest, seventy, gentle, a little deaf, and honest about being afraid of his own crypt.\ninventory: CRYPT_KEY\nrelation: ISOLDE = rival | their argument is the best part of his week\nrelation: OSRIC = friend | they play draughts badly\nroutine: 09:00-11:00 = CHAPEL | holding the service | days: sun | at: the altar | wears: a mended white vestment\nroutine: 14:00-16:00 = MARKET_SQUARE | playing draughts against himself | at: the well\nroutine: 17:00-18:30 = TAVERN | playing draughts with Osric | days: mon-sat\nroutine: 21:00-05:30 = CHAPEL | asleep in the vestry | at: the vestry\non_interact: |\n  if not tw.vars.get('crypt_key_given'):\n      tw.vars.set('crypt_key_given', True)\n      tw.npcs.give_to_player('ANSELM', 'CRYPT_KEY')\n      tw.story.direct('Anselm admits that something knocks in the founders\\' crypt and gives Tamsin the key. He says the parish book on the lectern knows more than he does.')\n\n[NPC: OSRIC] Osric the Night Watchman\nin: ROW_HOUSE\ntype: HUMANOID\nkillable: no\nmemory: 3\nstay_while_engaged: yes\nThe night watchman, fifty-eight, sleeps by day and complains by night. His lantern is nearly dry and he is ashamed that the thief gets past him.\ninventory: GATE_KEY\nrelation: HILDA = colleague | hands over the gate twice a day\nrelation: ANSELM = friend\ntopic: footprints under the willows | with: HILDA | convey: somebody leaves prints along the river road between half past nine and eleven at night, always near the willow curtain | id: willow_prints\nroutine: 08:00-16:30 = ROW_HOUSE | fast asleep and snoring | at: the curtained bunk\nroutine: 17:00-18:30 = TAVERN | having breakfast, as he calls it | days: mon-sat\nroutine: 20:30-23:00 = GATEHOUSE | barring the gate and warming his hands | wears: a long coat and a lantern\nroutine: 23:00-02:00 = MARKET_SQUARE | walking his round | wears: a long coat and a lantern\nroutine: 02:00-06:30 = GATEHOUSE | keeping watch by the brazier\non_receive_item: |\n  if 'LAMP_OIL' in received_item_ids:\n      tw.flags.set('OIL_DELIVERED')\n      tw.npcs.give_to_player('OSRIC', 'GATE_KEY')\n      tw.story.direct('Osric fills his lantern and lends Tamsin his spare key for the wicket door, so she can come and go at night.')\n\n[NPC: HILDA] Hilda Voss\nin: ROW_HOUSE\ntype: HUMANOID\nkillable: no\nmemory: 3\nstr: 15\nac: 15\nThe day guard and the closest thing to law in Alderford. Fair, bored, forty-one. Takes the thefts seriously because nothing else happens.\nrelation: OSRIC = colleague | covers for him when he oversleeps\nrelation: BRUNA = friend\nroutine: 06:00-20:30 = GATEHOUSE | checking carts at the gate | days: mon-fri | wears: a polished breastplate\nroutine: 07:00-14:00 = MARKET_SQUARE | keeping an eye on the crowd | days: sat | wears: a polished breastplate\nroutine: 14:00-20:30 = GATEHOUSE | counting departing carts | days: sat\nroutine: 12:00-16:00 = RIVER_ROAD | walking her old dog | days: sun\nroutine: 21:00-05:30 = ROW_HOUSE | asleep\n\n[NPC: WENDEL] Wendel Miller\nin: MILL\ntype: HUMANOID\nkillable: no\nmemory: 2\nThe miller, sixty-two, dusty, evasive about his cellar: the sluice jammed, the water rose, and a rat the size of a dog moved in.\ninventory: FLOUR_SACK\nrelation: ISOLDE = friend\nrelation: ODA = friend | embarrassed about the late flour\nroutine: 08:00-12:00 = MARKET_SQUARE | selling flour and excuses | days: sat\nroutine: 09:00-11:00 = CHAPEL | shedding flour on the bench | days: sun\nroutine: 07:00-19:00 = MILL | grinding grain | at: the millstone\nroutine: 20:00-06:00 = MILL | asleep on the sacks\non_interact: |\n  if tw.flags.get('CELLAR_CLEAR') and not tw.vars.get('flour_given'):\n      tw.vars.set('flour_given', True)\n      tw.npcs.give_to_player('WENDEL', 'FLOUR_SACK')\n      tw.story.direct('Wendel thanks Tamsin for the cellar and hands her the overdue flour for Oda.')\n  elif not tw.flags.get('CELLAR_CLEAR'):\n      tw.story.direct('Wendel confesses that he cannot reach his stored flour: a giant rat holds the flooded cellar.')\n\n[NPC: SELKA] Selka the Pedlar\nin: RIVER_ROAD\nposition: beside her painted wagon\ntype: HUMANOID\nkillable: no\nmemory: 3\nA travelling pedlar, forty-five, camped by the river road between markets. Sells dyes, oil and stories; keeps business strictly to her stall.\ninventory: LAMP_OIL\nrelation: MARTA = friend\nrelation: MATTHIS = friend | waits for him to finally say something\nroutine: 07:00-14:00 = MARKET_SQUARE | selling dyes, oil and tall tales | days: sat | at: the painted wagon | wears: a coat of many patches\nroutine: 18:00-23:00 = TAVERN | trading stories for supper | days: sat\non_receive_item: |\n  if 'SEALED_LETTER' not in received_item_ids:\n      pass\n  elif tw.npcs.get('SELKA').current_scene_id != 'MARKET_SQUARE':\n      tw.npcs.give_to_player('SELKA', 'SEALED_LETTER')\n      tw.story.direct('Selka hands the letter back unopened: post and business at her stall only, on market day.')\n  else:\n      tw.flags.set('LETTER_DELIVERED')\n      tw.npcs.give_to_player('SELKA', 'LAMP_OIL')\n      tw.npcs.set_relation('SELKA', 'MATTHIS', 'partner', 'he finally wrote it down')\n      tw.story.direct('Selka reads the letter twice and laughs with wet eyes. She gives Tamsin a flask of lamp oil, for the watchman whose lantern is always dry.')\n\n## Dungeon creatures\n\n[NPC: CELLAR_RAT] The Miller's Rat\nin: MILL_CELLAR\ntype: MONSTER\nhp: 28\ndex: 13\nac: 11\nattack: on_sight\nmain_attack: Yellow Teeth | 1d6 | melee | dex\nA rat the size of a hound, scarred and territorial.\non_defeat: tw.flags.set('CELLAR_CLEAR')\n\n[NPC: BONE_WARDEN] The Restless Warden\nin: CRYPT\ntype: MONSTER\nhp: 45\nstr: 14\nac: 13\nmain_attack: Rusted Mace | 1d8 | melee | str\nThe bones of the first watchman of Alderford. He knocks because his vigil lamp has gone out. He does not attack first; he only blocks the inner niches and knocks.\non_defeat: tw.flags.set('CRYPT_QUIET')\n\n## Things\n\n[Readable: NOTICE] Notices on the Market Post\nin: MARKET_SQUARE\nportable: no\nformat: SIGN\ntext: Market every Saturday, 7 to 2. Gate closes at 21 and opens at 6, no exceptions. LOST at night: one blanket, two loaves, lamp oil, bandages. Whoever knows something, speak to Hilda. Sunday service at 9.\n\n[Readable: PARISH_BOOK] Parish Book\nin: CHAPEL\nportable: no\nformat: BOOK\ntext: Aldric, first watchman, swore to keep his vigil as long as his lamp burned. Every winter the priest took a candle from the altar and lit it anew. The entry for the last winter is missing. In another hand: I forgot. God forgive me, the stairs are so steep.\n\n[Item: ALTAR_CANDLE] Altar Candle\nin: CHAPEL\ntype: PICKABLE\nA thick beeswax candle, burning steadily.\n\n[Switch: VIGIL_LAMP] Aldric's Vigil Lamp\nin: CRYPT\nstates: DARK=Dark, LIT=Burning\ninitial: DARK\ntransition: DARK -> LIT | item: ALTAR_CANDLE | fail: The wick is dry and cold. It needs a living flame, and not just any. | success: The old lamp takes the flame, and the knocking stops.\non_success: |\n  tw.flags.set('CRYPT_QUIET')\n  tw.npcs.hide('BONE_WARDEN')\n  tw.story.direct('The warden lowers his mace, bows and crumbles into quiet dust.')\n\n[Item: GRETAS_RING] Greta's Silver Ring\nin: CRYPT\ntype: PICKABLE\nhidden: yes\nreveal: The player searches the burial niches after the warden is laid to rest or defeated.\nA plain silver ring with a worn inscription: H. and G.\n\n[Switch: SLUICE_WHEEL] Rusted Sluice Wheel\nin: MILL_CELLAR\nstates: SHUT, OPEN\ninitial: SHUT\ntransition: SHUT -> OPEN | guard: tw.flags.get('CELLAR_CLEAR') | fail: Not with that rat at your back. | success: The wheel shrieks, and the black water drains away.\non_success: tw.objects.reveal('RIVER_IRON')\n\n[Item: RIVER_IRON] Lump of River Iron\nin: MILL_CELLAR\ntype: PICKABLE\nhidden: yes\nreveal: script\nHeavy, rust-red and washed smooth by the river.\n\n[Item: FLOUR_SACK] Sack of Fine Flour\ntype: PICKABLE\n\n[Item: SEALED_LETTER] Sealed Letter\ntype: PICKABLE\nAddressed to Selka in painfully neat handwriting.\n\n[Item: LAMP_OIL] Flask of Lamp Oil\ntype: PICKABLE\n\n[Item: MOONWORT] Moonwort\nin: RIVER_ROAD\ntype: PICKABLE\nhidden: yes\nreveal: script\nPale flowers that open in the dark and close before dawn.\n\n[Item: FEVER_TONIC] Fever Tonic\ntype: PICKABLE\nhidden: yes\nreveal: script\nin: HERB_SHOP\n\n[Item: BLANKET_SCRAP] Torn Scrap of Blanket\nin: RIVER_ROAD\ntype: PICKABLE\nhidden: yes\nreveal: The player searches the willows or looks for tracks.\nOda's red stitching, caught on a willow branch.\n\n[Item: BAKERY_KEY] Bakery Key\nin: BAKERY\ntype: KEY\nhidden: yes\nreveal: script\n\n[Item: GATE_KEY] Wicket Door Key\ntype: KEY\n\n[Item: CRYPT_KEY] Crypt Key\ntype: KEY\n\n[Weapon: RIVER_BLADE] River-Iron Blade\nin: FORGE\nhidden: yes\nreveal: script\ndamage: 1d8+2\ncategory: MELEE\nhit: dex\n\n## The quiet thread\n\n[Sequence: 1] Small Things Go Missing\nactivation: HERO_HOME\ndescription: Friday morning in Alderford. Porridge, wool, a mother with opinions, and a whole town that has known you forever. Someone has been taking small things from the houses at night, but there is no hurry. There never is, here.\nguard: tw.flags.get('NIGHT_THIEF_SOLVED')\nxp: 200\ngm_brief: Pip steals for his wounded brother Corin, who deserted the baron's levy and hides in the smugglers' cave behind the willow curtain on the river road. The stolen things are what a sick man needs. Corin and Tamsin were best friends and once planned to leave together. Pip walks the river road from 21:30 to 23:00. Never name him as the thief before the player has evidence.\nwalkthrough: Read the notice in the square: blanket, bread, oil and bandages are what a sick person needs. Oda and Isolde drop hints about Pip. Either be on the river road between 21:30 and 23:00 and see Pip slip behind the willows, or find the torn blanket scrap there and confront him kindly. Both open the cave. Talk to Corin and decide. To bring him home, first gather moonwort on the river road between 22:00 and 04:00 and have Isolde brew the fever tonic. The gate closes at 21:00: leave before that, or earn the wicket key from Osric.\n  [Rule: PIP_TRUSTS] The player confronts Pip kindly or honestly about what he does at night.\n  guard: tw.player.has_item('BLANKET_SCRAP') or tw.flags.get('PIP_CONFRONTED') or tw.npcs.topic_heard('pip_nights')\n  max: 1\n  script: |\n    tw.flags.set('CAVE_KNOWN')\n    tw.exits.unlock('RIVER_ROAD', 'SMUGGLERS_CAVE')\n    tw.story.direct('Pip gives in and tells Tamsin about the gap behind the willow curtain, but not who waits there.')\n\n[NPC: CORIN] Corin\nin: SMUGGLERS_CAVE\ntype: HUMANOID\nkillable: no\nmemory: 4\nPip's elder brother, twenty-one, a deserter from the baron's levy with an infected wound. Tamsin's closest childhood friend, ashamed that she finds him like this.\nrelation: PIP = family | the boy risks everything for him\non_interact: |\n  if tw.scene.id == 'SMUGGLERS_CAVE' and tw.vars.get('corin_fate', 'hidden') == 'hidden':\n      tw.dialog.choose(\n          'Corin looks up at you, feverish. \"So. What happens now, Tam?\"',\n          [\n              'Keep his secret for now.',\n              {'label': 'Give him the fever tonic and bring him home.', 'visible_if': \"tw.player.has_item('FEVER_TONIC')\"},\n              'Tell Hilda. This cannot go on.',\n          ],\n          on_choice='on_corin_choice',\n          speaker='Corin',\n          narrate=True,\n      )\n\n[Script: FOLLOW_PIP] Seeing Pip slip away\ntrigger: on_logic_pass_done\ncode: |\n  if tw.scene.id == 'RIVER_ROAD' and not tw.flags.get('CAVE_KNOWN'):\n      if tw.npcs.get('PIP').current_scene_id == 'RIVER_ROAD':\n          tw.flags.set('CAVE_KNOWN')\n          tw.exits.unlock('RIVER_ROAD', 'SMUGGLERS_CAVE')\n          tw.story.direct('A hooded figure with a bundle, Pip by his walk, slips through a gap behind the willow curtain.')\n\n[Script: MOONWORT_OPENS] Moonwort opens at night\ntrigger: on_logic_pass_done\ncode: |\n  flower = tw.objects.get('MOONWORT')\n  if tw.scene.id == 'RIVER_ROAD' and flower.location.get('id') == 'RIVER_ROAD':\n      night = tw.time.hour >= 22 or tw.time.hour < 4\n\n      if night and flower.is_hidden:\n          flower.reveal()\n          tw.story.direct('Pale moonwort opens along the bank.')\n      elif not night and not flower.is_hidden:\n          flower.hide()\n\n[Sidequest: FLOUR_FOR_ODA] Flour for Oda\nregion: RIVER_LANDS\ngoal: Free the mill cellar of its rat and bring Oda her overdue flour.\nguard: tw.flags.get('FLOUR_DELIVERED')\nxp: 100\n\n[Sidequest: RIVER_IRON_QUEST] Iron from the River\nregion: RIVER_LANDS\ngoal: Drain the mill cellar and bring Bruna a lump of river iron.\nguard: tw.flags.get('IRON_DELIVERED')\nxp: 100\n\n[Sidequest: MOONWORT_QUEST] What Blooms at Night\nregion: RIVER_LANDS\ngoal: Pick moonwort on the river bank at night and bring it to Isolde.\nguard: tw.flags.get('MOONWORT_DELIVERED')\nxp: 100\n\n[Sidequest: LETTER_QUEST] A Letter for Market Day\nregion: ALDERFORD_TOWN\ngoal: Deliver Matthis's letter to Selka at her stall on Saturday.\nguard: tw.flags.get('LETTER_DELIVERED')\nxp: 75\n\n[Sidequest: OIL_QUEST] A Light for the Watchman\nregion: ALDERFORD_TOWN\ngoal: Bring Osric oil for his lantern.\nguard: tw.flags.get('OIL_DELIVERED')\nxp: 75\n\n[Sidequest: CRYPT_QUEST] The Knocking Below\nregion: ALDERFORD_TOWN\ngoal: Find out what knocks in the founders' crypt and give it peace, one way or the other.\nguard: tw.flags.get('CRYPT_QUIET')\nxp: 150\n\n[Sidequest: RING_QUEST] Greta's Ring\nregion: ALDERFORD_TOWN\ngoal: Find Greta's lost ring in the crypt and return it.\nguard: tw.flags.get('RING_RETURNED')\nxp: 100\n\n[Award: GOOD_NEIGHBOUR] Good Neighbour\ntier: silver\nrequires: Help Oda, Bruna, Isolde, Osric and Greta.\nguard: tw.flags.get('FLOUR_DELIVERED') and tw.flags.get('IRON_DELIVERED') and tw.flags.get('MOONWORT_DELIVERED') and tw.flags.get('OIL_DELIVERED') and tw.flags.get('RING_RETURNED')\n\n[Award: LAMPLIGHTER] Lamplighter\ntier: gold\nrequires: Lay the warden to rest without a fight.\nguard: tw.switches.is_state('VIGIL_LAMP', 'LIT')\n",
+    "premise": "Alderford is a small medieval market town at a river ford, some two hundred souls behind a wooden palisade. Tamsin Weaver, twenty, grew up here and has just told everyone she means to be an adventurer; people are fond of her and not yet convinced. Everybody knows her by name. The town lives by the clock: a daily morning market runs from 07:30 to 12:00 with a grand market on Saturday; every afternoon from 14:30 to 16:30, Maren and Joris perform a drama on the Market Square stage; an ancient oak in the center of the square offers a bench to rest; the gate closes from 21:00 to 06:00; Sunday is for the Yew Yard gathering\u2014where anyone may step onto the Speaking Stone\u2014and rest. After nightfall, street thieves prowl the lanes, restless undead stir in the Yew Yard, nocturnal beasts replace daytime wildlife in the River Lands, and three hidden passages open only at certain hours. There is no main quest: Tamsin helps neighbours, explores timed dungeons, and lives here. Magic is rare and quiet; the dangers are local.",
+    "image_url": "assets/e313a5ad_cover.webp",
+    "rule_enforcement_mode": "rpg",
+    "sequence_progression_mode": "linear",
+    "dynamic_generation": {
+      "scene_image_mode": "simple",
+      "npc_image_mode": "simple",
+      "item_image_mode": "simple",
+      "audio_mode": "inherit",
+      "generation_model": "mechanics",
+      "max_npcs": 2,
+      "npc_type_caps": {
+        "humanoid": 2,
+        "being": 2,
+        "animal": 2,
+        "monster": 2
+      },
+      "spawn_chances": {
+        "npc": 55,
+        "enemy": 35,
+        "humanoid": 50,
+        "being": 20,
+        "animal": 30,
+        "monster": 25,
+        "item": 75,
+        "container": 30,
+        "switch": 20
+      },
+      "interlude_quote_enabled": true
+    },
+    "time_per_turn": 10,
+    "pacing_minutes": 5,
+    "max_time_per_turn": null,
+    "gm_time_control": true,
+    "max_memory_turns": 20,
+    "clock_enabled": true,
+    "selected_tone": {
+      "id": "classic-rpg",
+      "name": "Classic RPG",
+      "description": "Heroic quests with balanced drama and wonder.",
+      "instruction": "Keep a clear quest structure with meaningful choices, memorable allies and rivals, and a steady balance of danger, discovery and reward.",
+      "image_url": "/assets/catalog/tones/5fe78e50_classic-rpg.webp"
+    },
+    "narrator_voice": null,
+    "audio_tracks": [],
+    "cutscenes": [
+      {
+        "id": "ONE_NIGHT_IN_ALDERFORD",
+        "title": "One Night in Alderford",
+        "audio_track_id": null,
+        "image_style": "",
+        "slides": [
+          {
+            "id": "542cff70",
+            "passages": [
+              "Alderford, a little after midnight. Two hundred souls behind a wooden palisade, and nearly all of them are snoring.",
+              "Nearly all."
+            ],
+            "image_url": "assets/0980b4d7_scene.webp",
+            "image_prompt": "A small medieval market square long after midnight, an elderly night watchman with a dim lantern on his round, moonlight and river mist"
+          },
+          {
+            "id": "d5593569",
+            "passages": [
+              "In the morning, somebody will be missing a blanket. Somebody else, two loaves of bread.",
+              "By noon it will have been rats. By supper, ghosts."
+            ],
+            "image_url": "assets/2ebead77_scene.webp",
+            "image_prompt": "A flour-dusted bakery shelf at night with a gap where two loaves are missing, a half-open shutter, a sleeping cat"
+          },
+          {
+            "id": "e18e9431",
+            "passages": [
+              "Then the sky turns grey over the river, the gate creaks open, and the town forgives itself another night.",
+              "And in a small house on Clay Lane, somebody has decided to become an adventurer. The boots are new. The plan is not quite finished."
+            ],
+            "image_url": "assets/22baa609_scene.webp",
+            "image_prompt": "A weaver's house at dawn, brand-new leather boots at the foot of a loft ladder, a loom and drying wool"
+          }
+        ]
+      },
+      {
+        "id": "BEHIND_THE_WILLOWS",
+        "title": "Behind the Willows",
+        "audio_track_id": null,
+        "image_style": "",
+        "slides": [
+          {
+            "id": "20c0f79d",
+            "passages": [
+              "Behind the willow curtain, the river goes quiet. Somebody has swept the sand. Somebody has kept the fire small, so that no smoke would show."
+            ],
+            "image_url": "assets/ea1ce73f_scene.webp",
+            "image_prompt": "View through parted willow branches into a dry river-bank cave with a tiny ember fire and a rotten rowing boat"
+          },
+          {
+            "id": "2a01d78b",
+            "passages": [
+              "A blanket with red stitching. Bread, half eaten. Lamp oil, and a neat row of bandages.",
+              "So much for the ghosts."
+            ],
+            "image_url": "assets/c69c4aa9_scene.webp",
+            "image_prompt": "Still life in a cave: a mended blanket with red stitching, bread, a flask of lamp oil and rolled bandages by ember light"
+          },
+          {
+            "id": "f3657e5e",
+            "passages": [
+              "He is thinner than you remember. Where the baron's badge used to be, there are only torn threads.",
+              "You once planned to leave Alderford together. Corin went first."
+            ],
+            "image_url": "assets/e52458c9_scene.webp",
+            "image_prompt": "A gaunt young deserter with a bandaged side under a blanket in a small cave, looking up, ashamed and relieved"
+          }
+        ]
+      },
+      {
+        "id": "THE_VIGIL_ENDS",
+        "title": "The Vigil",
+        "audio_track_id": null,
+        "image_style": "",
+        "slides": [
+          {
+            "id": "a206ee90",
+            "passages": [
+              "The flame leans, shrinks, and takes hold. Light climbs the old chain, link by link."
+            ],
+            "image_url": "assets/e2fa1320_scene.webp",
+            "image_prompt": "Close view of an ancient bronze oil lamp on a chain as a candle lights its wick in a dark stone vault"
+          },
+          {
+            "id": "527af7eb",
+            "passages": [
+              "Aldric, first watchman of Alderford, swore to keep his watch for as long as his lamp burned.",
+              "When it went dark, he knocked for somebody to light it. He has been knocking ever since."
+            ],
+            "image_url": "assets/dd6c8e25_scene.webp",
+            "image_prompt": "A skeleton in an old watchman's coat looks up at a burning lamp in a small stone vault, his mace lowered"
+          },
+          {
+            "id": "0e4d8682",
+            "passages": [
+              "He lowers the mace. He bows, a little stiffly, the way watchmen do at the end of a long shift.",
+              "Then there is only dust, and the lamp, and no knocking at all."
+            ],
+            "image_url": "assets/7595e119_scene.webp",
+            "image_prompt": "A rusted helmet and an old mace in a drift of dust beneath a steadily burning lamp in an empty stone vault"
+          }
+        ]
+      }
+    ],
+    "intro_cutscene_id": "ONE_NIGHT_IN_ALDERFORD",
+    "win_cutscene_id": null,
+    "game_over_cutscene_id": null,
+    "audio_enabled": true,
+    "fast_travel_enabled": true,
+    "world_map_layout": {
+      "cols": 1,
+      "rows": 1,
+      "tiles": [
+        {
+          "col": 0,
+          "row": 0,
+          "url": "assets/a898f108_scene.webp"
+        }
+      ]
+    },
+    "title_track_id": null,
+    "ui_theme": {
+      "skin": "chronicle"
+    },
+    "selected_image_styles": [
+      {
+        "id": "dark-fantasy-painting",
+        "name": "Dark Fantasy Painting",
+        "description": "Moody oil painting with dramatic contrast and medieval grit.",
+        "instruction": "dark fantasy oil painting, dramatic chiaroscuro, visible textured brushwork, deep shadows with warm firelight highlights, muted earthy palette with ember accents, weathered medieval materials, atmospheric haze",
+        "image_url": "/assets/catalog/styles/21a67697_dark-fantasy-painting.webp"
+      }
+    ],
+    "generate_scene_images": false,
+    "generate_npc_images": false,
+    "generate_item_images": false,
+    "min_scenes": null,
+    "max_scenes": null,
+    "min_items": null,
+    "max_items": null,
+    "container_generation_enabled": true,
+    "scripts_generation_enabled": true,
+    "min_containers": null,
+    "max_containers": null,
+    "text_log_generation_enabled": true,
+    "min_text_logs": null,
+    "max_text_logs": null,
+    "quest_generation_enabled": true,
+    "min_quests": null,
+    "max_quests": null,
+    "award_generation_enabled": false,
+    "min_awards": null,
+    "max_awards": null,
+    "plot": "Pip, the baker's apprentice, steals bread, blankets and lamp oil at night for his elder brother Corin. Corin, Tamsin's childhood friend, deserted the baron's levy and lies wounded in the old smugglers' cave. Tamsin can follow Pip at night or win his trust, then decide what happens to Corin. Everything else is optional town life.",
+    "rules": "Respect the clock. Describe light, sounds and smells that fit the hour, and let people, animals, thieves, and undead do what their routine and the hour say.\nShops do not trade when their owner is away or asleep. People woken at night are grumpy but not hostile.\nThere is no money system. Neighbours pay in favours, goods and trust.\nNever push the player towards a task. Mention at most one rumour per scene.\nWhen Tamsin sleeps, or waits for a certain hour, let exactly that much time pass.",
+    "intro_text": "Friday, seven in the morning. The gate has been open for an hour, the smell of Oda's bread has reached Clay Lane, and somewhere Bruna's hammer has found its rhythm. You came down the ladder in your new boots and told your mother, again, that you are an adventurer now. She put a bowl of porridge in front of you. Outside, Alderford is going about its day.\n\nAuthor's Note: Alderford also serves as a feasibility study for an open-world-style adventure that makes full use of NPC features\u2014including daily routines, time-of-day schedules, relations, chatter, and timed encounters.",
+    "completed_condition": "The story has no fixed ending; the player decides when it is over.",
+    "gameover_condition": "",
+    "completed_guard_expression": "False",
+    "gameover_guard_expression": "tw.flags.get('ALDERFORD_LOST')",
+    "tts_director_notes": "",
+    "starting_timestamp": 0,
+    "is_adventure_generator": false,
+    "time_system": "relative",
+    "time_config": {
+      "start_date": "1342-05-04",
+      "start_time": "07:00",
+      "initial_day": 1,
+      "time_format": "24h",
+      "day_label": "Day",
+      "unit_name": "Blobs",
+      "initial_value": 0,
+      "calendar_pacing_value": 10,
+      "calendar_pacing_unit": "Minutes",
+      "calendar_max_value": null,
+      "calendar_max_unit": "Minutes"
+    },
+    "game_over_rules": {
+      "on_zero_hp": "respawn",
+      "respawn_hp_percent": 40
+    },
+    "npc_conversations": {
+      "chatter": "NORMAL",
+      "gossip": true
+    },
+    "features": null,
+    "allow_dynamic_items": false,
+    "can_damage_npcs": true,
+    "npcs_can_damage_protagonist": true,
+    "cover_source_adventure_id": null,
+    "cover_source_adventure_name": null,
+    "cover_similarity_percent": 50,
+    "allow_reuse_source_assets": true,
+    "character_presets": [
+      {
+        "id": "HERO",
+        "name": "Tamsin Weaver",
+        "role": "Aspiring adventurer",
+        "teaser": "The weaver's daughter. Good with a knife, better with people, late for breakfast.",
+        "description": "Tamsin Weaver grew up between her mother's loom and the gossip of Alderford's market, learning to mend cloth, read faces and slip out before breakfast was on the table. She has known Corin since childhood and still thinks of the town as a place full of stories she has not yet heard. A wiry woman of twenty with freckles and a chestnut braid, she wears a patched green cloak over practical clothes and sturdy new boots she is very proud of. She keeps a sharp knife at her belt and a quicker answer on her tongue, and she is determined to prove that an adventurer can begin at home.",
+        "goal": "Prove that she can be the adventurer she says she is, starting at home",
+        "character": "Curious, stubborn, quick to help. She knows everyone in town and still expects to be surprised.",
+        "appearance": "A wiry woman of twenty with freckles, a chestnut braid, a patched green cloak and sturdy new boots she is very proud of.",
+        "voice": "EXAVITQu4vr4xnSDxMaL",
+        "profile_image": "assets/a36aae16_hero.webp",
+        "tags": [],
+        "strength": 11,
+        "dexterity": 14,
+        "intelligence": 12,
+        "wisdom": 12,
+        "charisma": 14,
+        "armor_class": 12,
+        "hp": 90,
+        "stamina": 100,
+        "mana": 100,
+        "talents": [
+          {
+            "id": "TOWN_CHILD",
+            "name": "Child of the Town",
+            "description": "She knows whose kin, whose quarrel and whose habits these are.",
+            "target_type": "NPC",
+            "cost_type": "stamina",
+            "cost": 10,
+            "gm_hint": "Tell the player one true everyday fact about the target: a habit, a usual haunt at this hour, a relationship or a worry. Do not reveal secrets.",
+            "max_uses": null
+          }
+        ],
+        "special_actions": [],
+        "exp": 0,
+        "starting_inventory": [
+          "TRAIL_BREAD"
+        ],
+        "starting_equipment": {
+          "MainHand": "FATHERS_KNIFE"
+        },
+        "on_hp_change_script": "",
+        "on_hp_change_text": "",
+        "on_status_change_script": "",
+        "on_status_change_text": ""
+      }
+    ],
+    "character_selection": {
+      "hero_sources": "both",
+      "mode": "fixed",
+      "default_hero_id": "HERO",
+      "known_tags": [],
+      "allow_library": true,
+      "allow_portrait_redraw": false,
+      "stat_rules": null,
+      "library_kit": {
+        "inventory": [],
+        "equipment": {}
+      },
+      "roster_version": 2
+    },
+    "start_scene_id": "HERO_HOME"
+  },
+  "protagonist": {
+    "name": "Tamsin Weaver",
+    "role": "Aspiring adventurer",
+    "teaser": "The weaver's daughter. Good with a knife, better with people, late for breakfast.",
+    "description": "Tamsin Weaver grew up between her mother's loom and the gossip of Alderford's market, learning to mend cloth, read faces and slip out before breakfast was on the table. She has known Corin since childhood and still thinks of the town as a place full of stories she has not yet heard. A wiry woman of twenty with freckles and a chestnut braid, she wears a patched green cloak over practical clothes and sturdy new boots she is very proud of. She keeps a sharp knife at her belt and a quicker answer on her tongue, and she is determined to prove that an adventurer can begin at home.",
+    "goal": "Prove that she can be the adventurer she says she is, starting at home",
+    "character": "Curious, stubborn, quick to help. She knows everyone in town and still expects to be surprised.",
+    "appearance": "A wiry woman of twenty with freckles, a chestnut braid, a patched green cloak and sturdy new boots she is very proud of.",
+    "voice": "EXAVITQu4vr4xnSDxMaL",
+    "profile_image": "assets/a36aae16_hero.webp",
+    "tags": [],
+    "strength": 11,
+    "dexterity": 14,
+    "intelligence": 12,
+    "wisdom": 12,
+    "charisma": 14,
+    "armor_class": 12,
+    "hp": 90,
+    "stamina": 100,
+    "mana": 100,
+    "talents": [
+      {
+        "id": "TOWN_CHILD",
+        "name": "Child of the Town",
+        "description": "She knows whose kin, whose quarrel and whose habits these are.",
+        "target_type": "NPC",
+        "cost_type": "stamina",
+        "cost": 10,
+        "gm_hint": "Tell the player one true everyday fact about the target: a habit, a usual haunt at this hour, a relationship or a worry. Do not reveal secrets.",
+        "max_uses": null
+      }
+    ],
+    "special_actions": [],
+    "exp": 0,
+    "starting_inventory": [
+      "TRAIL_BREAD"
+    ],
+    "starting_equipment": {
+      "MainHand": "FATHERS_KNIFE"
+    },
+    "on_hp_change_script": "",
+    "on_hp_change_text": "",
+    "on_status_change_script": "",
+    "on_status_change_text": "",
+    "inventory": [
+      "TRAIL_BREAD"
+    ],
+    "equipment": {
+      "MainHand": "FATHERS_KNIFE"
+    },
+    "max_hp": 90,
+    "max_stamina": 100,
+    "max_mana": 100,
+    "stats": {
+      "talents": [
+        {
+          "id": "TOWN_CHILD",
+          "name": "Child of the Town",
+          "description": "She knows whose kin, whose quarrel and whose habits these are.",
+          "target_type": "NPC",
+          "cost_type": "stamina",
+          "cost": 10,
+          "gm_hint": "Tell the player one true everyday fact about the target: a habit, a usual haunt at this hour, a relationship or a worry. Do not reveal secrets.",
+          "max_uses": null
+        }
+      ],
+      "special_actions": [],
+      "tags": [],
+      "on_hp_change_script": "",
+      "on_hp_change_text": "",
+      "on_status_change_script": "",
+      "on_status_change_text": ""
+    }
+  },
+  "start_scene_id": "HERO_HOME",
+  "sections": [
+    {
+      "id": "ALDERFORD_TOWN",
+      "label": "Alderford",
+      "description": "Timber houses, muddy lanes and one proud square behind a palisade.",
+      "map_x": 53.5,
+      "map_y": 37.4,
+      "order_index": 0,
+      "status": "built",
+      "brief": "",
+      "summary": "",
+      "planned_links": [],
+      "generation_error": "",
+      "generation_notes": [],
+      "generation_settings": null,
+      "generated": null
+    },
+    {
+      "id": "RIVER_LANDS",
+      "label": "The River Lands",
+      "description": "The road, the mill and the willow banks outside the gate.",
+      "map_x": 88.1,
+      "map_y": 41.0,
+      "order_index": 1,
+      "status": "built",
+      "brief": "",
+      "summary": "",
+      "planned_links": [],
+      "generation_error": "",
+      "generation_notes": [],
+      "generation_settings": null,
+      "generated": null
+    }
+  ],
+  "scenes": [
+    {
+      "id": "HERO_HOME",
+      "label": "The Weaver's House",
+      "description": "Two warm, low-ceilinged rooms that smell of wool and porridge. A loom fills half the front room, skeins of blue and madder-red wool dry on lines above the hearth, and a ladder leads to a narrow bed under the eaves. The window looks out on Clay Lane.",
+      "image_url": "assets/4447ca47_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "a loom",
+        "drying skeins of wool",
+        "a narrow bed under the eaves",
+        "a blackened kettle"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": true,
+      "section_id": "ALDERFORD_TOWN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "BAKERY",
+      "label": "Oda's Bakery",
+      "description": "A hot, bright room under a sooty ceiling. The domed oven glows, loaves cool on slatted racks, and a fine white dust lies on everything including the baker. A creaking ladder leads up to the loft where Oda sleeps.",
+      "image_url": "assets/7ea75f30_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "a domed oven",
+        "flour-dusted shelves",
+        "cooling racks",
+        "a creaking loft ladder"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "ALDERFORD_TOWN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "CHAPEL",
+      "label": "The Yew Yard & Stone Hall",
+      "description": "A small whitewashed stone hall beside an ancient yew tree. Inside stand plain benches, beeswax candles on a long reading table, and a lectern holding the town chronicle. Outside in the yard, carved memorial stones lean around the yew beside a broad mossy Speaking Stone where anyone in town may step up on Sunday\u2014or any day\u2014to speak their mind. Worn steps lead down to an iron door. After nightfall, cold mist curls from the yew roots and restless dead stir among the stones.",
+      "image_url": "assets/4351f52a_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "plain benches",
+        "leaning gravestones",
+        "a bell rope",
+        "an old yew tree"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "ALDERFORD_TOWN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "CLAY_LANE",
+      "label": "Clay Lane",
+      "description": "A crooked lane of small timber houses leaning towards each other like old friends. Washing hangs across it, flower boxes sag on the sills, and a cat owns the rain barrel. Walls are thin here: everyone hears everything and most of them comment on it.",
+      "image_url": "assets/3dc184d7_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "washing lines",
+        "a rain barrel",
+        "a sleeping cat",
+        "crooked flower boxes"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "ALDERFORD_TOWN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "CRYPT",
+      "label": "The Founders' Vault",
+      "description": "A cold, dry chamber of pale stone beneath the yew yard. Carved stone plinths of the town's founders stand in two rows, stone alcoves line the walls, and a dark bronze lamp hangs over the largest plinth. The slow knocking stops when somebody enters. Then it starts again.",
+      "image_url": "assets/2c43659b_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "carved stone biers",
+        "a cracked stone mourner",
+        "burial niches",
+        "dry wreaths"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "ALDERFORD_TOWN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "ELM_COTTAGE",
+      "label": "Elm Cottage",
+      "description": "A sturdy stone-and-timber cottage shared by Isolde the herbalist and Bram the tinker. Dried herbs hang above shelves of brassware and lanterns.",
+      "image_url": "assets/42821f5e_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "bundles of dried herbs",
+        "brass kettles",
+        "two neat cots",
+        "a shelf of glass vials"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "ALDERFORD_TOWN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "FORGE",
+      "label": "The Forge",
+      "description": "A wide, soot-black workshop with an earthen floor. The fire breathes red with every stroke of the bellows, horseshoes and hinges hang in strict rows, and the anvil stands in the middle like a squat iron pedestal.",
+      "image_url": "assets/2f694c67_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "an anvil",
+        "a leather bellows",
+        "racks of horseshoes",
+        "a quenching trough"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "ALDERFORD_TOWN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "GATEHOUSE",
+      "label": "The Town Gate",
+      "description": "A squat timber gatehouse over the only way through the palisade. A heavy winch, a glowing brazier and a rack of halberds stand under the arch, and a toll board lists prices nobody has paid for years.",
+      "image_url": "assets/3226348b_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "a heavy winch",
+        "a brazier",
+        "a toll board",
+        "halberds in a rack"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "ALDERFORD_TOWN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "GENERAL_STORE",
+      "label": "Matthis's General Store",
+      "description": "Rope, nails, candles, buckets and bolts of sacking, all arranged with severe precision. A ledger lies open at a perfect right angle on its stand, next to a small brass bell nobody dares to ring twice.",
+      "image_url": "assets/655c38bc_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "coils of rope",
+        "barrels of nails",
+        "a ledger on a stand",
+        "a counter bell"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "ALDERFORD_TOWN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "HERB_SHOP",
+      "label": "Isolde's Herb Shop",
+      "description": "A narrow green-lit room hung with drying herbs. Clay jars crowd the shelves under labels only Isolde can read, a brass scale stands on the counter, and a moth-eaten stuffed heron watches customers with one glass eye.",
+      "image_url": "assets/cefeef93_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "hanging bundles of herbs",
+        "clay jars",
+        "a brass scale",
+        "a stuffed heron"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "ALDERFORD_TOWN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "MARKET_SQUARE",
+      "label": "Market Square",
+      "description": "A cobbled square around a stone well and a broad, ancient oak tree ringed by a weathered bench where people rest and watch the hours pass. Shopfronts with painted signs line the square, and a wooden stage stands along the north edge. Every morning from half past seven to noon, merchants set up stalls for the daily market\u2014growing especially crowded on Saturday. Every afternoon at half past two, players perform a drama on the stage. At night, two lanterns leave most of the cobbles to the shadows.",
+      "image_url": "assets/96ad8680_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "a stone well",
+        "an ancient oak tree with a circular bench",
+        "a wooden stage and playbill",
+        "a notice post",
+        "stacked market trestles",
+        "pigeons"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "ALDERFORD_TOWN",
+      "is_fast_travel_point": true,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "MILL",
+      "label": "Wendel's Mill",
+      "description": "A tall wooden mill that trembles whenever the wheel turns. Flour hangs in the light like smoke, sacks are stacked to the beams, and a trapdoor with a rope handle is weighted down with a very deliberate barrel.",
+      "image_url": "assets/23c9875a_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "a turning millstone",
+        "flour sacks",
+        "a dripping waterwheel",
+        "cobwebs white with flour"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "RIVER_LANDS",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "MILL_CELLAR",
+      "label": "The Flooded Mill Cellar",
+      "description": "A low brick vault under the mill, knee-deep in black water. Broken planks drift between slimy arches, gnawed sacks lie on a ledge, and a rusted sluice wheel sticks out of the far wall. Something large splashes when the light moves.",
+      "image_url": "assets/117baca0_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "floating planks",
+        "slimy brick arches",
+        "gnawed sacks",
+        "a rusted sluice pipe"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "RIVER_LANDS",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "PLAYERS_COTTAGE",
+      "label": "The Players' Cottage",
+      "description": "A narrow two-story house with bright shutters. Theatrical props, velvet capes, and dog-eared scripts crowd every shelf.",
+      "image_url": "assets/a5434673_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "painted trunks",
+        "a lute rack",
+        "cardboard crowns",
+        "chalk-marked scripts"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "ALDERFORD_TOWN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "RIVER_COTTAGE",
+      "label": "Tilda's River Cottage",
+      "description": "A low timber cottage smelling of woodsmoke, salted trout, and damp river reeds. Nets hang from the rafters to dry.",
+      "image_url": "assets/e468e89c_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "drying river nets",
+        "a smoking hearth",
+        "clay pots of salt",
+        "a narrow straw pallet"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "ALDERFORD_TOWN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "RIVER_FORD",
+      "label": "The Shallow Ford",
+      "description": "A wide gravel ford and reedbed downstream from the mill. By day, otters slip between the stones and reeds rustle with birds; after dusk, mist clings to the water and sharper shapes prowl the bank.",
+      "image_url": "assets/79014743_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "stepping stones",
+        "tall river reeds",
+        "woven fish traps",
+        "flat pebbles"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "RIVER_LANDS",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "RIVER_ROAD",
+      "label": "River Road",
+      "description": "A rutted road along the broad, slow river. Old willows trail their branches in the water and form a thick curtain against the rocky bank, and a painted pedlar's wagon often camps beside the mossy milestone. At night the water shines like tin.",
+      "image_url": "assets/205b79af_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "a ferryman's post",
+        "reeds",
+        "a curtain of old willows",
+        "cart tracks",
+        "a mossy milestone"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "RIVER_LANDS",
+      "is_fast_travel_point": true,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "ROW_HOUSE",
+      "label": "The Row House",
+      "description": "A long, low lodging house with one shared table, a smoking stove and a row of curtained bunks, each with its owner's few things around it. The day folk snore while the watchman works, and the other way round.",
+      "image_url": "assets/42982622_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "boots by the door",
+        "a long shared table",
+        "a smoking stove",
+        "curtained bunks"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "ALDERFORD_TOWN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "SMUGGLERS_CAVE",
+      "label": "The Smugglers' Cave",
+      "description": "A dry hollow in the river bank, hidden behind willow and ivy. Old tide marks, empty casks and a rotten rowing boat tell of forgotten business; a small smokeless fire, a blanket and a row of bandages tell of something newer.",
+      "image_url": "assets/2f93a258_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "a rotten rowing boat",
+        "tide marks",
+        "empty casks",
+        "a small smokeless fire"
+      ],
+      "on_enter_scene_script": "# Corin is found: shown once, on the first visit.\nif not tw.vars.get('corin_found'):\n    tw.vars.set('corin_found', True)\n    tw.cutscene.play('BEHIND_THE_WILLOWS')",
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "RIVER_LANDS",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    },
+    {
+      "id": "TAVERN",
+      "label": "The Crooked Heron",
+      "description": "A broad room with a long oak bar and a wide hearth. At noon it is empty and smells of yesterday; after dark it is warm, loud and golden, and the painted heron above the door has heard every secret in town.",
+      "image_url": "assets/8e35c2ad_scene.webp",
+      "image_variants": null,
+      "audio_track_id": null,
+      "checks": null,
+      "decorative_objects": [
+        "a long oak bar",
+        "a wide hearth",
+        "a chalk tally board",
+        "a painted heron sign"
+      ],
+      "on_enter_scene_script": null,
+      "on_enter_scene_text": null,
+      "on_leave_scene_script": null,
+      "on_leave_scene_text": null,
+      "helpers_script": null,
+      "dynamic_zone": null,
+      "is_respawn_point": false,
+      "section_id": "ALDERFORD_TOWN",
+      "is_fast_travel_point": false,
+      "fast_travel_unlock": "visit"
+    }
+  ],
+  "exits": [
+    {
+      "id": "01a2c050-8d8b-77f5-93af-9813acc813a2",
+      "from_scene_id": "CHAPEL",
+      "to_scene_id": "CRYPT",
+      "label": "an iron door below the yew yard",
+      "exit_type": "bidirectional",
+      "is_locked": true,
+      "is_revealed": false,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": null,
+      "checks": null,
+      "lock_description": "A heavy old lock. Elder Anselm keeps the key.",
+      "code_to_unlock": "",
+      "item_to_unlock": "CRYPT_KEY",
+      "rule_to_unlock": "",
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2d1c8-bfd5-79f2-9145-df3b8908f876",
+      "from_scene_id": "CHAPEL",
+      "to_scene_id": "DYN_CORRIN_FELLGG",
+      "label": "a mist-wreathed hollow under the yew roots",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": true,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": {
+        "open_hours": [
+          [
+            "21:00",
+            "04:00"
+          ]
+        ],
+        "closed_text": "In daylight, the yew roots are only solid earth and stone. Only after nightfall (21:00\u201304:00) does the hollow beneath them open."
+      },
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": null,
+      "item_to_unlock": null,
+      "rule_to_unlock": null,
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": {
+        "enabled": true,
+        "zone_id": "whispering_roots",
+        "theme": "Misty subterranean root-tunnels beneath the Yew Yard, glowing with pale fungi, carved stone markers, forgotten trinkets, and restless shades.",
+        "depth": 1,
+        "max_depth": 3,
+        "danger_level": "medium",
+        "max_npcs": 2,
+        "npc_type_caps": null,
+        "spawn_chances": null,
+        "audio_mode": null,
+        "generation_model": null,
+        "allowed_entity_types": [
+          "NPC",
+          "OBJECT",
+          "CONTAINER",
+          "SWITCH"
+        ],
+        "cul_de_sac_on_max_depth": true,
+        "instructions": null,
+        "instructions_scope": "once",
+        "cluster_consistency": true,
+        "root_theme": "Misty subterranean root-tunnels beneath the Yew Yard, glowing with pale fungi, carved stone markers, forgotten trinkets, and restless shades.",
+        "on_after_generated_script": null,
+        "required_entities": null
+      },
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2c050-8d8c-747b-bfbf-640c344c9232",
+      "from_scene_id": "CLAY_LANE",
+      "to_scene_id": "ROW_HOUSE",
+      "label": "a door that never quite shuts",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": false,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": null,
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": "",
+      "item_to_unlock": "",
+      "rule_to_unlock": "",
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2c050-8d8d-7bf7-869f-b623bc117423",
+      "from_scene_id": "CLAY_LANE",
+      "to_scene_id": "MARKET_SQUARE",
+      "label": "a cobbled archway",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": true,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": null,
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": "",
+      "item_to_unlock": "",
+      "rule_to_unlock": "",
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2d1c8-bfc1-7eb1-a0c6-deefad744599",
+      "from_scene_id": "CLAY_LANE",
+      "to_scene_id": "RIVER_COTTAGE",
+      "label": "a weathered blue door",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": true,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": null,
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": null,
+      "item_to_unlock": null,
+      "rule_to_unlock": null,
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2d1c8-bfc6-7639-bdec-5660f1d97618",
+      "from_scene_id": "CLAY_LANE",
+      "to_scene_id": "PLAYERS_COTTAGE",
+      "label": "a painted yellow door",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": true,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": null,
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": null,
+      "item_to_unlock": null,
+      "rule_to_unlock": null,
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2d1c8-bfca-70d7-8500-573d5ba3e093",
+      "from_scene_id": "CLAY_LANE",
+      "to_scene_id": "ELM_COTTAGE",
+      "label": "a low oak door with a brass knocker",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": true,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": null,
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": null,
+      "item_to_unlock": null,
+      "rule_to_unlock": null,
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2c050-8d8e-70b1-b281-68e71f5b609c",
+      "from_scene_id": "GATEHOUSE",
+      "to_scene_id": "RIVER_ROAD",
+      "label": "the town gate",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": false,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": {
+        "open_hours": [
+          [
+            "06:00",
+            "21:00"
+          ]
+        ],
+        "closed_text": "The gate is barred for the night. Only the watchman and whoever he trusts can use the wicket door."
+      },
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": "",
+      "item_to_unlock": "GATE_KEY",
+      "rule_to_unlock": "",
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2c050-8d8f-7f2f-ab69-d0680f2f1d7f",
+      "from_scene_id": "HERO_HOME",
+      "to_scene_id": "CLAY_LANE",
+      "label": "a green-painted door",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": true,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": null,
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": "",
+      "item_to_unlock": "",
+      "rule_to_unlock": "",
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2c050-8d90-7ce0-a585-336045950fff",
+      "from_scene_id": "MARKET_SQUARE",
+      "to_scene_id": "BAKERY",
+      "label": "a warm half-door",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": false,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": {
+        "open_hours": [
+          [
+            "06:00",
+            "14:00"
+          ]
+        ],
+        "days": [
+          "MON",
+          "TUE",
+          "WED",
+          "THU",
+          "FRI",
+          "SAT"
+        ],
+        "closed_text": "The half-door is bolted. Oda opens at six, except on Sundays."
+      },
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": "",
+      "item_to_unlock": "BAKERY_KEY",
+      "rule_to_unlock": "",
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2c050-8d91-7bb4-a5df-dc4bfa3e706a",
+      "from_scene_id": "MARKET_SQUARE",
+      "to_scene_id": "FORGE",
+      "label": "a wide soot-black gateway",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": false,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": {
+        "open_hours": [
+          [
+            "07:00",
+            "18:00"
+          ]
+        ],
+        "days": [
+          "MON",
+          "TUE",
+          "WED",
+          "THU",
+          "FRI",
+          "SAT"
+        ],
+        "closed_text": "The forge gate is chained and the fire is banked."
+      },
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": "",
+      "item_to_unlock": "",
+      "rule_to_unlock": "",
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2c050-8d92-7e3b-a49b-0fb98df2eab7",
+      "from_scene_id": "MARKET_SQUARE",
+      "to_scene_id": "HERB_SHOP",
+      "label": "a low door under a heron sign",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": false,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": {
+        "open_hours": [
+          [
+            "09:00",
+            "18:00"
+          ]
+        ],
+        "days": [
+          "MON",
+          "TUE",
+          "WED",
+          "THU",
+          "FRI",
+          "SAT"
+        ],
+        "requires_npc_present": "ISOLDE",
+        "closed_text": "No Isolde, no herbs. She gathers along the river before nine and after two."
+      },
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": "",
+      "item_to_unlock": "",
+      "rule_to_unlock": "",
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2c050-8d93-723f-9ada-b8c565995e1e",
+      "from_scene_id": "MARKET_SQUARE",
+      "to_scene_id": "GENERAL_STORE",
+      "label": "a glazed shop door",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": false,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": {
+        "open_hours": [
+          [
+            "08:00",
+            "12:00"
+          ],
+          [
+            "14:00",
+            "18:00"
+          ]
+        ],
+        "days": [
+          "MON",
+          "TUE",
+          "WED",
+          "THU",
+          "FRI",
+          "SAT"
+        ],
+        "closed_text": "A neat card says: closed. Matthis takes his noon break from twelve to two, to the minute."
+      },
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": "",
+      "item_to_unlock": "",
+      "rule_to_unlock": "",
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2c050-8d94-7bbd-a6fa-41a9ddf8439c",
+      "from_scene_id": "MARKET_SQUARE",
+      "to_scene_id": "TAVERN",
+      "label": "a broad tavern door",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": false,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": {
+        "open_hours": [
+          [
+            "11:00",
+            "01:00"
+          ]
+        ],
+        "closed_text": "The shutters are down. Greta opens at eleven."
+      },
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": "",
+      "item_to_unlock": "",
+      "rule_to_unlock": "",
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2c050-8d95-7152-b63d-c4f9404ac59a",
+      "from_scene_id": "MARKET_SQUARE",
+      "to_scene_id": "CHAPEL",
+      "label": "a roofed timber gate",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": false,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": null,
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": "",
+      "item_to_unlock": "",
+      "rule_to_unlock": "",
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2c050-8d96-7b14-801c-a9b8e145be12",
+      "from_scene_id": "MARKET_SQUARE",
+      "to_scene_id": "GATEHOUSE",
+      "label": "a cart-rutted street",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": false,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": null,
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": "",
+      "item_to_unlock": "",
+      "rule_to_unlock": "",
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2c050-8d97-76da-a334-a2c5d10071a2",
+      "from_scene_id": "MILL",
+      "to_scene_id": "MILL_CELLAR",
+      "label": "a trapdoor with a rope handle",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": false,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": null,
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": "",
+      "item_to_unlock": "",
+      "rule_to_unlock": "",
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2d1c8-bfd9-7071-8d84-14922601bd6d",
+      "from_scene_id": "RIVER_FORD",
+      "to_scene_id": "DYN_DUNOTH_CLEFIH",
+      "label": "a narrow limestone cleft in the bluff",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": true,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": {
+        "open_hours": [
+          [
+            "05:00",
+            "08:00"
+          ],
+          [
+            "17:00",
+            "20:00"
+          ]
+        ],
+        "closed_text": "In bright midday or pitch dark, the limestone cleft is hidden by glare or shadow; only at dawn (05:00\u201308:00) and dusk (17:00\u201320:00) can you safely pick your way inside."
+      },
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": null,
+      "item_to_unlock": null,
+      "rule_to_unlock": null,
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": {
+        "enabled": true,
+        "zone_id": "twilight_cleft",
+        "theme": "Twilight-lit limestone clefts along the river bluff, echoing with bats, old smugglers' crates, and damp chalk passages.",
+        "depth": 1,
+        "max_depth": 2,
+        "danger_level": "low",
+        "max_npcs": 2,
+        "npc_type_caps": null,
+        "spawn_chances": null,
+        "audio_mode": null,
+        "generation_model": null,
+        "allowed_entity_types": [
+          "NPC",
+          "OBJECT",
+          "CONTAINER",
+          "SWITCH"
+        ],
+        "cul_de_sac_on_max_depth": true,
+        "instructions": null,
+        "instructions_scope": "once",
+        "cluster_consistency": true,
+        "root_theme": "Twilight-lit limestone clefts along the river bluff, echoing with bats, old smugglers' crates, and damp chalk passages.",
+        "on_after_generated_script": null,
+        "required_entities": null
+      },
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2c050-8d98-7271-a70e-74349f3f3e8a",
+      "from_scene_id": "RIVER_ROAD",
+      "to_scene_id": "MILL",
+      "label": "a plank bridge over the millrace",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": false,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": {
+        "open_hours": [
+          [
+            "07:00",
+            "19:00"
+          ]
+        ],
+        "closed_text": "The mill is shut and the plank bridge drawn in. Wendel works from seven to seven."
+      },
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": "",
+      "item_to_unlock": "",
+      "rule_to_unlock": "",
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2c050-8d99-734e-8732-e9d9e449ebb3",
+      "from_scene_id": "RIVER_ROAD",
+      "to_scene_id": "SMUGGLERS_CAVE",
+      "label": "a gap behind the willow curtain",
+      "exit_type": "bidirectional",
+      "is_locked": true,
+      "is_revealed": false,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": null,
+      "checks": null,
+      "lock_description": "Only willow, ivy and rock. If there is a way through, somebody would have to show it.",
+      "code_to_unlock": "",
+      "item_to_unlock": "",
+      "rule_to_unlock": "",
+      "unlock_expression": "tw.flags.get('CAVE_KNOWN')",
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2d1c8-bfcd-7c79-9ea6-1888dc8d48ff",
+      "from_scene_id": "RIVER_ROAD",
+      "to_scene_id": "RIVER_FORD",
+      "label": "a muddy footpath into the reeds",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": true,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": null,
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": null,
+      "item_to_unlock": null,
+      "rule_to_unlock": null,
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": null,
+      "is_bidirectional": true
+    },
+    {
+      "id": "01a2d1c8-bfd1-7e37-9787-4fa31686b016",
+      "from_scene_id": "RIVER_ROAD",
+      "to_scene_id": "DYN_ALEN_CRAGOJ",
+      "label": "a moss-slick culvert arch by the weir",
+      "exit_type": "bidirectional",
+      "is_locked": false,
+      "is_revealed": true,
+      "companions_allowed": true,
+      "travel_minutes": null,
+      "travel_label": null,
+      "access": {
+        "open_hours": [
+          [
+            "10:00",
+            "15:00"
+          ]
+        ],
+        "closed_text": "The millrace is high and roaring; the old weir culverts are underwater until midday low water (10:00\u201315:00)."
+      },
+      "checks": null,
+      "lock_description": null,
+      "code_to_unlock": null,
+      "item_to_unlock": null,
+      "rule_to_unlock": null,
+      "unlock_expression": null,
+      "on_open_exit_script": null,
+      "on_open_exit_text": null,
+      "on_exit_used_script": null,
+      "on_exit_used_text": null,
+      "on_unlock_success_script": null,
+      "on_unlock_success_text": null,
+      "on_unlock_failure_script": null,
+      "on_unlock_failure_text": null,
+      "dynamic_zone": {
+        "enabled": true,
+        "zone_id": "sunken_weir",
+        "theme": "Flooded stone weir culverts beneath the river bank, slick with moss, dripping arches, lost river-iron scraps, and snapping river crabs.",
+        "depth": 1,
+        "max_depth": 2,
+        "danger_level": "low",
+        "max_npcs": 2,
+        "npc_type_caps": null,
+        "spawn_chances": null,
+        "audio_mode": null,
+        "generation_model": null,
+        "allowed_entity_types": [
+          "NPC",
+          "OBJECT",
+          "CONTAINER",
+          "SWITCH"
+        ],
+        "cul_de_sac_on_max_depth": true,
+        "instructions": null,
+        "instructions_scope": "once",
+        "cluster_consistency": true,
+        "root_theme": "Flooded stone weir culverts beneath the river bank, slick with moss, dripping arches, lost river-iron scraps, and snapping river crabs.",
+        "on_after_generated_script": null,
+        "required_entities": null
+      },
+      "is_bidirectional": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "ALLEY_CAT",
+      "entity_type": "NPC",
+      "name": "Soot",
+      "description": "A roaming town cat who suns herself on windowsills by day and stalks mice and shadows by night.",
+      "appearance": "A sleek black-and-grey alley cat with amber eyes and a torn ear-tip.",
+      "current_scene_id": "CLAY_LANE",
+      "image_url": "assets/e6b57748_alley-cat.webp",
+      "is_hidden": false,
+      "npc_type": "ANIMAL",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "character": "Independent, observant, and convinced the town belongs to her.",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "chatty": false,
+        "routine": [
+          {
+            "from": "06:00",
+            "to": "09:00",
+            "scene_id": "CLAY_LANE",
+            "position": "the rain barrel",
+            "activity": "washing her paws on the rain barrel in the early sun"
+          },
+          {
+            "from": "09:00",
+            "to": "13:00",
+            "scene_id": "HERB_SHOP",
+            "position": "the sunny windowsill",
+            "activity": "napping on the sunny herb-shop windowsill"
+          },
+          {
+            "from": "13:00",
+            "to": "17:30",
+            "scene_id": "MARKET_SQUARE",
+            "position": "the branches of the great oak",
+            "activity": "watching the square from a low branch of the great oak"
+          },
+          {
+            "from": "17:30",
+            "to": "21:00",
+            "scene_id": "MILL",
+            "position": "the grain sacks",
+            "activity": "stalking mice among the flour sacks"
+          },
+          {
+            "from": "21:00",
+            "to": "05:30",
+            "scene_id": "CHAPEL",
+            "position": "the stone wall",
+            "activity": "prowling silently along the yew yard wall"
+          }
+        ]
+      },
+      "on_interact_script": "tw.story.direct(\"Soot blinks slowly at you, decides you are tolerable, and lets you stroke her chin.\")"
+    },
+    {
+      "id": "ANSELM",
+      "entity_type": "NPC",
+      "name": "Elder Anselm",
+      "description": "The town's keeper of stories and memory, seventy, gentle, a little deaf, and honest about being afraid of the founders' vault.",
+      "appearance": "A small, stooped man of seventy with a wreath of white hair, kind watery eyes, a mended brown woollen coat and a brass-rimmed spectacle case.",
+      "current_scene_id": "CHAPEL",
+      "image_url": "assets/2acd122a_anselm.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "voice": "onwK4e9ZLuTAKqWW03F9",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [
+        {
+          "id": "CRYPT_KEY",
+          "name": "Crypt Key",
+          "description": "A heavy black iron key with a cross worked into its bow.",
+          "image_url": "/data/adventures/library/01a2c050-8d4d-7898-8081-a0c5564531c1/entities/0894badf_crypt-key.webp",
+          "item_type": "KEY",
+          "text_log_content": "A heavy black iron key with a cross worked into its bow.",
+          "hp_change": 0,
+          "stamina_change": 0,
+          "mana_change": 0
+        }
+      ],
+      "metadata_json": {
+        "special_actions": [],
+        "attack_mode": "PASSIVE",
+        "memory_slots": 2,
+        "relations": [
+          {
+            "npc_id": "ISOLDE",
+            "kind": "RIVAL",
+            "note": "their argument is the best part of his week"
+          },
+          {
+            "npc_id": "OSRIC",
+            "kind": "FRIEND",
+            "note": "they play draughts badly"
+          }
+        ],
+        "routine": [
+          {
+            "from": "09:00",
+            "to": "11:00",
+            "scene_id": "CHAPEL",
+            "days": [
+              "SUN"
+            ],
+            "position": "the Speaking Stone",
+            "activity": "opening the Sunday Speakers' Corner under the yew",
+            "outfit": "his best woollen cloak"
+          },
+          {
+            "from": "13:00",
+            "to": "14:30",
+            "scene_id": "MARKET_SQUARE",
+            "position": "the well",
+            "activity": "playing draughts against himself"
+          },
+          {
+            "from": "14:30",
+            "to": "16:30",
+            "scene_id": "MARKET_SQUARE",
+            "position": "the wooden stage",
+            "activity": "watching the afternoon drama by the stage"
+          },
+          {
+            "from": "17:00",
+            "to": "18:30",
+            "scene_id": "TAVERN",
+            "days": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI",
+              "SAT"
+            ],
+            "activity": "playing draughts with Osric"
+          },
+          {
+            "from": "21:00",
+            "to": "05:30",
+            "scene_id": "CHAPEL",
+            "position": "the back room",
+            "activity": "asleep in the back room"
+          }
+        ]
+      },
+      "on_interact_script": "if not tw.vars.get('crypt_key_given'):\n    tw.vars.set('crypt_key_given', True)\n    tw.npcs.give_to_player('ANSELM', 'CRYPT_KEY')\n    tw.story.direct(\"Anselm admits that something knocks in the founders' vault and gives Tamsin the key. He says the town chronicle on the lectern knows more than he does.\")"
+    },
+    {
+      "id": "BONE_WARDEN",
+      "entity_type": "NPC",
+      "name": "The Restless Warden",
+      "description": "The bones of the first watchman of Alderford. He knocks because his vigil lamp has gone out. He does not attack first; he only blocks the inner niches and knocks.",
+      "appearance": "A tall skeleton in the remains of an old watchman's coat and a rusted kettle helmet, holding a heavy mace; its empty sockets glow faintly blue.",
+      "current_scene_id": "CRYPT",
+      "image_url": "assets/e931466f_bone-warden.webp",
+      "is_hidden": false,
+      "npc_type": "MONSTER",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "hp": 45,
+      "max_hp": 45,
+      "voice": "oR4uRy4fHDUGGISL0Rev",
+      "is_attackable": true,
+      "is_killable": true,
+      "inventory": [],
+      "metadata_json": {
+        "main_attack": {
+          "name": "Rusted Mace",
+          "damage_dice": "1d8",
+          "category": "MELEE",
+          "hit_stat": "strength"
+        },
+        "special_actions": [],
+        "attack_mode": "PASSIVE"
+      },
+      "on_defeat_script": "tw.flags.set('CRYPT_QUIET')"
+    },
+    {
+      "id": "BRAM",
+      "entity_type": "NPC",
+      "name": "Bram Ironhand",
+      "description": "A traveling tinker and hardware merchant who shares Elm Cottage with Isolde and sets up a stall at the daily morning market.",
+      "appearance": "A wiry man in his forties with brass-rimmed spectacles, a leather tool roll, and pockets that jingle when he walks.",
+      "current_scene_id": "ELM_COTTAGE",
+      "image_url": "assets/fcdbc9f1_bram.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "goal": "Sell lanterns, nails, and pocket tools at the morning market and keep Alderford's kettles mended.",
+      "character": "Practical, cheerful, and proud of every hinge and lantern he sells.",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "memory_slots": 2,
+        "routine": [
+          {
+            "from": "07:30",
+            "to": "12:00",
+            "scene_id": "MARKET_SQUARE",
+            "position": "the tinker's stall",
+            "activity": "selling lanterns, twine, nails, and pocket tools at the morning market"
+          },
+          {
+            "from": "13:00",
+            "to": "17:30",
+            "scene_id": "ELM_COTTAGE",
+            "activity": "mending kettles and sorting brassware"
+          },
+          {
+            "from": "18:30",
+            "to": "22:00",
+            "scene_id": "TAVERN",
+            "activity": "nursing a mug of ale and trading gossip"
+          },
+          {
+            "from": "22:30",
+            "to": "06:30",
+            "scene_id": "ELM_COTTAGE",
+            "activity": "asleep"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BRUNA",
+      "entity_type": "NPC",
+      "name": "Bruna Smith",
+      "description": "The smith, thirty-four, laconic, with burn scars and exact standards. Will not call Tamsin an adventurer until she has seen proof.",
+      "appearance": "A tall, muscular woman of thirty-four with cropped dark hair, old burn scars on her forearms, a soot-marked face and a leather apron over a linen shirt.",
+      "current_scene_id": "ROW_HOUSE",
+      "image_url": "assets/4a92e8c4_bruna.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "voice": "weA4Q36twV5kwSaTEL0Q",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "special_actions": [],
+        "attack_mode": "PASSIVE",
+        "memory_slots": 3,
+        "relations": [
+          {
+            "npc_id": "GRETA",
+            "kind": "PARTNER",
+            "note": "everyone knows, nobody mentions it"
+          },
+          {
+            "npc_id": "MATTHIS",
+            "kind": "RIVAL",
+            "note": "his nails are rubbish and she says so"
+          }
+        ],
+        "routine": [
+          {
+            "from": "07:00",
+            "to": "18:00",
+            "scene_id": "FORGE",
+            "days": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI",
+              "SAT"
+            ],
+            "position": "the anvil",
+            "activity": "hammering at the anvil",
+            "outfit": "a scorched leather apron"
+          },
+          {
+            "from": "19:00",
+            "to": "23:00",
+            "scene_id": "TAVERN",
+            "position": "the end of the bar",
+            "activity": "drinking in contented silence"
+          },
+          {
+            "from": "10:00",
+            "to": "15:00",
+            "scene_id": "RIVER_ROAD",
+            "days": [
+              "SUN"
+            ],
+            "activity": "fishing without catching anything"
+          }
+        ],
+        "stay_while_engaged": true
+      },
+      "on_interact_script": "if not tw.vars.get('bruna_asked'):\n    tw.vars.set('bruna_asked', True)\n    tw.story.direct('Bruna says the river washes good iron into the old mill cellar. Bring her a lump and she will forge something worth carrying.')",
+      "on_receive_item_script": "if 'RIVER_IRON' in received_item_ids:\n    tw.flags.set('IRON_DELIVERED')\n    tw.player.take_item('RIVER_BLADE')\n    tw.story.direct('Bruna works the iron and hands over a finished short blade. For the first time she says the word adventurer without smiling.')"
+    },
+    {
+      "id": "CELLAR_RAT",
+      "entity_type": "NPC",
+      "name": "The Miller's Rat",
+      "description": "A rat the size of a hound, scarred and territorial.",
+      "appearance": "A hound-sized grey rat with matted wet fur, a torn ear, a scarred snout and long yellow teeth.",
+      "current_scene_id": "MILL_CELLAR",
+      "image_url": "assets/c97310d9_cellar-rat.webp",
+      "is_hidden": false,
+      "npc_type": "MONSTER",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "hp": 28,
+      "max_hp": 28,
+      "voice": "k1fCGnhRbXzd6bzwlD2B",
+      "is_attackable": true,
+      "is_killable": true,
+      "inventory": [],
+      "metadata_json": {
+        "main_attack": {
+          "name": "Yellow Teeth",
+          "damage_dice": "1d6",
+          "category": "MELEE",
+          "hit_stat": "dexterity"
+        },
+        "special_actions": [],
+        "attack_mode": "ATTACK_ON_SIGHT"
+      },
+      "on_defeat_script": "tw.flags.set('CELLAR_CLEAR')"
+    },
+    {
+      "id": "CORIN",
+      "entity_type": "NPC",
+      "name": "Corin",
+      "description": "Pip's elder brother, twenty-one, a deserter from the baron's levy with an infected wound. Tamsin's closest childhood friend, ashamed that she finds him like this.",
+      "appearance": "A gaunt young man of twenty-one with fever-bright brown eyes, an unshaven face, a torn soldier's tunic with the badge ripped off and a bandaged side.",
+      "current_scene_id": "SMUGGLERS_CAVE",
+      "image_url": "assets/eabbbbed_corin.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "voice": "TxWZERZ5Hc6h9dGxVmXa",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "special_actions": [],
+        "attack_mode": "PASSIVE",
+        "memory_slots": 4,
+        "relations": [
+          {
+            "npc_id": "PIP",
+            "kind": "FAMILY",
+            "note": "the boy risks everything for him"
+          }
+        ]
+      },
+      "on_interact_script": "if tw.scene.id == 'SMUGGLERS_CAVE' and tw.vars.get('corin_fate', 'hidden') == 'hidden':\n    tw.dialog.choose(\n        'Corin looks up at you, feverish. \"So. What happens now, Tam?\"',\n        [\n            'Keep his secret for now.',\n            {'label': 'Give him the fever tonic and bring him home.', 'visible_if': \"tw.player.has_item('FEVER_TONIC')\"},\n            'Tell Hilda. This cannot go on.',\n        ],\n        on_choice='on_corin_choice',\n        speaker='Corin',\n        narrate=True,\n    )"
+    },
+    {
+      "id": "GRETA",
+      "entity_type": "NPC",
+      "name": "Greta Holm",
+      "description": "The innkeeper, forty, a widow with a big laugh and a good memory. Lost her late husband's ring at a remembrance in the founders' vault.",
+      "appearance": "A round-faced woman of forty with copper curls, laughing eyes, a dark green bodice, rolled sleeves and a pale ring mark on her finger.",
+      "current_scene_id": "TAVERN",
+      "image_url": "assets/4d2303c5_greta.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "voice": "bICR68fw9p7rUiAEAgn6",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "special_actions": [],
+        "attack_mode": "PASSIVE",
+        "memory_slots": 3,
+        "relations": [
+          {
+            "npc_id": "BRUNA",
+            "kind": "PARTNER"
+          },
+          {
+            "npc_id": "ISOLDE",
+            "kind": "FRIEND"
+          }
+        ],
+        "routine": [
+          {
+            "from": "09:00",
+            "to": "10:30",
+            "scene_id": "MARKET_SQUARE",
+            "activity": "buying supplies"
+          },
+          {
+            "from": "11:00",
+            "to": "01:00",
+            "scene_id": "TAVERN",
+            "position": "the bar",
+            "activity": "pouring, laughing, keeping the peace"
+          },
+          {
+            "from": "02:00",
+            "to": "08:30",
+            "scene_id": "TAVERN",
+            "position": "the upper floor",
+            "activity": "asleep upstairs"
+          }
+        ]
+      },
+      "on_interact_script": "if not tw.vars.get('greta_asked'):\n    tw.vars.set('greta_asked', True)\n    tw.story.direct(\"Greta rubs a pale mark on her finger. She lost her ring at the last remembrance down in the founders' vault, and has not had the heart to go back.\")",
+      "on_receive_item_script": "if 'GRETAS_RING' in received_item_ids:\n    tw.flags.set('RING_RETURNED')\n    tw.story.direct('Greta cannot speak for a moment. From now on Tamsin eats and drinks at the Crooked Heron for free.')"
+    },
+    {
+      "id": "HILDA",
+      "entity_type": "NPC",
+      "name": "Hilda Voss",
+      "description": "The day guard and the closest thing to law in Alderford. Fair, bored, forty-one. Takes the thefts seriously because nothing else happens.",
+      "appearance": "A square-shouldered woman of forty-one with a blond plait, a polished breastplate over a blue gambeson, and a halberd she leans on like a broom.",
+      "current_scene_id": "ROW_HOUSE",
+      "image_url": "assets/4e9750ce_hilda.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "special_actions": [],
+        "attack_mode": "PASSIVE",
+        "memory_slots": 3,
+        "relations": [
+          {
+            "npc_id": "OSRIC",
+            "kind": "COLLEAGUE",
+            "note": "covers for him when he oversleeps"
+          },
+          {
+            "npc_id": "BRUNA",
+            "kind": "FRIEND"
+          }
+        ],
+        "routine": [
+          {
+            "from": "06:00",
+            "to": "20:30",
+            "scene_id": "GATEHOUSE",
+            "days": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI"
+            ],
+            "activity": "checking carts at the gate",
+            "outfit": "a polished breastplate"
+          },
+          {
+            "from": "07:00",
+            "to": "14:00",
+            "scene_id": "MARKET_SQUARE",
+            "days": [
+              "SAT"
+            ],
+            "activity": "keeping an eye on the crowd",
+            "outfit": "a polished breastplate"
+          },
+          {
+            "from": "14:00",
+            "to": "20:30",
+            "scene_id": "GATEHOUSE",
+            "days": [
+              "SAT"
+            ],
+            "activity": "counting departing carts"
+          },
+          {
+            "from": "12:00",
+            "to": "16:00",
+            "scene_id": "RIVER_ROAD",
+            "days": [
+              "SUN"
+            ],
+            "activity": "walking her old dog"
+          },
+          {
+            "from": "21:00",
+            "to": "05:30",
+            "scene_id": "ROW_HOUSE",
+            "activity": "asleep"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ISOLDE",
+      "entity_type": "NPC",
+      "name": "Isolde Fenn",
+      "description": "The herbalist, sixty, sharp-tongued and observant. She has noticed that somebody is asking around about fever herbs.",
+      "appearance": "A lean woman of sixty with a long silver braid, sharp grey eyes, a moss-green robe with many pockets and earth under her fingernails.",
+      "current_scene_id": "ROW_HOUSE",
+      "image_url": "assets/29d572e6_isolde.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "voice": "wGcFBfKz5yUQqhqr0mVy",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "special_actions": [],
+        "attack_mode": "PASSIVE",
+        "memory_slots": 3,
+        "relations": [
+          {
+            "npc_id": "ANSELM",
+            "kind": "RIVAL",
+            "note": "an old argument about old stories and poultices"
+          },
+          {
+            "npc_id": "WENDEL",
+            "kind": "FRIEND"
+          }
+        ],
+        "conversation_topics": [
+          {
+            "id": "fever_question",
+            "topic": "a fever nobody admits to",
+            "with_npc_id": "GRETA",
+            "must_convey": "Pip asked Isolde what helps against wound fever, \"for a friend\""
+          }
+        ],
+        "routine": [
+          {
+            "from": "07:00",
+            "to": "09:00",
+            "scene_id": "RIVER_ROAD",
+            "position": "the willow bank",
+            "activity": "gathering herbs",
+            "outfit": "a wide straw hat"
+          },
+          {
+            "from": "09:00",
+            "to": "14:00",
+            "scene_id": "HERB_SHOP",
+            "days": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI",
+              "SAT"
+            ],
+            "activity": "grinding and weighing herbs"
+          },
+          {
+            "from": "14:00",
+            "to": "15:30",
+            "scene_id": "RIVER_ROAD",
+            "activity": "gathering herbs again"
+          },
+          {
+            "from": "15:30",
+            "to": "18:00",
+            "scene_id": "HERB_SHOP",
+            "days": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI",
+              "SAT"
+            ],
+            "activity": "brewing something that smells terrible"
+          },
+          {
+            "from": "19:00",
+            "to": "20:30",
+            "scene_id": "TAVERN",
+            "activity": "eating soup and judging people"
+          },
+          {
+            "from": "21:00",
+            "to": "06:30",
+            "scene_id": "ELM_COTTAGE",
+            "activity": "asleep in her cottage"
+          }
+        ],
+        "stay_while_engaged": true
+      },
+      "on_interact_script": "if not tw.vars.get('isolde_asked'):\n    tw.vars.set('isolde_asked', True)\n    tw.story.direct('Isolde wants moonwort for a fever tonic. It opens on the river bank only between ten at night and four in the morning, and her knees no longer like the dark.')",
+      "on_receive_item_script": "if 'MOONWORT' in received_item_ids:\n    tw.flags.set('MOONWORT_DELIVERED')\n    tw.player.take_item('FEVER_TONIC')\n    tw.story.direct('Isolde brews the tonic and gives Tamsin the first bottle: strong stuff, for a real fever.')"
+    },
+    {
+      "id": "JORIS",
+      "entity_type": "NPC",
+      "name": "Joris Reed",
+      "description": "A lute-player and actor who accompanies Maren's afternoon dramas on the Market Square stage.",
+      "appearance": "A slim man with a battered lute slung across his back and a crooked grin.",
+      "current_scene_id": "PLAYERS_COTTAGE",
+      "image_url": "assets/2fa6b236_joris.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "goal": "Accompany Maren's afternoon plays and keep the tavern lively at night.",
+      "character": "Quick-witted, musical, and fond of improvising cues.",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "memory_slots": 2,
+        "relations": [
+          {
+            "npc_id": "MAREN",
+            "kind": "PARTNER",
+            "note": "stage partner and old road companion"
+          }
+        ],
+        "routine": [
+          {
+            "from": "09:00",
+            "to": "11:30",
+            "scene_id": "MARKET_SQUARE",
+            "position": "the great oak",
+            "activity": "tuning his lute under the oak in the morning bustle"
+          },
+          {
+            "from": "12:00",
+            "to": "14:00",
+            "scene_id": "PLAYERS_COTTAGE",
+            "activity": "rehearsing cues with Maren"
+          },
+          {
+            "from": "14:30",
+            "to": "16:30",
+            "scene_id": "MARKET_SQUARE",
+            "position": "the wooden stage",
+            "activity": "playing lute and acting in the afternoon drama with Maren",
+            "outfit": "a feathered cap"
+          },
+          {
+            "from": "18:30",
+            "to": "22:30",
+            "scene_id": "TAVERN",
+            "position": "the hearth corner",
+            "activity": "playing lively lute tunes"
+          },
+          {
+            "from": "23:00",
+            "to": "07:30",
+            "scene_id": "PLAYERS_COTTAGE",
+            "activity": "asleep"
+          }
+        ]
+      }
+    },
+    {
+      "id": "MAREN",
+      "entity_type": "NPC",
+      "name": "Maren Vance",
+      "description": "Lead player of the Alderford Players, who performs an afternoon drama on the square every day with Joris.",
+      "appearance": "A tall woman of twenty-eight with expressive hands, bright ribbons in her hair, and a theatrical stride.",
+      "current_scene_id": "PLAYERS_COTTAGE",
+      "image_url": "assets/fdf8d738_maren.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "goal": "Put on a memorable afternoon drama on the Market Square stage every day.",
+      "character": "Dramatic, warm, and always half in character.",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "memory_slots": 2,
+        "relations": [
+          {
+            "npc_id": "JORIS",
+            "kind": "PARTNER",
+            "note": "stage partner and old road companion"
+          }
+        ],
+        "routine": [
+          {
+            "from": "09:00",
+            "to": "11:30",
+            "scene_id": "MARKET_SQUARE",
+            "position": "the market stalls",
+            "activity": "browsing the morning market and rehearsing lines"
+          },
+          {
+            "from": "12:00",
+            "to": "14:00",
+            "scene_id": "PLAYERS_COTTAGE",
+            "activity": "painting props and warming her voice"
+          },
+          {
+            "from": "14:30",
+            "to": "16:30",
+            "scene_id": "MARKET_SQUARE",
+            "position": "the wooden stage",
+            "activity": "performing the afternoon drama on stage with Joris",
+            "outfit": "a painted velvet cape"
+          },
+          {
+            "from": "18:30",
+            "to": "22:30",
+            "scene_id": "TAVERN",
+            "position": "the hearth corner",
+            "activity": "telling stories and singing ballads by the hearth"
+          },
+          {
+            "from": "23:00",
+            "to": "07:30",
+            "scene_id": "PLAYERS_COTTAGE",
+            "activity": "asleep"
+          }
+        ]
+      },
+      "on_interact_script": "if 14 <= tw.time.hour < 17 and tw.scene.id == 'MARKET_SQUARE':\n    tw.npcs.converse(\n        'MAREN',\n        'JORIS',\n        topic='performing the afternoon drama on stage',\n        must_convey='Maren delivers a dramatic monologue while Joris underscores it on his lute.',\n    )"
+    },
+    {
+      "id": "MARTA",
+      "entity_type": "NPC",
+      "name": "Marta Weaver",
+      "description": "Tamsin's mother, a weaver of forty-six. Proud, worried, and better informed than the watch. Raised Tamsin alone.",
+      "appearance": "A sturdy woman of forty-six with grey-streaked chestnut hair pinned up in a hurry, dye-stained fingers, a brown linen dress and a woollen shawl.",
+      "current_scene_id": "HERO_HOME",
+      "image_url": "assets/3643fbb3_marta.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "voice": "Qbw4VpyUrHEG7NigKzty",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "special_actions": [],
+        "attack_mode": "PASSIVE",
+        "memory_slots": 4,
+        "relations": [
+          {
+            "npc_id": "ODA",
+            "kind": "FRIEND",
+            "note": "thirty years of shared mornings"
+          },
+          {
+            "npc_id": "SELKA",
+            "kind": "FRIEND",
+            "note": "buys her dyes on market day"
+          }
+        ],
+        "routine": [
+          {
+            "from": "09:00",
+            "to": "11:00",
+            "scene_id": "CHAPEL",
+            "days": [
+              "SUN"
+            ],
+            "activity": "speaking her mind at the Speakers' Corner",
+            "outfit": "her good blue shawl"
+          },
+          {
+            "from": "09:00",
+            "to": "13:00",
+            "scene_id": "MARKET_SQUARE",
+            "days": [
+              "SAT"
+            ],
+            "position": "the cloth stall",
+            "activity": "selling cloth at her stall"
+          },
+          {
+            "from": "16:00",
+            "to": "17:00",
+            "scene_id": "MARKET_SQUARE",
+            "position": "the well",
+            "activity": "fetching water and news"
+          },
+          {
+            "from": "19:00",
+            "to": "21:00",
+            "scene_id": "TAVERN",
+            "days": [
+              "FRI"
+            ],
+            "activity": "sharing one small beer with Oda"
+          },
+          {
+            "from": "22:00",
+            "to": "06:00",
+            "scene_id": "HERO_HOME",
+            "activity": "asleep"
+          }
+        ]
+      }
+    },
+    {
+      "id": "MATTHIS",
+      "entity_type": "NPC",
+      "name": "Matthis Krell",
+      "description": "The storekeeper, fifty, precise to the minute, hopelessly in love with the pedlar Selka and unable to say so.",
+      "appearance": "A slim, upright man of fifty with a neatly trimmed grey beard, combed hair, a spotless grey apron and an anxious way of straightening things.",
+      "current_scene_id": "ROW_HOUSE",
+      "image_url": "assets/3e5440bd_matthis.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "voice": "cgSgspJ2msm6clMCkdW9",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [
+        {
+          "id": "SEALED_LETTER",
+          "name": "Sealed Letter",
+          "description": "Addressed to Selka in painfully neat handwriting.",
+          "image_url": "/data/adventures/library/01a2c050-8d4d-7898-8081-a0c5564531c1/entities/306a1a87_sealed-letter.webp",
+          "item_type": "PICKABLE",
+          "text_log_content": "Addressed to Selka in painfully neat handwriting.",
+          "hp_change": 0,
+          "stamina_change": 0,
+          "mana_change": 0
+        }
+      ],
+      "metadata_json": {
+        "special_actions": [],
+        "attack_mode": "PASSIVE",
+        "memory_slots": 2,
+        "relations": [
+          {
+            "npc_id": "SELKA",
+            "kind": "FRIEND",
+            "note": "in love, tells nobody, everybody knows"
+          },
+          {
+            "npc_id": "BRUNA",
+            "kind": "RIVAL",
+            "note": "her opinion of his nails"
+          }
+        ],
+        "routine": [
+          {
+            "from": "08:00",
+            "to": "12:00",
+            "scene_id": "GENERAL_STORE",
+            "days": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI",
+              "SAT"
+            ],
+            "position": "the counter",
+            "activity": "serving customers",
+            "outfit": "a spotless grey apron"
+          },
+          {
+            "from": "12:00",
+            "to": "14:00",
+            "scene_id": "MARKET_SQUARE",
+            "days": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI",
+              "SAT"
+            ],
+            "activity": "eating the same lunch on the same bench"
+          },
+          {
+            "from": "14:00",
+            "to": "18:00",
+            "scene_id": "GENERAL_STORE",
+            "days": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI",
+              "SAT"
+            ],
+            "activity": "counting stock"
+          },
+          {
+            "from": "09:00",
+            "to": "11:00",
+            "scene_id": "CHAPEL",
+            "days": [
+              "SUN"
+            ],
+            "activity": "sitting very straight"
+          },
+          {
+            "from": "18:30",
+            "to": "20:00",
+            "scene_id": "TAVERN",
+            "activity": "drinking one glass of wine"
+          }
+        ]
+      },
+      "on_interact_script": "if not tw.vars.get('letter_given'):\n    tw.vars.set('letter_given', True)\n    tw.npcs.give_to_player('MATTHIS', 'SEALED_LETTER')\n    tw.story.direct('Matthis blushes and entrusts Tamsin with a sealed letter for Selka, to be delivered at her stall on market day, Saturday morning.')"
+    },
+    {
+      "id": "MIRE_WOLF",
+      "entity_type": "NPC",
+      "name": "Mire Wolf",
+      "description": "A nocturnal mire wolf that stalks the Shallow Ford after dusk.",
+      "appearance": "A lean, grey-pelted wolf with wet fur and pale, reflective eyes.",
+      "current_scene_id": "RIVER_FORD",
+      "is_hidden": true,
+      "npc_type": "ANIMAL",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "hp": 38,
+      "max_hp": 38,
+      "is_attackable": true,
+      "is_killable": true,
+      "inventory": [],
+      "metadata_json": {
+        "main_attack": {
+          "category": "MELEE",
+          "damage_dice": "1d8",
+          "hit_stat": "dexterity",
+          "name": "Fangs"
+        },
+        "attack_mode": "ATTACK_ON_SIGHT",
+        "special_chance": 40,
+        "chatty": false
+      },
+      "on_defeat_script": "tw.vars.set('wolf_down_day', tw.time.day)\ntw.story.direct('The mire wolf limps away into the night reeds.')",
+      "image_url": null
+    },
+    {
+      "id": "NIGHT_THIEF_1",
+      "entity_type": "NPC",
+      "name": "Hooded Cutpurse",
+      "description": "A nocturnal street thief who prowls Alderford's lanes after curfew looking for easy purses.",
+      "appearance": "A lean figure in a dark woollen hood and soft-soled boots, with a short dirk tucked at the hip.",
+      "current_scene_id": "MARKET_SQUARE",
+      "image_url": "assets/adcb8f92_night-thief-1.webp",
+      "is_hidden": true,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "character": "Opportunistic, nervous around watchmen, and bold in empty lanes.",
+      "hp": 32,
+      "max_hp": 32,
+      "is_attackable": true,
+      "is_killable": true,
+      "inventory": [],
+      "metadata_json": {
+        "main_attack": {
+          "category": "MELEE",
+          "damage_dice": "1d6+1",
+          "hit_stat": "dexterity",
+          "name": "Short Dirk"
+        },
+        "chatty": false,
+        "routine": [
+          {
+            "from": "22:00",
+            "to": "01:00",
+            "scene_id": "MARKET_SQUARE",
+            "activity": "skulking between the shuttered market stalls"
+          },
+          {
+            "from": "01:00",
+            "to": "04:30",
+            "scene_id": "CLAY_LANE",
+            "activity": "testing latches along Clay Lane"
+          }
+        ]
+      },
+      "on_defeat_script": "tw.vars.set('thief1_down_day', tw.time.day)\ntw.story.direct('The cutpurse scrambles back into the dark and flees over a garden wall.')",
+      "on_protagonist_enters_scene_script": "if not tw.npcs.get('NIGHT_THIEF_1').is_hidden:\n    tw.story.direct(\"A hooded cutpurse steps out from the shadows of the shuttered stalls, eyeing your belt.\")"
+    },
+    {
+      "id": "NIGHT_THIEF_2",
+      "entity_type": "NPC",
+      "name": "Alley Footpad",
+      "description": "A night-prowling footpad who slips into town after dark to waylay late walkers.",
+      "appearance": "A broad-shouldered footpad with a scarf pulled over his jaw and a knotted oak cudgel.",
+      "current_scene_id": "CLAY_LANE",
+      "image_url": "assets/dd05be91_night-thief-2.webp",
+      "is_hidden": true,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "character": "Blunt, greedy, and quick to scatter if the watchman's lantern appears.",
+      "hp": 34,
+      "max_hp": 34,
+      "is_attackable": true,
+      "is_killable": true,
+      "inventory": [],
+      "metadata_json": {
+        "main_attack": {
+          "category": "MELEE",
+          "damage_dice": "1d6",
+          "hit_stat": "strength",
+          "name": "Oak Cudgel"
+        },
+        "chatty": false,
+        "routine": [
+          {
+            "from": "22:00",
+            "to": "01:30",
+            "scene_id": "CLAY_LANE",
+            "activity": "lurking in the doorways of Clay Lane"
+          },
+          {
+            "from": "01:30",
+            "to": "04:30",
+            "scene_id": "GATEHOUSE",
+            "activity": "watching the shadowed approach near the gatehouse"
+          }
+        ]
+      },
+      "on_defeat_script": "tw.vars.set('thief2_down_day', tw.time.day)\ntw.story.direct('The footpad drops his cudgel and bolts down a narrow alley.')",
+      "on_protagonist_enters_scene_script": "if not tw.npcs.get('NIGHT_THIEF_2').is_hidden:\n    tw.story.direct(\"An alley footpad blocks the narrow lane, hefting an oak cudgel.\")"
+    },
+    {
+      "id": "ODA",
+      "entity_type": "NPC",
+      "name": "Oda Baker",
+      "description": "The baker, broad, loud and kind. Bread, a blanket and lamp oil have vanished from her house, and she blames rats, then ghosts.",
+      "appearance": "A broad, red-cheeked woman of fifty with strong forearms, flour in her fair hair, rolled sleeves and a big apron over a rust-coloured dress.",
+      "current_scene_id": "BAKERY",
+      "image_url": "assets/77ffdd9a_oda.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "voice": "Nggzl2QAXh3OijoXD116",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "special_actions": [],
+        "attack_mode": "PASSIVE",
+        "memory_slots": 4,
+        "relations": [
+          {
+            "npc_id": "PIP",
+            "kind": "FAMILY",
+            "note": "took him in when his brother left; loves him like a son"
+          },
+          {
+            "npc_id": "MARTA",
+            "kind": "FRIEND"
+          }
+        ],
+        "conversation_topics": [
+          {
+            "id": "pip_nights",
+            "topic": "Pip yawning over the dough",
+            "with_npc_id": "PIP",
+            "must_convey": "Pip is out most nights around ten and will not say where he goes"
+          }
+        ],
+        "routine": [
+          {
+            "from": "07:00",
+            "to": "13:00",
+            "scene_id": "MARKET_SQUARE",
+            "days": [
+              "SAT"
+            ],
+            "position": "the bread stall",
+            "activity": "selling honey loaves"
+          },
+          {
+            "from": "09:00",
+            "to": "11:00",
+            "scene_id": "CHAPEL",
+            "days": [
+              "SUN"
+            ],
+            "activity": "trying not to nod off"
+          },
+          {
+            "from": "04:00",
+            "to": "14:00",
+            "scene_id": "BAKERY",
+            "days": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI"
+            ],
+            "position": "the oven",
+            "activity": "kneading, baking and serving",
+            "outfit": "a floury apron"
+          },
+          {
+            "from": "16:00",
+            "to": "18:00",
+            "scene_id": "CLAY_LANE",
+            "activity": "gossiping on a doorstep"
+          },
+          {
+            "from": "19:00",
+            "to": "21:00",
+            "scene_id": "TAVERN",
+            "days": [
+              "FRI"
+            ],
+            "activity": "drinking with Marta"
+          },
+          {
+            "from": "21:00",
+            "to": "04:00",
+            "scene_id": "BAKERY",
+            "position": "the loft",
+            "activity": "asleep in the loft"
+          }
+        ],
+        "stay_while_engaged": true
+      },
+      "on_interact_script": "if not tw.vars.get('oda_asked'):\n    tw.vars.set('oda_asked', True)\n    tw.story.direct('Oda mentions that her flour is stuck at the mill and Wendel sends excuses about his cellar.')",
+      "on_receive_item_script": "if 'FLOUR_SACK' in received_item_ids:\n    tw.flags.set('FLOUR_DELIVERED')\n    tw.player.take_item('BAKERY_KEY')\n    tw.story.direct('Oda is delighted and gives Tamsin the bakery key: come in at any hour, there is always bread.')"
+    },
+    {
+      "id": "OSRIC",
+      "entity_type": "NPC",
+      "name": "Osric the Night Watchman",
+      "description": "The night watchman, fifty-eight, sleeps by day and complains by night. His lantern is nearly dry and he is ashamed that the thief gets past him.",
+      "appearance": "A heavy man of fifty-eight with a walrus moustache, baggy eyes, a long dark coat, a dented lantern and a wooden staff.",
+      "current_scene_id": "ROW_HOUSE",
+      "image_url": "assets/ffd6cf0e_osric.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "voice": "1BfrkuYXmEwp8AWqSLWk",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [
+        {
+          "id": "GATE_KEY",
+          "name": "Wicket Door Key",
+          "description": "A long, thin iron key for the small wicket door in the town gate.",
+          "image_url": "/data/adventures/library/01a2c050-8d4d-7898-8081-a0c5564531c1/entities/39def227_gate-key.webp",
+          "item_type": "KEY",
+          "text_log_content": "A long, thin iron key for the small wicket door in the town gate.",
+          "hp_change": 0,
+          "stamina_change": 0,
+          "mana_change": 0
+        }
+      ],
+      "metadata_json": {
+        "special_actions": [],
+        "attack_mode": "PASSIVE",
+        "memory_slots": 3,
+        "relations": [
+          {
+            "npc_id": "HILDA",
+            "kind": "COLLEAGUE",
+            "note": "hands over the gate twice a day"
+          },
+          {
+            "npc_id": "ANSELM",
+            "kind": "FRIEND"
+          }
+        ],
+        "conversation_topics": [
+          {
+            "id": "willow_prints",
+            "topic": "footprints under the willows",
+            "with_npc_id": "HILDA",
+            "must_convey": "somebody leaves prints along the river road between half past nine and eleven at night, always near the willow curtain"
+          }
+        ],
+        "routine": [
+          {
+            "from": "08:00",
+            "to": "16:30",
+            "scene_id": "ROW_HOUSE",
+            "position": "the curtained bunk",
+            "activity": "fast asleep and snoring"
+          },
+          {
+            "from": "17:00",
+            "to": "18:30",
+            "scene_id": "TAVERN",
+            "days": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI",
+              "SAT"
+            ],
+            "activity": "having breakfast, as he calls it"
+          },
+          {
+            "from": "20:30",
+            "to": "23:00",
+            "scene_id": "GATEHOUSE",
+            "activity": "barring the gate and warming his hands",
+            "outfit": "a long coat and a lantern"
+          },
+          {
+            "from": "23:00",
+            "to": "02:00",
+            "scene_id": "MARKET_SQUARE",
+            "activity": "walking his round",
+            "outfit": "a long coat and a lantern"
+          },
+          {
+            "from": "02:00",
+            "to": "06:30",
+            "scene_id": "GATEHOUSE",
+            "activity": "keeping watch by the brazier"
+          }
+        ],
+        "stay_while_engaged": true
+      },
+      "on_receive_item_script": "if 'LAMP_OIL' in received_item_ids:\n    tw.flags.set('OIL_DELIVERED')\n    tw.npcs.give_to_player('OSRIC', 'GATE_KEY')\n    tw.story.direct('Osric fills his lantern and lends Tamsin his spare key for the wicket door, so she can come and go at night.')"
+    },
+    {
+      "id": "PIP",
+      "entity_type": "NPC",
+      "name": "Pip",
+      "description": "Oda's apprentice, eighteen, thin, quick and permanently tired. He takes food and small things for someone at night and hates lying about it. He never gives the reason unless caught or truly trusted.",
+      "appearance": "A thin youth of eighteen with dark rings under quick brown eyes, tousled black hair, a patched grey tunic and a baker's cap.",
+      "current_scene_id": "BAKERY",
+      "image_url": "assets/25d28f70_pip.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "voice": "nPijfmaNgvm5OSN4xM8H",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "special_actions": [],
+        "attack_mode": "PASSIVE",
+        "memory_slots": 4,
+        "relations": [
+          {
+            "npc_id": "ODA",
+            "kind": "FAMILY",
+            "note": "owes her everything"
+          },
+          {
+            "npc_id": "OSRIC",
+            "kind": "RIVAL",
+            "note": "the watchman nearly caught him twice"
+          }
+        ],
+        "routine": [
+          {
+            "from": "07:00",
+            "to": "13:00",
+            "scene_id": "MARKET_SQUARE",
+            "days": [
+              "SAT"
+            ],
+            "activity": "carrying trays for Oda"
+          },
+          {
+            "from": "05:00",
+            "to": "14:00",
+            "scene_id": "BAKERY",
+            "days": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI"
+            ],
+            "activity": "shaping loaves and yawning"
+          },
+          {
+            "from": "14:30",
+            "to": "16:30",
+            "scene_id": "MARKET_SQUARE",
+            "position": "the wooden stage",
+            "activity": "watching the afternoon drama from the edge of the crowd"
+          },
+          {
+            "from": "21:30",
+            "to": "23:00",
+            "scene_id": "RIVER_ROAD",
+            "activity": "slipping along the willows with a bundle",
+            "outfit": "a dark hood"
+          },
+          {
+            "from": "23:00",
+            "to": "02:00",
+            "scene_id": "SMUGGLERS_CAVE",
+            "activity": "tending to someone"
+          }
+        ]
+      },
+      "on_interact_script": "ask_pip()",
+      "on_receive_item_script": "if 'BLANKET_SCRAP' in received_item_ids:\n    tw.flags.set('PIP_CONFRONTED')\n    tw.story.direct('Pip goes pale at the torn piece of blanket. A kind word would make him talk now.')\n    ask_pip()"
+    },
+    {
+      "id": "RESTLESS_BONES",
+      "entity_type": "NPC",
+      "name": "Risen Grave-Watcher",
+      "description": "A risen grave-watcher that patrols the Yew Yard in the dead of night, vanishing before dawn.",
+      "appearance": "A hunched skeleton clutching a rusted spade, draped in damp moss and root-fibers.",
+      "current_scene_id": "CHAPEL",
+      "is_hidden": true,
+      "npc_type": "MONSTER",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "hp": 30,
+      "max_hp": 30,
+      "is_attackable": true,
+      "is_killable": true,
+      "inventory": [],
+      "metadata_json": {
+        "main_attack": {
+          "category": "MELEE",
+          "damage_dice": "1d6",
+          "hit_stat": "strength",
+          "name": "Rusted Spade"
+        },
+        "chatty": false
+      },
+      "on_defeat_script": "tw.vars.set('restless_bones_down_day', tw.time.day)\ntw.story.direct('The risen bones collapse into a quiet heap of old stone-dust and moss.')",
+      "image_url": null
+    },
+    {
+      "id": "RIVER_OTTER",
+      "entity_type": "NPC",
+      "name": "Sleek River Otter",
+      "description": "A playful daytime otter that hunts among the stepping stones of the Shallow Ford.",
+      "appearance": "A glossy brown river otter with bright whiskers and a silver fish in its jaws.",
+      "current_scene_id": "RIVER_FORD",
+      "is_hidden": false,
+      "npc_type": "ANIMAL",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "chatty": false
+      },
+      "on_interact_script": "tw.story.direct(\"The otter dives cleanly beneath the clear current and pops up ten paces downstream, watching you.\")",
+      "image_url": null
+    },
+    {
+      "id": "RIVER_TOAD",
+      "entity_type": "NPC",
+      "name": "Giant Reed Toad",
+      "description": "A nocturnal giant reed toad that emerges along River Road once the sun goes down.",
+      "appearance": "A bloated, wart-skinned river toad the size of a hound, croaking like a rusty hinge.",
+      "current_scene_id": "RIVER_ROAD",
+      "is_hidden": true,
+      "npc_type": "ANIMAL",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "hp": 26,
+      "max_hp": 26,
+      "is_attackable": true,
+      "is_killable": true,
+      "inventory": [],
+      "metadata_json": {
+        "main_attack": {
+          "category": "MELEE",
+          "damage_dice": "1d6",
+          "hit_stat": "strength",
+          "name": "Heavy Tongue"
+        },
+        "chatty": false
+      },
+      "on_defeat_script": "tw.vars.set('toad_down_day', tw.time.day)\ntw.story.direct('The giant toad splashes heavily into the dark river and vanishes.')",
+      "image_url": null
+    },
+    {
+      "id": "SELKA",
+      "entity_type": "NPC",
+      "name": "Selka the Pedlar",
+      "description": "A travelling pedlar, forty-five, camped by the river road between markets. Sells dyes, oil and stories; keeps business strictly to her stall.",
+      "appearance": "A weathered woman of forty-five with black hair full of coloured ribbons, gold-hooped ears and a long coat sewn from many patches.",
+      "current_scene_id": "RIVER_ROAD",
+      "spatial_position": "beside her painted wagon",
+      "image_url": "assets/b166daa8_selka.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "voice": "0rEo3eAjssGDUCXHYENf",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [
+        {
+          "id": "LAMP_OIL",
+          "name": "Flask of Lamp Oil",
+          "description": "A stoppered clay flask of clear lamp oil, wrapped in a scrap of coloured cloth.",
+          "image_url": "/data/adventures/library/01a2c050-8d4d-7898-8081-a0c5564531c1/entities/fb0be9e4_lamp-oil.webp",
+          "item_type": "PICKABLE",
+          "text_log_content": "A stoppered clay flask of clear lamp oil, wrapped in a scrap of coloured cloth.",
+          "hp_change": 0,
+          "stamina_change": 0,
+          "mana_change": 0
+        }
+      ],
+      "metadata_json": {
+        "special_actions": [],
+        "attack_mode": "PASSIVE",
+        "memory_slots": 3,
+        "relations": [
+          {
+            "npc_id": "MARTA",
+            "kind": "FRIEND"
+          },
+          {
+            "npc_id": "MATTHIS",
+            "kind": "FRIEND",
+            "note": "waits for him to finally say something"
+          }
+        ],
+        "routine": [
+          {
+            "from": "07:30",
+            "to": "12:00",
+            "scene_id": "MARKET_SQUARE",
+            "position": "the painted wagon",
+            "activity": "selling dyes, oil, and tall tales at her morning stall",
+            "outfit": "a coat of many patches"
+          },
+          {
+            "from": "13:00",
+            "to": "18:00",
+            "scene_id": "RIVER_ROAD",
+            "position": "beside her painted wagon",
+            "activity": "mending harness and brewing tea beside her painted wagon"
+          },
+          {
+            "from": "18:30",
+            "to": "22:30",
+            "scene_id": "TAVERN",
+            "days": [
+              "FRI",
+              "SAT"
+            ],
+            "activity": "trading stories for supper"
+          }
+        ]
+      },
+      "on_receive_item_script": "if 'SEALED_LETTER' not in received_item_ids:\n    pass\nelif tw.npcs.get('SELKA').current_scene_id != 'MARKET_SQUARE':\n    tw.npcs.give_to_player('SELKA', 'SEALED_LETTER')\n    tw.story.direct('Selka hands the letter back unopened: post and business at her market stall only.')\nelse:\n    tw.flags.set('LETTER_DELIVERED')\n    tw.npcs.give_to_player('SELKA', 'LAMP_OIL')\n    tw.npcs.set_relation('SELKA', 'MATTHIS', 'partner', 'he finally wrote it down')\n    tw.story.direct('Selka reads the letter twice and laughs with wet eyes. She gives Tamsin a flask of lamp oil, for the watchman whose lantern is always dry.')"
+    },
+    {
+      "id": "TILDA",
+      "entity_type": "NPC",
+      "name": "Tilda Marsh",
+      "description": "A river-trader and fishwife who brings smoked trout, salted eels, and reed-craft to the daily morning market.",
+      "appearance": "A weathered woman of fifty with silver-streaked braids, a waxed oilskin apron, and a basket of river reeds.",
+      "current_scene_id": "RIVER_COTTAGE",
+      "image_url": "assets/de34286b_tilda.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "goal": "Tend her river traps and sell smoked fish at the morning market.",
+      "character": "Brisk, shrewd, and fond of river stories.",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "memory_slots": 2,
+        "routine": [
+          {
+            "from": "07:30",
+            "to": "12:00",
+            "scene_id": "MARKET_SQUARE",
+            "position": "the fish stall",
+            "activity": "selling smoked trout, salted eels, and reed baskets at the morning market"
+          },
+          {
+            "from": "13:00",
+            "to": "17:30",
+            "scene_id": "RIVER_FORD",
+            "position": "the reed nets",
+            "activity": "checking woven fish traps along the ford"
+          },
+          {
+            "from": "18:30",
+            "to": "21:00",
+            "scene_id": "RIVER_COTTAGE",
+            "activity": "smoking fish over a low hearth"
+          },
+          {
+            "from": "21:30",
+            "to": "06:00",
+            "scene_id": "RIVER_COTTAGE",
+            "activity": "asleep"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOWN_DOG",
+      "entity_type": "NPC",
+      "name": "Ruff",
+      "description": "Alderford's roaming town dog. Everybody feeds him scraps, and nobody admits to owning him.",
+      "appearance": "A scruffy, russet-brown terrier mix with one notched ear and a perpetually hopeful tail.",
+      "current_scene_id": "MARKET_SQUARE",
+      "image_url": "assets/e682e346_town-dog.webp",
+      "is_hidden": false,
+      "npc_type": "ANIMAL",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "character": "Friendly, nosy, and loyal to anyone carrying food.",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [],
+      "metadata_json": {
+        "chatty": false,
+        "routine": [
+          {
+            "from": "07:00",
+            "to": "11:30",
+            "scene_id": "MARKET_SQUARE",
+            "position": "Oda's bread stall",
+            "activity": "begging for crusts near Oda's stall"
+          },
+          {
+            "from": "11:30",
+            "to": "14:00",
+            "scene_id": "CLAY_LANE",
+            "activity": "trotting from doorstep to doorstep"
+          },
+          {
+            "from": "14:00",
+            "to": "17:30",
+            "scene_id": "GATEHOUSE",
+            "activity": "dozing beside the guard's boots"
+          },
+          {
+            "from": "18:00",
+            "to": "22:00",
+            "scene_id": "TAVERN",
+            "position": "the hearth",
+            "activity": "sleeping by the warm hearth"
+          },
+          {
+            "from": "22:00",
+            "to": "06:30",
+            "scene_id": "CHAPEL",
+            "position": "the yew gate",
+            "activity": "pacing by the yew gate and growling softly toward the shadows"
+          }
+        ]
+      },
+      "on_interact_script": "tw.story.direct(\"Ruff thumps his tail against the cobbles and nudges your hand for a scratch behind the ears.\")"
+    },
+    {
+      "id": "WENDEL",
+      "entity_type": "NPC",
+      "name": "Wendel Miller",
+      "description": "The miller, sixty-two, dusty, evasive about his cellar: the sluice jammed, the water rose, and a rat the size of a dog moved in.",
+      "appearance": "A bony man of sixty-two dusted white from head to foot, with bushy eyebrows, a floppy cap and a guilty look.",
+      "current_scene_id": "MILL",
+      "image_url": "assets/b1014d02_wendel.webp",
+      "is_hidden": false,
+      "npc_type": "HUMANOID",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "voice": "cjVigY5qzO86Huf0OWal",
+      "is_attackable": true,
+      "is_killable": false,
+      "inventory": [
+        {
+          "id": "FLOUR_SACK",
+          "name": "Sack of Fine Flour",
+          "description": "A linen sack of fine white flour, tied with red string and marked with Oda's name.",
+          "image_url": "/data/adventures/library/01a2c050-8d4d-7898-8081-a0c5564531c1/entities/bf2a6f32_flour-sack.webp",
+          "item_type": "PICKABLE",
+          "text_log_content": "A linen sack of fine white flour, tied with red string and marked with Oda's name.",
+          "hp_change": 0,
+          "stamina_change": 0,
+          "mana_change": 0
+        }
+      ],
+      "metadata_json": {
+        "special_actions": [],
+        "attack_mode": "PASSIVE",
+        "memory_slots": 2,
+        "relations": [
+          {
+            "npc_id": "ISOLDE",
+            "kind": "FRIEND"
+          },
+          {
+            "npc_id": "ODA",
+            "kind": "FRIEND",
+            "note": "embarrassed about the late flour"
+          }
+        ],
+        "routine": [
+          {
+            "from": "08:00",
+            "to": "12:00",
+            "scene_id": "MARKET_SQUARE",
+            "days": [
+              "SAT"
+            ],
+            "activity": "selling flour and excuses"
+          },
+          {
+            "from": "09:00",
+            "to": "11:00",
+            "scene_id": "CHAPEL",
+            "days": [
+              "SUN"
+            ],
+            "activity": "shedding flour by the Speaking Stone"
+          },
+          {
+            "from": "07:00",
+            "to": "19:00",
+            "scene_id": "MILL",
+            "position": "the millstone",
+            "activity": "grinding grain"
+          },
+          {
+            "from": "20:00",
+            "to": "06:00",
+            "scene_id": "MILL",
+            "activity": "asleep on the sacks"
+          }
+        ]
+      },
+      "on_interact_script": "if tw.flags.get('CELLAR_CLEAR') and not tw.vars.get('flour_given'):\n    tw.vars.set('flour_given', True)\n    tw.npcs.give_to_player('WENDEL', 'FLOUR_SACK')\n    tw.story.direct('Wendel thanks Tamsin for the cellar and hands her the overdue flour for Oda.')\nelif not tw.flags.get('CELLAR_CLEAR'):\n    tw.story.direct('Wendel confesses that he cannot reach his stored flour: a giant rat holds the flooded cellar.')"
+    },
+    {
+      "id": "WILD_BOAR",
+      "entity_type": "NPC",
+      "name": "Tusked River Boar",
+      "description": "A grumpy daytime boar rooting for acorns and reeds along River Road.",
+      "appearance": "A bristled, mud-caked wild boar with curved yellow tusks.",
+      "current_scene_id": "RIVER_ROAD",
+      "is_hidden": false,
+      "npc_type": "ANIMAL",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "hp": 35,
+      "max_hp": 35,
+      "is_attackable": true,
+      "is_killable": true,
+      "inventory": [],
+      "metadata_json": {
+        "main_attack": {
+          "category": "MELEE",
+          "damage_dice": "1d6+2",
+          "hit_stat": "strength",
+          "name": "Tusks"
+        },
+        "chatty": false
+      },
+      "on_defeat_script": "tw.vars.set('boar_down_day', tw.time.day)\ntw.story.direct('The boar crashes off into the thickets, leaving the road clear.')",
+      "image_url": null
+    },
+    {
+      "id": "YEW_SHADE",
+      "entity_type": "NPC",
+      "name": "Hollow Yew-Walker",
+      "description": "A restless undead shade that rises among the memorial stones of the Yew Yard after nightfall.",
+      "appearance": "A gaunt, mist-wrapped figure tangled in yew roots and tattered burial linen, with hollow, cold-gleaming eyes.",
+      "current_scene_id": "CHAPEL",
+      "is_hidden": true,
+      "npc_type": "MONSTER",
+      "movement_type": "STATIONARY",
+      "moveable": false,
+      "allowed_scenes": [],
+      "hp": 36,
+      "max_hp": 36,
+      "is_attackable": true,
+      "is_killable": true,
+      "inventory": [],
+      "metadata_json": {
+        "main_attack": {
+          "category": "MELEE",
+          "damage_dice": "1d6+1",
+          "hit_stat": "dexterity",
+          "name": "Cold Claws"
+        },
+        "attack_mode": "ATTACK_ON_SIGHT",
+        "special_chance": 40,
+        "chatty": false
+      },
+      "on_defeat_script": "tw.vars.set('yew_shade_down_day', tw.time.day)\ntw.story.direct('The hollow shade unravels into cold mist and sinks back among the yew roots.')",
+      "image_url": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "ALTAR_CANDLE",
+      "entity_type": "OBJECT",
+      "name": "Hall Candle",
+      "description": "A thick beeswax candle from the stone hall, burning steadily.",
+      "appearance": "A thick beeswax candle, burning steadily.",
+      "current_scene_id": "CHAPEL",
+      "image_url": "assets/c46e09aa_altar-candle.webp",
+      "item_type": "PICKABLE",
+      "is_in_inventory": false,
+      "is_hidden": false,
+      "is_portable": true,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "BAKERY_KEY",
+      "entity_type": "OBJECT",
+      "name": "Bakery Key",
+      "description": "A short iron key with a loop of baker's twine, smelling faintly of bread.",
+      "appearance": "A short iron key with a loop of baker's twine, smelling faintly of bread.",
+      "current_scene_id": "BAKERY",
+      "image_url": "assets/d9867ff9_bakery-key.webp",
+      "item_type": "KEY",
+      "is_in_inventory": false,
+      "is_hidden": true,
+      "reveal_rule": "script",
+      "is_portable": true,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "BLANKET_SCRAP",
+      "entity_type": "OBJECT",
+      "name": "Torn Scrap of Blanket",
+      "description": "Oda's red stitching, caught on a willow branch.",
+      "appearance": "Oda's red stitching, caught on a willow branch.",
+      "current_scene_id": "RIVER_ROAD",
+      "image_url": "assets/0610f808_blanket-scrap.webp",
+      "item_type": "PICKABLE",
+      "is_in_inventory": false,
+      "is_hidden": true,
+      "reveal_rule": "The player searches the willows or looks for tracks.",
+      "is_portable": true,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "CRYPT_KEY",
+      "entity_type": "OBJECT",
+      "name": "Vault Key",
+      "description": "A heavy black iron key with a yew-leaf worked into its bow.",
+      "appearance": "A heavy black iron key with an oak-leaf worked into its bow.",
+      "current_scene_id": "INVENTORY",
+      "image_url": "assets/0894badf_crypt-key.webp",
+      "item_type": "KEY",
+      "is_in_inventory": true,
+      "is_hidden": false,
+      "is_portable": true,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "FATHERS_KNIFE",
+      "entity_type": "OBJECT",
+      "name": "Father's Hunting Knife",
+      "description": "A well-kept hunting knife with a staghorn grip, the only thing Tamsin's father left behind.",
+      "appearance": "A well-kept hunting knife with a staghorn grip, the only thing Tamsin's father left behind.",
+      "current_scene_id": "INVENTORY",
+      "image_url": "assets/93c81b57_fathers-knife.webp",
+      "item_type": "WEAPON",
+      "is_in_inventory": true,
+      "is_hidden": false,
+      "is_portable": true,
+      "is_final_state": false,
+      "inventory": [],
+      "metadata_json": {
+        "damage_dice": "1d8",
+        "weapon_cost_type": "stamina",
+        "weapon_cost_value": 20,
+        "weapon_category": "MELEE",
+        "weapon_hit_stat": "dexterity"
+      },
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "FEVER_TONIC",
+      "entity_type": "OBJECT",
+      "name": "Fever Tonic",
+      "description": "A small green glass bottle of bitter, silvery tonic, corked and sealed with wax.",
+      "appearance": "A small green glass bottle of bitter, silvery tonic, corked and sealed with wax.",
+      "current_scene_id": "HERB_SHOP",
+      "image_url": "assets/5fcb9778_fever-tonic.webp",
+      "item_type": "PICKABLE",
+      "is_in_inventory": false,
+      "is_hidden": true,
+      "reveal_rule": "script",
+      "is_portable": true,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "FLOUR_SACK",
+      "entity_type": "OBJECT",
+      "name": "Sack of Fine Flour",
+      "description": "A linen sack of fine white flour, tied with red string and marked with Oda's name.",
+      "appearance": "A linen sack of fine white flour, tied with red string and marked with Oda's name.",
+      "current_scene_id": "INVENTORY",
+      "image_url": "assets/bf2a6f32_flour-sack.webp",
+      "item_type": "PICKABLE",
+      "is_in_inventory": true,
+      "is_hidden": false,
+      "is_portable": true,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "GATE_KEY",
+      "entity_type": "OBJECT",
+      "name": "Wicket Door Key",
+      "description": "A long, thin iron key for the small wicket door in the town gate.",
+      "appearance": "A long, thin iron key for the small wicket door in the town gate.",
+      "current_scene_id": "INVENTORY",
+      "image_url": "assets/39def227_gate-key.webp",
+      "item_type": "KEY",
+      "is_in_inventory": true,
+      "is_hidden": false,
+      "is_portable": true,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "GRETAS_RING",
+      "entity_type": "OBJECT",
+      "name": "Greta's Silver Ring",
+      "description": "A plain silver ring with a worn inscription: H. and G.",
+      "appearance": "A plain silver ring with a worn inscription: H. and G.",
+      "current_scene_id": "CRYPT",
+      "image_url": "assets/b215af93_gretas-ring.webp",
+      "item_type": "PICKABLE",
+      "is_in_inventory": false,
+      "is_hidden": true,
+      "reveal_rule": "The player searches the stone alcoves after the warden is laid to rest or defeated.",
+      "is_portable": true,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "LAMP_OIL",
+      "entity_type": "OBJECT",
+      "name": "Flask of Lamp Oil",
+      "description": "A stoppered clay flask of clear lamp oil, wrapped in a scrap of coloured cloth.",
+      "appearance": "A stoppered clay flask of clear lamp oil, wrapped in a scrap of coloured cloth.",
+      "current_scene_id": "INVENTORY",
+      "image_url": "assets/fb0be9e4_lamp-oil.webp",
+      "item_type": "PICKABLE",
+      "is_in_inventory": true,
+      "is_hidden": false,
+      "is_portable": true,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "MARKET_STAGE",
+      "entity_type": "OBJECT",
+      "name": "The Wooden Stage & Playbill",
+      "description": "A low timber stage at the north edge of Market Square, hung with painted canvas wings and a hand-lettered playbill.",
+      "current_scene_id": "MARKET_SQUARE",
+      "image_url": "assets/41dab235_market-stage.webp",
+      "item_type": "READABLE",
+      "is_in_inventory": false,
+      "is_hidden": false,
+      "is_portable": false,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0,
+      "text_log_content": "ALDERFORD PLAYERS \u2014 Every afternoon from 14:30 to 16:30 on the Square: 'The Miller's Wager', 'The Heron and the Fox', and 'The Watchman's Coat'. Come one, come all!",
+      "text_log_format": "DOCUMENT",
+      "on_interact_script": "if 14 <= tw.time.hour < 17:\n    tw.story.direct(\"Maren and Joris are performing on the wooden stage while townsfolk gather around to watch.\")\nelse:\n    tw.story.direct(\"The wooden stage stands quiet for now. The playbill announces a drama every afternoon from 14:30 to 16:30.\")"
+    },
+    {
+      "id": "MOONWORT",
+      "entity_type": "OBJECT",
+      "name": "Moonwort",
+      "description": "Pale flowers that open in the dark and close before dawn.",
+      "appearance": "Pale flowers that open in the dark and close before dawn.",
+      "current_scene_id": "RIVER_ROAD",
+      "image_url": "assets/0b0cd113_moonwort.webp",
+      "item_type": "PICKABLE",
+      "is_in_inventory": false,
+      "is_hidden": true,
+      "reveal_rule": "script",
+      "is_portable": true,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "NOTICE",
+      "entity_type": "OBJECT",
+      "name": "Notices on the Market Post",
+      "description": "Several notices on yellowed paper, nailed one over the other to a wooden post.",
+      "appearance": "Several notices on yellowed paper, nailed one over the other to a wooden post.",
+      "current_scene_id": "MARKET_SQUARE",
+      "image_url": "assets/611a0b6c_notice.webp",
+      "item_type": "READABLE",
+      "is_in_inventory": false,
+      "is_hidden": false,
+      "is_portable": false,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0,
+      "text_log_content": "Morning market every day, 7:30 to 12, with the grand market on Saturday. Afternoon drama on the stage at 14:30. Gate closes at 21 and opens at 6, no exceptions. LOST at night: one blanket, two loaves, lamp oil, bandages. Whoever knows something, speak to Hilda. Sunday gathering at the Speaking Stone at 9.",
+      "text_log_format": "SIGN"
+    },
+    {
+      "id": "PARISH_BOOK",
+      "entity_type": "OBJECT",
+      "name": "Town Chronicle",
+      "description": "A thick, cracked leather book with yellow pages, open on the hall lectern.",
+      "appearance": "A thick, cracked leather book with yellow pages, open on the chapel lectern.",
+      "current_scene_id": "CHAPEL",
+      "image_url": "assets/30c0804b_parish-book.webp",
+      "item_type": "READABLE",
+      "is_in_inventory": false,
+      "is_hidden": false,
+      "is_portable": false,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0,
+      "text_log_content": "Aldric, first watchman, swore to keep his vigil as long as his lamp burned. Every winter the keeper took a fresh candle from the stone hall and lit it anew. The entry for the last winter is missing. In another hand: I forgot. Forgive an old man, the stairs are so steep.",
+      "text_log_format": "BOOK"
+    },
+    {
+      "id": "RIVER_BLADE",
+      "entity_type": "OBJECT",
+      "name": "River-Iron Blade",
+      "description": "A slim short sword of dark, rippled river iron with a plain leather grip. Bruna's best work this year.",
+      "appearance": "A slim short sword of dark, rippled river iron with a plain leather grip. Bruna's best work this year.",
+      "current_scene_id": "FORGE",
+      "image_url": "assets/7f8f55b9_river-blade.webp",
+      "item_type": "WEAPON",
+      "is_in_inventory": false,
+      "is_hidden": true,
+      "reveal_rule": "script",
+      "is_portable": true,
+      "is_final_state": false,
+      "inventory": [],
+      "metadata_json": {
+        "damage_dice": "1d8",
+        "weapon_cost_type": "stamina",
+        "weapon_cost_value": 20,
+        "weapon_category": "MELEE",
+        "weapon_hit_stat": "dexterity"
+      },
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "RIVER_IRON",
+      "entity_type": "OBJECT",
+      "name": "Lump of River Iron",
+      "description": "Heavy, rust-red and washed smooth by the river.",
+      "appearance": "Heavy, rust-red and washed smooth by the river.",
+      "current_scene_id": "MILL_CELLAR",
+      "image_url": "assets/d6f078ef_river-iron.webp",
+      "item_type": "PICKABLE",
+      "is_in_inventory": false,
+      "is_hidden": true,
+      "reveal_rule": "script",
+      "is_portable": true,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "SEALED_LETTER",
+      "entity_type": "OBJECT",
+      "name": "Sealed Letter",
+      "description": "Addressed to Selka in painfully neat handwriting.",
+      "appearance": "Addressed to Selka in painfully neat handwriting.",
+      "current_scene_id": "INVENTORY",
+      "image_url": "assets/306a1a87_sealed-letter.webp",
+      "item_type": "PICKABLE",
+      "is_in_inventory": true,
+      "is_hidden": false,
+      "is_portable": true,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "SLUICE_WHEEL",
+      "entity_type": "OBJECT",
+      "name": "Rusted Sluice Wheel",
+      "description": "A rusted iron wheel as wide as an arm is long, set into the cellar wall above a thick pipe.",
+      "appearance": "A rusted iron wheel as wide as an arm is long, set into the cellar wall above a thick pipe.",
+      "current_scene_id": "MILL_CELLAR",
+      "image_url": "assets/486a72a9_sluice-wheel.webp",
+      "item_type": "SWITCH",
+      "is_in_inventory": false,
+      "is_hidden": false,
+      "is_portable": false,
+      "is_final_state": false,
+      "inventory": [],
+      "metadata_json": {
+        "on_success_script": "tw.objects.reveal('RIVER_IRON')",
+        "discovery_visibility": {
+          "mentioned_in_scene": true,
+          "listed_in_discoveries": false,
+          "lootable": false
+        }
+      },
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0,
+      "switch_states": [
+        "SHUT",
+        "OPEN"
+      ],
+      "switch_state_labels": {},
+      "switch_initial_state": "SHUT",
+      "switch_disabled_states": [],
+      "switch_status_text": "",
+      "switch_transitions": [
+        {
+          "from": "SHUT",
+          "to": "OPEN",
+          "fail_message": "Not with that rat at your back.",
+          "success_message": "The wheel shrieks, and the black water drains away.",
+          "gates": {
+            "item": "",
+            "code": "",
+            "rule": "",
+            "expression": "tw.flags.get('CELLAR_CLEAR')"
+          }
+        }
+      ],
+      "switch_outcomes": [],
+      "on_success_script": "tw.objects.reveal('RIVER_IRON')",
+      "on_failure_script": ""
+    },
+    {
+      "id": "SPEAKERS_STONE",
+      "entity_type": "OBJECT",
+      "name": "The Speaking Stone",
+      "description": "A broad, flat-topped mossy stone beneath the old yew tree\u2014Alderford's Speakers' Corner, where anyone may step up and say whatever is on their mind.",
+      "appearance": "A broad, flat-topped mossy stone beneath the old yew tree.",
+      "current_scene_id": "CHAPEL",
+      "item_type": "READABLE",
+      "is_in_inventory": false,
+      "is_hidden": false,
+      "is_portable": false,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0,
+      "text_log_content": "Chiselled faintly along the rim: \"Under the Yew, every voice stands equal. Speak plainly, listen fairly, and mind the bell at eleven.\"",
+      "text_log_format": "SIGN",
+      "image_url": null
+    },
+    {
+      "id": "TRAIL_BREAD",
+      "entity_type": "OBJECT",
+      "name": "Heel of Rye Bread",
+      "description": "A thick heel of dark rye bread wrapped in a cloth. Still a little warm.",
+      "appearance": "A thick heel of dark rye bread wrapped in a cloth. Still a little warm.",
+      "current_scene_id": "INVENTORY",
+      "image_url": "assets/2020c4b6_trail-bread.webp",
+      "item_type": "CONSUMABLE",
+      "is_in_inventory": true,
+      "is_hidden": false,
+      "is_portable": true,
+      "is_final_state": false,
+      "inventory": [],
+      "hp_change": 10,
+      "stamina_change": 0,
+      "mana_change": 0
+    },
+    {
+      "id": "VIGIL_LAMP",
+      "entity_type": "OBJECT",
+      "name": "Aldric's Vigil Lamp",
+      "description": "A dark bronze lamp on a chain above the largest bier, its wick long cold.",
+      "appearance": "A dark bronze lamp on a chain above the largest bier, its wick long cold.",
+      "current_scene_id": "CRYPT",
+      "image_url": "assets/b713fe40_vigil-lamp.webp",
+      "item_type": "SWITCH",
+      "is_in_inventory": false,
+      "is_hidden": false,
+      "is_portable": false,
+      "is_final_state": false,
+      "inventory": [],
+      "metadata_json": {
+        "on_success_script": "if tw.flags.get('CRYPT_QUIET'):\n    # The warden was already defeated in a fight.\n    tw.story.direct('The lamp burns again over the quiet vault.')\nelse:\n    tw.flags.set('CRYPT_QUIET')\n    tw.npcs.hide('BONE_WARDEN')\n    tw.cutscene.play('THE_VIGIL_ENDS')\n    tw.story.direct('The warden has lowered his mace, bowed and crumbled into quiet dust. Describe the silence that follows.')",
+        "discovery_visibility": {
+          "mentioned_in_scene": true,
+          "listed_in_discoveries": false,
+          "lootable": false
+        }
+      },
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0,
+      "switch_states": [
+        "DARK",
+        "LIT"
+      ],
+      "switch_state_labels": {
+        "DARK": "Dark",
+        "LIT": "Burning"
+      },
+      "switch_initial_state": "DARK",
+      "switch_disabled_states": [],
+      "switch_status_text": "",
+      "switch_transitions": [
+        {
+          "from": "DARK",
+          "to": "LIT",
+          "fail_message": "The wick is dry and cold. It needs a living flame, and not just any.",
+          "success_message": "The old lamp takes the flame, and the knocking stops.",
+          "gates": {
+            "item": "ALTAR_CANDLE",
+            "code": "",
+            "rule": "",
+            "expression": ""
+          }
+        }
+      ],
+      "switch_outcomes": [],
+      "on_success_script": "if tw.flags.get('CRYPT_QUIET'):\n    # The warden was already defeated in a fight.\n    tw.story.direct('The lamp burns again over the quiet vault.')\nelse:\n    tw.flags.set('CRYPT_QUIET')\n    tw.npcs.hide('BONE_WARDEN')\n    tw.cutscene.play('THE_VIGIL_ENDS')\n    tw.story.direct('The warden has lowered his mace, bowed and crumbled into quiet dust. Describe the silence that follows.')",
+      "on_failure_script": ""
+    },
+    {
+      "id": "VILLAGE_OAK",
+      "entity_type": "OBJECT",
+      "name": "The Great Market Oak",
+      "description": "An ancient, broad-crowned oak standing at the heart of Market Square, ringed by a weathered wooden bench. Townsfolk sit here to catch their breath and watch the hours pass.",
+      "current_scene_id": "MARKET_SQUARE",
+      "image_url": "assets/3d4ff71c_village-oak.webp",
+      "item_type": "TIME_SKIP",
+      "is_in_inventory": false,
+      "is_hidden": false,
+      "is_portable": false,
+      "is_final_state": false,
+      "inventory": [],
+      "metadata_json": {
+        "rest_spot": true
+      },
+      "hp_change": 0,
+      "stamina_change": 0,
+      "mana_change": 0,
+      "time_skip": {
+        "options": [
+          {
+            "label": "Rest for 1 hour",
+            "duration": "1h"
+          },
+          {
+            "label": "Rest for 3 hours",
+            "duration": "3h"
+          },
+          {
+            "label": "Wait for the afternoon drama (14:30)",
+            "duration": "until 14:30"
+          },
+          {
+            "label": "Rest until evening (18:30)",
+            "duration": "until 18:30"
+          },
+          {
+            "label": "Wait until nightfall (21:00)",
+            "duration": "until 21:00"
+          },
+          {
+            "label": "Sleep until morning (07:00)",
+            "duration": "until 07:00"
+          }
+        ],
+        "free_choice": true,
+        "min_duration": "30m",
+        "max_duration": "24h",
+        "effects": {
+          "hp_per_hour": 5,
+          "stamina_per_hour": 10,
+          "mana_per_hour": 5,
+          "apply_status_effects": [],
+          "cure_status_effects": [],
+          "min_duration": ""
+        }
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "FLOUR_FOR_ODA",
+      "title": "Flour for Oda",
+      "description": "Free the mill cellar of its rat and bring Oda her overdue flour.",
+      "goal": "Free the mill cellar of its rat and bring Oda her overdue flour.",
+      "exp_reward": 100,
+      "status": "open",
+      "section_id": "RIVER_LANDS",
+      "guard_expression": "tw.flags.get('FLOUR_DELIVERED')",
+      "is_main": false
+    },
+    {
+      "id": "RIVER_IRON_QUEST",
+      "title": "Iron from the River",
+      "description": "Drain the mill cellar and bring Bruna a lump of river iron.",
+      "goal": "Drain the mill cellar and bring Bruna a lump of river iron.",
+      "exp_reward": 100,
+      "status": "open",
+      "section_id": "RIVER_LANDS",
+      "guard_expression": "tw.flags.get('IRON_DELIVERED')",
+      "is_main": false
+    },
+    {
+      "id": "MOONWORT_QUEST",
+      "title": "What Blooms at Night",
+      "description": "Pick moonwort on the river bank at night and bring it to Isolde.",
+      "goal": "Pick moonwort on the river bank at night and bring it to Isolde.",
+      "exp_reward": 100,
+      "status": "open",
+      "section_id": "RIVER_LANDS",
+      "guard_expression": "tw.flags.get('MOONWORT_DELIVERED')",
+      "is_main": false
+    },
+    {
+      "id": "LETTER_QUEST",
+      "title": "A Letter for Market Day",
+      "description": "Deliver Matthis's letter to Selka at her stall on Saturday.",
+      "goal": "Deliver Matthis's letter to Selka at her stall on Saturday.",
+      "exp_reward": 75,
+      "status": "open",
+      "section_id": "ALDERFORD_TOWN",
+      "guard_expression": "tw.flags.get('LETTER_DELIVERED')",
+      "is_main": false
+    },
+    {
+      "id": "OIL_QUEST",
+      "title": "A Light for the Watchman",
+      "description": "Bring Osric oil for his lantern.",
+      "goal": "Bring Osric oil for his lantern.",
+      "exp_reward": 75,
+      "status": "open",
+      "section_id": "ALDERFORD_TOWN",
+      "guard_expression": "tw.flags.get('OIL_DELIVERED')",
+      "is_main": false
+    },
+    {
+      "id": "CRYPT_QUEST",
+      "title": "The Knocking Below",
+      "description": "Find out what knocks in the founders' crypt and give it peace, one way or the other.",
+      "goal": "Find out what knocks in the founders' crypt and give it peace, one way or the other.",
+      "exp_reward": 150,
+      "status": "open",
+      "section_id": "ALDERFORD_TOWN",
+      "guard_expression": "tw.flags.get('CRYPT_QUIET')",
+      "is_main": false
+    },
+    {
+      "id": "RING_QUEST",
+      "title": "Greta's Ring",
+      "description": "Find Greta's lost ring in the crypt and return it.",
+      "goal": "Find Greta's lost ring in the crypt and return it.",
+      "exp_reward": 100,
+      "status": "open",
+      "section_id": "ALDERFORD_TOWN",
+      "guard_expression": "tw.flags.get('RING_RETURNED')",
+      "is_main": false
+    }
+  ],
+  "awards": [
+    {
+      "key": "GOOD_NEIGHBOUR",
+      "title": "Good Neighbour",
+      "description": "Help Oda, Bruna, Isolde, Osric and Greta.",
+      "tier": "silver",
+      "requirement": "Help Oda, Bruna, Isolde, Osric and Greta.",
+      "guard_expression": "tw.flags.get('FLOUR_DELIVERED') and tw.flags.get('IRON_DELIVERED') and tw.flags.get('MOONWORT_DELIVERED') and tw.flags.get('OIL_DELIVERED') and tw.flags.get('RING_RETURNED')",
+      "is_earned": false
+    },
+    {
+      "key": "LAMPLIGHTER",
+      "title": "Lamplighter",
+      "description": "Lay the warden to rest without a fight.",
+      "tier": "gold",
+      "requirement": "Lay the warden to rest without a fight.",
+      "guard_expression": "tw.switches.is_state('VIGIL_LAMP', 'LIT')",
+      "is_earned": false
+    }
+  ],
+  "status_effects": [],
+  "sequences": [
+    {
+      "id": "SEQ_1",
+      "order": 1,
+      "title": "Small Things Go Missing",
+      "activation_scene_id": "HERO_HOME",
+      "description": "Friday morning in Alderford. Porridge, wool, a mother with opinions, and a whole town that has known you forever. Someone has been taking small things from the houses at night, but there is no hurry. There never is, here.",
+      "guard_expression": "tw.flags.get('NIGHT_THIEF_SOLVED')",
+      "exp_reward": 200,
+      "gm_brief": "Pip steals for his wounded brother Corin, who deserted the baron's levy and hides in the smugglers' cave behind the willow curtain on the river road. The stolen things are what a sick man needs. Corin and Tamsin were best friends and once planned to leave together. Pip walks the river road from 21:30 to 23:00. Never name him as the thief before the player has evidence.",
+      "walkthrough": "Read the notice in the square: blanket, bread, oil and bandages are what a sick person needs. Oda and Isolde drop hints about Pip. Either be on the river road between 21:30 and 23:00 and see Pip slip behind the willows, or find the torn blanket scrap there and confront him kindly. Both open the cave. Talk to Corin and decide. To bring him home, first gather moonwort on the river road between 22:00 and 04:00 and have Isolde brew the fever tonic. The gate closes at 21:00: leave before that, or earn the wicket key from Osric.",
+      "completion_guard_expression": "tw.flags.get('NIGHT_THIEF_SOLVED')",
+      "soft_rules": [],
+      "required_item_id": "",
+      "required_scene_id": "",
+      "required_defeated_npc_id": ""
+    }
+  ],
+  "scripts": [
+    {
+      "id": "FOLLOW_PIP",
+      "name": "Seeing Pip slip away",
+      "target_id": "",
+      "description": "",
+      "trigger": "on_logic_pass_done",
+      "code": "if tw.scene.id == 'RIVER_ROAD' and not tw.flags.get('CAVE_KNOWN'):\n    if tw.npcs.get('PIP').current_scene_id == 'RIVER_ROAD':\n        tw.flags.set('CAVE_KNOWN')\n        tw.exits.unlock('RIVER_ROAD', 'SMUGGLERS_CAVE')\n        tw.story.direct('A hooded figure with a bundle, Pip by his walk, slips through a gap behind the willow curtain.')"
+    },
+    {
+      "id": "MOONWORT_OPENS",
+      "name": "Moonwort opens at night",
+      "target_id": "",
+      "description": "",
+      "trigger": "on_logic_pass_done",
+      "code": "flower = tw.objects.get('MOONWORT')\nif tw.scene.id == 'RIVER_ROAD' and flower.location.get('id') == 'RIVER_ROAD':\n    night = tw.time.hour >= 22 or tw.time.hour < 4\n\n    if night and flower.is_hidden:\n        flower.reveal()\n        tw.story.direct('Pale moonwort opens along the bank.')\n    elif not night and not flower.is_hidden:\n        flower.hide()"
+    },
+    {
+      "id": "NIGHT_WORLD_CYCLE",
+      "name": "Day and night world cycle",
+      "trigger": "on_logic_pass_done",
+      "target": null,
+      "code": "def sync_timed_npc(npc_id, active, down_var=None):\n    npc = tw.npcs.get(npc_id)\n    if not npc:\n        return\n    if down_var and tw.vars.get(down_var) == tw.time.day:\n        active = False\n    if active and npc.is_hidden:\n        tw.npcs.reveal(npc_id)\n    elif not active and not npc.is_hidden:\n        tw.npcs.hide(npc_id)\n\nh = tw.time.hour\nm = tw.time.minute\nundead_time = h >= 21 or h < 5\nthief_time = h >= 22 or h < 4 or (h == 4 and m < 30)\nday_fauna = 6 <= h < 20\nnight_fauna = not day_fauna\n\nsync_timed_npc('YEW_SHADE', undead_time, 'yew_shade_down_day')\nsync_timed_npc('RESTLESS_BONES', undead_time, 'restless_bones_down_day')\n\nosric = tw.npcs.get('OSRIC')\nosric_scene = osric.current_scene_id if osric else ''\nfor tid, dvar in (('NIGHT_THIEF_1', 'thief1_down_day'), ('NIGHT_THIEF_2', 'thief2_down_day')):\n    thief = tw.npcs.get(tid)\n    thief_active = thief_time and (not thief or thief.current_scene_id != osric_scene)\n    sync_timed_npc(tid, thief_active, dvar)\n\nsync_timed_npc('RIVER_OTTER', day_fauna)\nsync_timed_npc('WILD_BOAR', day_fauna, 'boar_down_day')\nsync_timed_npc('MIRE_WOLF', night_fauna, 'wolf_down_day')\nsync_timed_npc('RIVER_TOAD', night_fauna, 'toad_down_day')",
+      "priority": 10,
+      "is_active": true
+    }
+  ],
+  "init_script": "def on_corin_choice(index):\n    if index == 0:\n        tw.vars.set('corin_fate', 'hidden')\n        tw.npcs.remember('PIP', 'secret', 'Tamsin knows about Corin and promised to keep quiet for now.')\n        tw.story.direct('Corin is relieved but feverish. He needs a proper tonic; the herbalist would know one.')\n        return\n\n    if index == 1:\n        tw.player.transfer_item('FEVER_TONIC', 'CORIN')\n        tw.vars.set('corin_fate', 'home')\n        tw.npcs.move('CORIN', 'ROW_HOUSE', 'on a cot by the stove')\n        tw.memories.add('Tamsin brought the deserter Corin home. The town has quietly agreed not to notice him.')\n        tw.story.direct('The tonic works. Pip helps carry Corin home before dawn.')\n\n    if index == 2:\n        tw.vars.set('corin_fate', 'reported')\n        tw.npcs.hide('CORIN')\n        tw.npcs.remember('PIP', 'betrayal', 'Tamsin turned his brother in.')\n        tw.npcs.set_character('PIP', 'Quiet, bitter and exact. He does his work and says nothing to Tamsin beyond what he must.')\n        tw.memories.add('Tamsin reported the deserter Corin. Hilda took him into custody.')\n\n    tw.flags.set('NIGHT_THIEF_SOLVED')\n\ndef ask_pip():\n    if tw.flags.get('CAVE_KNOWN'):\n        return\n    if not (tw.player.has_item('BLANKET_SCRAP') or tw.flags.get('PIP_CONFRONTED') or tw.npcs.topic_heard('pip_nights')):\n        return\n    tw.dialog.choose(\n        'Pip will not quite meet your eye. He knows that you know something.',\n        [\n            'Ask him kindly where he goes at night.',\n            'Tell him honestly what you have noticed.',\n            'Leave it for now.',\n        ],\n        on_choice='on_pip_choice',\n        speaker='Pip',\n        narrate=True,\n    )\n\ndef on_pip_choice(index):\n    if index == 2 or tw.flags.get('CAVE_KNOWN'):\n        return\n    tw.flags.set('CAVE_KNOWN')\n    tw.exits.unlock('RIVER_ROAD', 'SMUGGLERS_CAVE')\n    tw.story.direct('Pip gives in and tells Tamsin about the gap behind the willow curtain, but not who waits there.')",
+  "dynamic_generation": {
+    "scene_image_mode": "simple",
+    "npc_image_mode": "simple",
+    "item_image_mode": "simple",
+    "audio_mode": "inherit",
+    "generation_model": "mechanics",
+    "max_npcs": 2,
+    "npc_type_caps": {
+      "humanoid": 2,
+      "being": 2,
+      "animal": 2,
+      "monster": 2
+    },
+    "spawn_chances": {
+      "npc": 55,
+      "enemy": 35,
+      "humanoid": 50,
+      "being": 20,
+      "animal": 30,
+      "monster": 25,
+      "item": 75,
+      "container": 30,
+      "switch": 20
+    },
+    "interlude_quote_enabled": true
+  }
+}
