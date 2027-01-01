@@ -6,7 +6,7 @@
     "title": "Alderford",
     "teaser": "Your home town has known you since you were in the cradle. Time to give it something new to talk about - Alderford also serves as a feasibility study for an open-world-style adventure that makes use of NPC features including daily routines, time-of-day schedules, chatter, and timed encounters.",
     "cover_appearance": null,
-    "version": "1.1.0",
+    "version": "1.1.1",
     "creator": "Jean Schmitz",
     "copyright": "Copyright (c) 2026 by Jean Schmitz",
     "license": "CC BY-NC 4.0",
@@ -1185,7 +1185,7 @@
       "is_locked": false,
       "is_revealed": false,
       "companions_allowed": true,
-      "travel_minutes": null,
+      "travel_minutes": 240,
       "travel_label": null,
       "access": {
         "open_hours": [
@@ -2713,6 +2713,7 @@
       "description": "A nocturnal mire wolf that stalks the Shallow Ford after dusk.",
       "appearance": "A lean, grey-pelted wolf with wet fur and pale, reflective eyes.",
       "current_scene_id": "RIVER_FORD",
+      "image_url": "assets/15bfef6a_mire-wolf.webp",
       "is_hidden": true,
       "npc_type": "ANIMAL",
       "movement_type": "STATIONARY",
@@ -2734,8 +2735,7 @@
         "special_chance": 40,
         "chatty": false
       },
-      "on_defeat_script": "tw.vars.set('wolf_down_day', tw.time.day)\ntw.story.direct('The mire wolf limps away into the night reeds.')",
-      "image_url": null
+      "on_defeat_script": "tw.vars.set('wolf_down_day', tw.time.day)\ntw.story.direct('The mire wolf limps away into the night reeds.')"
     },
     {
       "id": "NIGHT_THIEF_1",
@@ -3117,6 +3117,7 @@
       "description": "A risen grave-watcher that patrols the Yew Yard in the dead of night, vanishing before dawn.",
       "appearance": "A hunched skeleton clutching a rusted spade, draped in damp moss and root-fibers.",
       "current_scene_id": "CHAPEL",
+      "image_url": "assets/78a9e55d_restless-bones.webp",
       "is_hidden": true,
       "npc_type": "MONSTER",
       "movement_type": "STATIONARY",
@@ -3136,8 +3137,7 @@
         },
         "chatty": false
       },
-      "on_defeat_script": "tw.vars.set('restless_bones_down_day', tw.time.day)\ntw.story.direct('The risen bones collapse into a quiet heap of old stone-dust and moss.')",
-      "image_url": null
+      "on_defeat_script": "tw.vars.set('restless_bones_down_day', tw.time.day)\ntw.story.direct('The risen bones collapse into a quiet heap of old stone-dust and moss.')"
     },
     {
       "id": "RIVER_OTTER",
@@ -3146,6 +3146,7 @@
       "description": "A playful daytime otter that hunts among the stepping stones of the Shallow Ford.",
       "appearance": "A glossy brown river otter with bright whiskers and a silver fish in its jaws.",
       "current_scene_id": "RIVER_FORD",
+      "image_url": "assets/f9e30ea7_river-otter.webp",
       "is_hidden": false,
       "npc_type": "ANIMAL",
       "movement_type": "STATIONARY",
@@ -3157,8 +3158,7 @@
       "metadata_json": {
         "chatty": false
       },
-      "on_interact_script": "tw.story.direct(\"The otter dives cleanly beneath the clear current and pops up ten paces downstream, watching you.\")",
-      "image_url": null
+      "on_interact_script": "tw.story.direct(\"The otter dives cleanly beneath the clear current and pops up ten paces downstream, watching you.\")"
     },
     {
       "id": "RIVER_TOAD",
@@ -3167,6 +3167,7 @@
       "description": "A nocturnal giant reed toad that emerges along River Road once the sun goes down.",
       "appearance": "A bloated, wart-skinned river toad the size of a hound, croaking like a rusty hinge.",
       "current_scene_id": "RIVER_ROAD",
+      "image_url": "assets/f9c1fbcf_river-toad.webp",
       "is_hidden": true,
       "npc_type": "ANIMAL",
       "movement_type": "STATIONARY",
@@ -3186,8 +3187,7 @@
         },
         "chatty": false
       },
-      "on_defeat_script": "tw.vars.set('toad_down_day', tw.time.day)\ntw.story.direct('The giant toad splashes heavily into the dark river and vanishes.')",
-      "image_url": null
+      "on_defeat_script": "tw.vars.set('toad_down_day', tw.time.day)\ntw.story.direct('The giant toad splashes heavily into the dark river and vanishes.')"
     },
     {
       "id": "SELKA",
@@ -3458,6 +3458,7 @@
       "description": "A grumpy daytime boar rooting for acorns and reeds along River Road.",
       "appearance": "A bristled, mud-caked wild boar with curved yellow tusks.",
       "current_scene_id": "RIVER_ROAD",
+      "image_url": "assets/11b63f99_wild-boar.webp",
       "is_hidden": false,
       "npc_type": "ANIMAL",
       "movement_type": "STATIONARY",
@@ -3477,8 +3478,7 @@
         },
         "chatty": false
       },
-      "on_defeat_script": "tw.vars.set('boar_down_day', tw.time.day)\ntw.story.direct('The boar crashes off into the thickets, leaving the road clear.')",
-      "image_url": null
+      "on_defeat_script": "tw.vars.set('boar_down_day', tw.time.day)\ntw.story.direct('The boar crashes off into the thickets, leaving the road clear.')"
     },
     {
       "id": "YEW_SHADE",
@@ -3487,6 +3487,7 @@
       "description": "A restless undead shade that rises among the memorial stones of the Yew Yard after nightfall.",
       "appearance": "A gaunt, mist-wrapped figure tangled in yew roots and tattered burial linen, with hollow, cold-gleaming eyes.",
       "current_scene_id": "CHAPEL",
+      "image_url": "assets/1ab46459_yew-shade.webp",
       "is_hidden": true,
       "npc_type": "MONSTER",
       "movement_type": "STATIONARY",
@@ -3508,8 +3509,7 @@
         "special_chance": 40,
         "chatty": false
       },
-      "on_defeat_script": "tw.vars.set('yew_shade_down_day', tw.time.day)\ntw.story.direct('The hollow shade unravels into cold mist and sinks back among the yew roots.')",
-      "image_url": null
+      "on_defeat_script": "tw.vars.set('yew_shade_down_day', tw.time.day)\ntw.story.direct('The hollow shade unravels into cold mist and sinks back among the yew roots.')"
     }
   ],
   "objects": [
@@ -3904,6 +3904,7 @@
       "description": "A broad, flat-topped mossy stone beneath the old yew tree\u2014Alderford's Speakers' Corner, where anyone may step up and say whatever is on their mind.",
       "appearance": "A broad, flat-topped mossy stone beneath the old yew tree.",
       "current_scene_id": "CHAPEL",
+      "image_url": "assets/e164000a_speakers-stone.webp",
       "item_type": "READABLE",
       "is_in_inventory": false,
       "is_hidden": false,
@@ -3914,8 +3915,7 @@
       "stamina_change": 0,
       "mana_change": 0,
       "text_log_content": "Chiselled faintly along the rim: \"Under the Yew, every voice stands equal. Speak plainly, listen fairly, and mind the bell at eleven.\"",
-      "text_log_format": "SIGN",
-      "image_url": null
+      "text_log_format": "SIGN"
     },
     {
       "id": "TRAIL_BREAD",
