@@ -947,6 +947,29 @@
       ]
     },
     {
+      "id": "b3a7bbda-c0ae-432c-bd6f-50bdd34d6ee1",
+      "slug": "the-architect",
+      "title": "The Architect",
+      "teaser": "In the space between finished stories and forgotten dreams, anchor reality at the Loom.",
+      "version": "3.0.2",
+      "author": "Jean Schmitz",
+      "language": "",
+      "license": "CC BY-NC 4.0",
+      "age_rating": 0,
+      "content_warnings": [],
+      "cover": "assets/01a19b36-1b83-7f22-aa4f-b7c1e3ef9533_cover_dcf4ac5e.jpg",
+      "size_bytes": 2258728,
+      "files": [
+        "adventure.adv",
+        "assets/01a19b36-1b83-7f22-aa4f-b7c1e3ef9533_cover_dcf4ac5e.jpg",
+        "assets/01a19b36-1b83-7f22-aa4f-b7c1e3ef9533_mnemos_395a1d3d.jpg",
+        "assets/c9ecc947-de66-45c5-9c52-910c1056964a_architect_602ce8dd.jpg",
+        "assets/c9ecc947-de66-45c5-9c52-910c1056964a_fracture-log_7e5da6b1.jpg",
+        "assets/c9ecc947-de66-45c5-9c52-910c1056964a_protagonist_06fd3cff.jpg",
+        "assets/c9ecc947-de66-45c5-9c52-910c1056964a_scene_62f93fca.jpg"
+      ]
+    },
+    {
       "id": "fc0ec8b1-c29d-4e66-b480-988aeabf3fdd",
       "slug": "the-echo-archive-riddle-test",
       "title": "The Echo Archive (Riddle-Test)",
