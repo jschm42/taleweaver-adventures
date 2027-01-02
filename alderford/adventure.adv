@@ -1820,7 +1820,7 @@
       "is_locked": false,
       "is_revealed": false,
       "companions_allowed": true,
-      "travel_minutes": 240,
+      "travel_minutes": 20,
       "travel_label": null,
       "access": {
         "open_hours": [
